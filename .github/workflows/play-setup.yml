@@ -1,0 +1,41 @@
+name: play-setup
+# One-off Play Console setup by API, keyless (GitHub OIDC -> Workload Identity -> play-publisher SA).
+# Needs the Play app to exist with the SA invited ("Manage store presence" for listing + products),
+# and for products a build with the BILLING permission rolled out on a track (Neatly lesson).
+#   gh workflow run play-setup.yml -R Compo-CF/cosmica -f step=listing
+#   gh workflow run play-setup.yml -R Compo-CF/cosmica -f step=products -f dry_run=true
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "What to push"
+        type: choice
+        options: [listing, products, both]
+        default: listing
+      dry_run:
+        description: "Print only"
+        type: boolean
+        default: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/896206213654/locations/global/workloadIdentityPools/github/providers/compo-cf
+          service_account: play-publisher@restaurantsfeed.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client==2.151.0 google-auth==2.36.0
+      - name: Listing
+        if: inputs.step != 'products'
+        run: python scripts/play/listing.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Products
+        if: inputs.step != 'listing'
+        run: python scripts/play/products.py ${{ inputs.dry_run && '--dry-run' || '' }}

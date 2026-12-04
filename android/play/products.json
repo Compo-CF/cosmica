@@ -1,0 +1,108 @@
+{
+ "package": "com.compofelice.cosmica",
+ "note": "Play IDs = iOS com.centricfiber.cosmica.<suffix> in snake_case (tip.small -> tip_small). USD prices = ASC USA base prices read 2026-12-04. Consumable vs non-consumable is decided in the app (store/Products.kt).",
+ "products": [
+  {
+   "id": "removeads",
+   "name": "Remove Ads",
+   "desc": "Permanently disable banner and interstitial ads.",
+   "price": "2.99"
+  },
+  {
+   "id": "boost_2x_24hr",
+   "name": "3× Earnings Boost (24h)",
+   "desc": "3× Stardust for 24h, stacks with ad boosts",
+   "price": "1.99"
+  },
+  {
+   "id": "offline_7day",
+   "name": "7-Day Offline Catch-Up",
+   "desc": "Claim up to 7 days of offline Stardust earnings",
+   "price": "2.99"
+  },
+  {
+   "id": "shards_pack_small",
+   "name": "Small Cosmic Shard Pack",
+   "desc": "A small Cosmic Shard pack, sized to your run",
+   "price": "1.99"
+  },
+  {
+   "id": "shards_pack_large",
+   "name": "Large Cosmic Shard Pack",
+   "desc": "A large Cosmic Shard pack, sized to your run",
+   "price": "9.99"
+  },
+  {
+   "id": "shards_pack_huge",
+   "name": "Huge Cosmic Shard Pack",
+   "desc": "A huge Cosmic Shard pack, sized to your run",
+   "price": "14.99"
+  },
+  {
+   "id": "automation_core",
+   "name": "Automation Core",
+   "desc": "Unlock Automation: auto-buy, auto Big Bang and auto tree spending.",
+   "price": "3.99"
+  },
+  {
+   "id": "everything_bundle",
+   "name": "Everything Bundle",
+   "desc": "Remove Ads AND Automation Core, forever. One purchase.",
+   "price": "4.99"
+  },
+  {
+   "id": "timewarp_8h",
+   "name": "Time Warp: 8 Hours",
+   "desc": "Get 8 hours of production instantly.",
+   "price": "1.99"
+  },
+  {
+   "id": "timewarp_24h",
+   "name": "Time Warp: 24 Hours",
+   "desc": "Get 24 hours of production instantly.",
+   "price": "4.99"
+  },
+  {
+   "id": "supporter",
+   "name": "Supporter Pack",
+   "desc": "Golden tap orb and Supporter badge. Thank you!",
+   "price": "2.99"
+  },
+  {
+   "id": "stardust_doubler",
+   "name": "Stardust Doubler",
+   "desc": "All Stardust earnings ×2, forever.",
+   "price": "7.99"
+  },
+  {
+   "id": "ultimate_bundle",
+   "name": "Ultimate Bundle",
+   "desc": "No ads, automation, 2x earnings, 2 orbs",
+   "price": "12.99"
+  },
+  {
+   "id": "deluxe_upgrade",
+   "name": "Deluxe Upgrade",
+   "desc": "2x earnings, Supporter badge, 2 orbs",
+   "price": "9.99"
+  },
+  {
+   "id": "tip_small",
+   "name": "Small Tip",
+   "desc": "A small tip for the developer.",
+   "price": "0.99"
+  },
+  {
+   "id": "tip_medium",
+   "name": "Medium Tip",
+   "desc": "A medium tip for the developer.",
+   "price": "2.99"
+  },
+  {
+   "id": "tip_large",
+   "name": "Generous Tip",
+   "desc": "A generous tip for the developer.",
+   "price": "4.99"
+  }
+ ]
+}

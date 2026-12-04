@@ -1,6 +1,6 @@
 # Cosmica — Privacy Policy
 
-*Last updated: November 8, 2026*
+*Last updated: December 4, 2026*
 
 ## TL;DR
 
@@ -35,6 +35,14 @@ Google AdMob's privacy policy: <https://policies.google.com/privacy>
 In-app purchases (Remove Ads, boost packs, shard packs) are processed by Apple's StoreKit and the App Store. The developer never sees your payment information. Apple shares only the receipt and a verification flag with this app, used to unlock the purchased content.
 
 Apple's privacy policy: <https://www.apple.com/legal/privacy/>
+
+## On Android (Google Play)
+
+The Android version of Cosmica works the same way with Google's services in place of Apple's:
+
+- **Game progress** is saved on your device. Android's own backup can copy it to your Google account; that backup is managed by Google and the developer cannot see it. There is no iCloud sync, leaderboard or Shop count on Android.
+- **Purchases** go through Google Play Billing. Google handles payment; the app only learns which items you own. See [Google's privacy policy](https://policies.google.com/privacy).
+- **Advertising** uses Google AdMob exactly as described above, with Google's consent message where the law requires it. You can reset or delete your advertising ID in Android Settings > Privacy > Ads.
 
 ## Leaderboards — Apple Game Center
 
