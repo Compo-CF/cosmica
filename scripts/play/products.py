@@ -41,7 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    svc = build("androidpublisher", "v3", credentials=credentials(), cache_discovery=False)
+    svc = build("androidpublisher", "v3", credentials=credentials(), cache_discovery=False, static_discovery=False)
     for p in CAT["products"]:
         conv = regional(svc, p["price"])
         regions = [{"regionCode": r, "price": v["price"], "availability": "AVAILABLE"}
