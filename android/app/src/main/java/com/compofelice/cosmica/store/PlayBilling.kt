@@ -134,7 +134,7 @@ class PlayBilling(context: Context, private val sink: PurchaseSink, private val 
                 if (r.billingResult.responseCode != BillingResponseCode.OK) return false
                 sink.onConsumable(id, p.quantity)
             } else {
-                setEntitlements(entitlements.grant(id))
+                updateEntitlements(entitlements.grant(id))
                 if (!p.isAcknowledged) client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(p.purchaseToken).build())
             }
         }
@@ -150,7 +150,7 @@ class PlayBilling(context: Context, private val sink: PurchaseSink, private val 
             if (p.purchaseState != Purchase.PurchaseState.PURCHASED) continue
             for (id in p.products.mapNotNull(ProductId::fromId)) if (!id.consumable) e = e.grant(id)
         }
-        setEntitlements(e)
+        updateEntitlements(e)
         // Acknowledge stragglers and finish any consumable interrupted before its consume.
         for (p in inapp.purchasesList) {
             val ids = p.products.mapNotNull(ProductId::fromId)
@@ -158,7 +158,7 @@ class PlayBilling(context: Context, private val sink: PurchaseSink, private val 
         }
     }
 
-    private fun setEntitlements(e: Entitlements) {
+    private fun updateEntitlements(e: Entitlements) {
         entitlements = e
         sink.onEntitlements(e)
     }
