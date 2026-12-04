@@ -13,18 +13,14 @@ import kotlin.math.abs
 // Port of CosmicaTests/BigTestSupport.swift: assertions comparing a `Big` with a Double, so the
 // tests read like the Swift ones.
 
-/** Big vs Double, equal to 12 significant digits. */
-fun assertEq(a: Big, b: Double, message: String = "") {
-    val tolerance = maxOf(abs(b), a.magnitude.double) * 1e-12
-    assertTrue("$a is not $b. $message", (a - Big(b)).magnitude <= Big(tolerance))
-}
-
+/** Big (or null) vs Double, equal to 12 significant digits. One function: Big and Big? share a JVM signature. */
 fun assertEq(a: Big?, b: Double, message: String = "") {
     if (a == null) {
         fail("null is not $b. $message")
         return
     }
-    assertEq(a, b, message)
+    val tolerance = maxOf(abs(b), a.magnitude.double) * 1e-12
+    assertTrue("$a is not $b. $message", (a - Big(b)).magnitude <= Big(tolerance))
 }
 
 fun assertEq(a: Big, b: Double, accuracy: Double, message: String = "") {
