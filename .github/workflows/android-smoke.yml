@@ -10,13 +10,14 @@ on:
         required: false
   push:
     branches: [android]
-    paths: [".github/workflows/android-smoke.yml"]
+    paths: [".github/workflows/android-smoke.yml", "scripts/android_smoke.sh"]
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -39,24 +40,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            mkdir -p shots
-            adb install -r apk/*.apk
-            adb logcat -c
-            adb shell monkey -p com.compofelice.cosmica -c android.intent.category.LAUNCHER 1
-            sleep 15
-            adb exec-out screencap -p > shots/01-launch.png
-            for i in 1 2 3 4 5 6; do adb shell input tap 540 2050; sleep 1; done
-            adb shell input keyevent KEYCODE_BACK || true
-            sleep 3
-            adb exec-out screencap -p > shots/02-after-onboarding.png
-            n=3; for x in 108 324 540 756 972; do adb shell input tap $x 2300; sleep 4; adb exec-out screencap -p > shots/0$n-tab-$x.png; n=$((n+1)); done
-            adb shell input tap 540 1300; sleep 2
-            adb exec-out screencap -p > shots/08-tap.png
-            adb logcat -d > shots/logcat.txt
-            adb shell pidof com.compofelice.cosmica > /dev/null || { echo "::error::app is not running"; grep -E "FATAL|AndroidRuntime" -A20 shots/logcat.txt | head -80; exit 1; }
-            if grep -q "FATAL EXCEPTION" shots/logcat.txt; then echo "::error::crash"; grep -A30 "FATAL EXCEPTION" shots/logcat.txt | head -80; exit 1; fi
-            echo "smoke ok"
+          script: adb install -r apk/*.apk && bash scripts/android_smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
