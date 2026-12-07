@@ -28,11 +28,11 @@ android {
         targetSdk = 36
         // Bump versionCode for every Play upload (CI refuses a code Play already has).
         // versionName tracks the iOS content version it matches.
-        versionCode = 1
+        versionCode = 2
         versionName = "4.0.7"
 
         fun prop(name: String) = (project.findProperty("cosmica.$name") as String?)?.trim().orEmpty()
-        // Google's public AdMob test app ID until the Android AdMob app exists.
+        // Live Android AdMob app (gradle.properties); Google's public test app ID if blank. Debug overrides below.
         val testApp = "ca-app-pub-3940256099942544~3347511713"
         manifestPlaceholders["admobAppId"] = prop("admobAppId").ifEmpty { testApp }
         buildConfigField("String", "ADMOB_REWARDED", "\"${prop("admobRewarded")}\"")
@@ -62,6 +62,10 @@ android {
     }
 
     buildTypes {
+        // Debug builds never touch the live AdMob app: test app ID here, test units in AdConfig.
+        debug {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        }
         release {
             val relSigning = signingConfigs.getByName("release")
             if (relSigning.storeFile != null) signingConfig = relSigning
