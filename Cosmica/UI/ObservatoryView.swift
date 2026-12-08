@@ -14,6 +14,9 @@ struct ObservatoryView: View {
     @AppStorage(OrbSkin.storageKey) private var pickedSkin = ""
     @AppStorage(OrbSkin.legacyGoldenKey) private var legacyGolden = true
     @State private var floats: [Floater] = []
+    /// v4.0.9 — measured heights that size the orb (see `orbSide`).
+    @State private var screenHeight: CGFloat = 0
+    @State private var headerHeight: CGFloat = 0
 
     private var skin: OrbSkin {
         OrbSkin.resolve(picked: pickedSkin, legacyGolden: legacyGolden,
@@ -26,20 +29,54 @@ struct ObservatoryView: View {
     var body: some View {
         ZStack {
             background
+            // v4.0.9 — banner overlap fix (1-star AU review: "banner ads cover the upgrades
+            // completely"). On short phones (SE, mini, iPhone-on-iPad) with event banners and
+            // large text, the fixed header + 194pt orb left the generator list ~0pt tall, so the
+            // banner sat exactly where the list should be, and at accessibility sizes the stack
+            // overflowed under the tab bar. Now:
+            //  - the banner is a bottom safe-area inset, so the list always ends above it and
+            //    nothing tappable can sit underneath it;
+            //  - the orb shrinks (down to `minOrb`) so the list keeps `minListHeight`;
+            //  - the HUD chrome caps Dynamic Type at xxxLarge (list rows still scale fully).
             VStack(spacing: 0) {
-                CurrencyBar()
-                tierStrip
-                SeasonalTrailBanner()   // v4.0.4/4.0.5 — Seasonal Trails (time-limited events)
-                BlackFridayBanner()     // v4.0.6 — Black Friday 2026 sale (hidden outside the window)
-                if let event = engine.state.activeEvent {
-                    eventBanner(event)
+                VStack(spacing: 0) {
+                    CurrencyBar()
+                    tierStrip
+                    SeasonalTrailBanner()   // v4.0.4/4.0.5 — Seasonal Trails (time-limited events)
+                    BlackFridayBanner()     // v4.0.6 — Black Friday 2026 sale (hidden outside the window)
+                    if let event = engine.state.activeEvent {
+                        eventBanner(event)
+                    }
                 }
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                 tapZone
                     .overlay(alignment: .topTrailing) { boostChip }
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 generatorList
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
                 BannerAdSlot()
             }
+            // Measured outside the inset, so the orb doesn't resize each time the banner cycles.
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { screenHeight = $0 }
         }
+    }
+
+    /// v4.0.9 — room the generator list always keeps (buy-mode picker + ~2 rows).
+    static let minListHeight: CGFloat = 220
+    /// v4.0.9 — smallest the orb may shrink to so the list keeps `minListHeight`.
+    static let minOrb: CGFloat = 88
+    /// v4.0.9 — height of the banner slot when one may show (AdSizeBanner is 50pt).
+    static let bannerHeight: CGFloat = 50
+
+    /// v4.0.9 — orb size for this screen: full size when it fits, smaller on short screens.
+    private var orbSide: CGFloat {
+        guard screenHeight > 0 else { return orbSize }
+        let banner = ads.removeAdsOwned ? 0 : Self.bannerHeight
+        let room = screenHeight - banner - headerHeight - Self.minListHeight - 2 * tapZoneVerticalPad
+        return min(orbSize, max(Self.minOrb, room))
     }
 
     /// Live banner shown while a Cosmic Event is running. Updates its own remaining-time
@@ -171,7 +208,27 @@ struct ObservatoryView: View {
     private var tapZoneVerticalPad: CGFloat { vSizeClass == .compact ? 8 : 12 }
 
     private var tapZone: some View {
-        ZStack {
+        orb(side: orbSide)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, tapZoneVerticalPad)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                let v = engine.manualTap()
+                haptics.tap()
+                let floater = Floater(value: v, x: CGFloat.random(in: -40...40))
+                withAnimation(.easeOut(duration: 0.7)) {
+                    floats.append(floater)
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+                    floats.removeAll { $0.id == floater.id }
+                }
+            }
+    }
+
+    /// The orb drawn at `orbSize` points (v4.0.9: size passed in, see `orbSide`).
+    private func orb(side orbSize: CGFloat) -> some View {
+        let orbSymbolSize = self.orbSymbolSize * orbSize / self.orbSize
+        return ZStack {
             // v3.2: the picked skin's colour, or the tier colour by default.
             let skin = self.skin
             let orbColor = skin.core ?? engine.state.currentTier.color
@@ -199,20 +256,6 @@ struct ObservatoryView: View {
                     .offset(x: f.x, y: -(orbSize * 0.5 + 10))
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .id(f.id)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, tapZoneVerticalPad)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            let v = engine.manualTap()
-            haptics.tap()
-            let floater = Floater(value: v, x: CGFloat.random(in: -40...40))
-            withAnimation(.easeOut(duration: 0.7)) {
-                floats.append(floater)
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-                floats.removeAll { $0.id == floater.id }
             }
         }
     }
