@@ -72,9 +72,11 @@ final class ScreensUITests: XCTestCase {
             }
             let b = banner.frame, l = list.frame, t = tabBar.frame
             print("LAYOUT \(name) screen=\(app.frame.size) list=\(l) banner=\(b) tabBar=\(t)")
-            XCTAssertLessThanOrEqual(l.maxY, b.minY + 0.5, "\(name): generator list runs under the banner")
+            // ScrollView frames extend into the bottom safe area (content is inset), so measure the
+            // visible list as list top -> banner top, and check the 50pt banner sits above the tab bar.
+            XCTAssertEqual(b.height, 50, accuracy: 1, "\(name): banner slot is \(b.height)pt")
             XCTAssertLessThanOrEqual(b.maxY, t.minY + 0.5, "\(name): banner runs under the tab bar")
-            XCTAssertGreaterThanOrEqual(l.height, 150, "\(name): generator list squeezed to \(l.height)pt")
+            XCTAssertGreaterThanOrEqual(b.minY - l.minY, 150, "\(name): only \(b.minY - l.minY)pt of list above the banner")
         }
     }
 

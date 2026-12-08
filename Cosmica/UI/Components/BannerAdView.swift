@@ -60,7 +60,8 @@ struct BannerAdSlot: View {
                 .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)
-                .background(Color.yellow)
+                .background(Rectangle().fill(Color.yellow))
+                .accessibilityElement(children: .ignore)
                 .accessibilityIdentifier(Self.accessibilityId)
         // v3.1.2 — also wait for consent: a BannerView requests an ad as soon as it's created.
         } else if ads.removeAdsOwned || !ads.sdkStarted {

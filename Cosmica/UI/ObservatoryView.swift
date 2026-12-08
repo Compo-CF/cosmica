@@ -36,24 +36,29 @@ struct ObservatoryView: View {
             // overflowed under the tab bar. Now:
             //  - the banner is a bottom safe-area inset, so the list always ends above it and
             //    nothing tappable can sit underneath it;
-            //  - the orb shrinks (down to `minOrb`) so the list keeps `minListHeight`;
+            //  - the orb shrinks (down to `minOrb`) so the list keeps `minListHeight`, and if even
+            //    that can't fit, the whole screen scrolls as one list;
             //  - the HUD chrome caps Dynamic Type at xxxLarge (list rows still scale fully).
-            VStack(spacing: 0) {
-                VStack(spacing: 0) {
-                    CurrencyBar()
-                    tierStrip
-                    SeasonalTrailBanner()   // v4.0.4/4.0.5 — Seasonal Trails (time-limited events)
-                    BlackFridayBanner()     // v4.0.6 — Black Friday 2026 sale (hidden outside the window)
-                    if let event = engine.state.activeEvent {
-                        eventBanner(event)
+            Group {
+                if layoutFits {
+                    VStack(spacing: 0) {
+                        hud
+                        orbZone
+                        generatorList
                     }
+                } else {
+                    // Too short even with the smallest orb (SE/mini + big text + event banners):
+                    // the whole screen scrolls as one list, so the generators are never squeezed out.
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            hud
+                            orbZone
+                            BuyModePicker()
+                            generatorRows.padding(.top, 8)
+                        }
+                    }
+                    .accessibilityIdentifier("generatorList")
                 }
-                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                tapZone
-                    .overlay(alignment: .topTrailing) { boostChip }
-                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                generatorList
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -71,12 +76,42 @@ struct ObservatoryView: View {
     /// v4.0.9 — height of the banner slot when one may show (AdSizeBanner is 50pt).
     static let bannerHeight: CGFloat = 50
 
+    /// v4.0.9 — height left for the orb once the HUD, banner and minimum list are placed.
+    private var orbRoom: CGFloat {
+        let banner = ads.removeAdsOwned ? 0 : Self.bannerHeight
+        return screenHeight - banner - headerHeight - Self.minListHeight - 2 * tapZoneVerticalPad
+    }
+
     /// v4.0.9 — orb size for this screen: full size when it fits, smaller on short screens.
     private var orbSide: CGFloat {
-        guard screenHeight > 0 else { return orbSize }
-        let banner = ads.removeAdsOwned ? 0 : Self.bannerHeight
-        let room = screenHeight - banner - headerHeight - Self.minListHeight - 2 * tapZoneVerticalPad
-        return min(orbSize, max(Self.minOrb, room))
+        guard screenHeight > 0, headerHeight > 0 else { return orbSize }
+        return min(orbSize, max(Self.minOrb, orbRoom))
+    }
+
+    /// v4.0.9 — false when even the smallest orb leaves the list under `minListHeight`.
+    private var layoutFits: Bool {
+        screenHeight == 0 || headerHeight == 0 || orbRoom >= Self.minOrb
+    }
+
+    /// Currency HUD, tier strip and the time-limited banners (Dynamic Type capped).
+    private var hud: some View {
+        VStack(spacing: 0) {
+            CurrencyBar()
+            tierStrip
+            SeasonalTrailBanner()   // v4.0.4/4.0.5 — Seasonal Trails (time-limited events)
+            BlackFridayBanner()     // v4.0.6 — Black Friday 2026 sale (hidden outside the window)
+            if let event = engine.state.activeEvent {
+                eventBanner(event)
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+    }
+
+    private var orbZone: some View {
+        tapZone
+            .overlay(alignment: .topTrailing) { boostChip }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     /// Live banner shown while a Cosmic Event is running. Updates its own remaining-time
@@ -264,16 +299,20 @@ struct ObservatoryView: View {
         VStack(spacing: 8) {
             BuyModePicker()
             ScrollView {
-                LazyVStack(spacing: 10) {
-                    ForEach(engine.state.generators) { gen in
-                        GeneratorRow(generator: gen)
-                    }
-                }
-                .padding(.horizontal)
-                .padding(.bottom, 16)
+                generatorRows
             }
             .accessibilityIdentifier("generatorList")
         }
+    }
+
+    private var generatorRows: some View {
+        LazyVStack(spacing: 10) {
+            ForEach(engine.state.generators) { gen in
+                GeneratorRow(generator: gen)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.bottom, 16)
     }
 }
 
