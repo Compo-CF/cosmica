@@ -4,7 +4,7 @@ name: iOS build and tests
 # audit). Ad-hoc signed, see scripts/ci.sh. The repo is public, so macOS minutes are free.
 on:
   push:
-    branches: [v4.0, main]
+    branches: [v4.0, main, 'fix/**', 'banner-repro']
     paths:
       - 'Cosmica/**'
       - 'CosmicaTests/**'
@@ -58,8 +58,17 @@ jobs:
         run: |
           grep -E "error:|Test Case .* failed" screens.log | sort -u | head -80 || true
           tail -40 screens.log || true
+      - name: Upload screens artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens-${{ github.ref_name == 'banner-repro' && 'before' || 'run' }}-${{ github.run_id }}
+          path: |
+            shots/
+            small.log
+          if-no-files-found: ignore
       - name: Publish to the ci-screens branch
-        if: success()
+        if: success() && (github.ref_name == 'v4.0' || github.ref_name == 'main')
         run: |
           SHA=$(git rev-parse --short HEAD)
           mkdir -p /tmp/pub && cp shots/*.png /tmp/pub/

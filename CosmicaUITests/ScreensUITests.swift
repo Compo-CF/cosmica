@@ -53,6 +53,31 @@ final class ScreensUITests: XCTestCase {
         if open("Omniverse") { sleep(1); snap("45-xl-omniverse") }
     }
 
+    /// v4.0.9 — the Observatory with a stand-in banner (`-cosmicaDemoAds`), at default and
+    /// accessibility text sizes. Fails if the banner overlaps the generator list or the tab
+    /// bar, or if the list is squeezed below two rows (1-star AU review, Dec 2026).
+    func test_bannerLayout() {
+        for (size, name) in [("UICTContentSizeCategoryL", "50-ads-observatory"),
+                             ("UICTContentSizeCategoryAccessibilityL", "51-ads-xl-observatory")] {
+            app.terminate()
+            app.launchArguments = ["-cosmicaDemo", "-cosmicaDemoAds", "-UIPreferredContentSizeCategoryName", size]
+            app.launch()
+            sleep(4)
+            snap(name)
+            let banner = app.descendants(matching: .any)["bannerAdSlot"].firstMatch
+            let list = app.scrollViews["generatorList"].firstMatch
+            let tabBar = app.tabBars.firstMatch
+            guard banner.waitForExistence(timeout: 3), list.exists, tabBar.exists else {
+                XCTFail("\(name): banner/list/tab bar not found"); continue
+            }
+            let b = banner.frame, l = list.frame, t = tabBar.frame
+            print("LAYOUT \(name) screen=\(app.frame.size) list=\(l) banner=\(b) tabBar=\(t)")
+            XCTAssertLessThanOrEqual(l.maxY, b.minY + 0.5, "\(name): generator list runs under the banner")
+            XCTAssertLessThanOrEqual(b.maxY, t.minY + 0.5, "\(name): banner runs under the tab bar")
+            XCTAssertGreaterThanOrEqual(l.height, 150, "\(name): generator list squeezed to \(l.height)pt")
+        }
+    }
+
     // MARK: Helpers
 
     private func tab(_ label: String) {

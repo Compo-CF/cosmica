@@ -7,6 +7,11 @@ import Foundation
 enum DemoMode {
     static let argument = "-cosmicaDemo"
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains(argument) }
+    /// v4.0.9 — `-cosmicaDemoAds` (with `-cosmicaDemo`): draw a placeholder banner where the
+    /// AdMob banner goes, so screenshot runs show the real ad layout.
+    static var showsAdPlaceholder: Bool {
+        isActive && ProcessInfo.processInfo.arguments.contains("-cosmicaDemoAds")
+    }
 
     /// Every layer open: past the Omniverse door, a few collapses in, nodes bought.
     static func state(now: Date = Date()) -> GameState {

@@ -47,15 +47,22 @@ for test in manifest:
 print(f"exported {n} screenshots")
 PY
 # v4.0.1 — small-screen pass: the large-text walk again on the smallest iPhone available.
-SMALL=$(xcrun simctl list devices available | grep -E "iPhone (SE|16e|1[0-9] mini)" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1 || true)
+SMALL=$(xcrun simctl list devices available | grep -E "iPhone SE" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1 || true)
+# v4.0.9 — runners ship no SE device; create one (375x667, the shortest iOS 17+ iPhone).
+if [ -z "$SMALL" ]; then
+  RT=$(xcrun simctl list runtimes available | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9-]+' | tail -1 || true)
+  SMALL=$(xcrun simctl create "iPhone SE CI" com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$RT" 2>/dev/null || true)
+fi
+[ -n "$SMALL" ] || SMALL=$(xcrun simctl list devices available | grep -E "iPhone (16e|1[0-9] mini)" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1 || true)
 if [ -n "$SMALL" ]; then
   echo "Small-screen simulator: $(xcrun simctl list devices | grep "$SMALL" | head -1)"
   rm -rf small.xcresult
   xcodebuild -project Cosmica.xcodeproj -scheme CosmicaScreens -destination "id=$SMALL" \
-    -resultBundlePath small.xcresult -only-testing:CosmicaUITests/ScreensUITests/test_captureLargeText \
+    -resultBundlePath small.xcresult -only-testing:CosmicaUITests/ScreensUITests/test_captureLargeText     -only-testing:CosmicaUITests/ScreensUITests/test_bannerLayout \
     -skipPackagePluginValidation -skipMacroValidation \
     CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
     test > small.log 2>&1 || true
+  grep -E "LAYOUT|error:|Test Case .*(passed|failed)" small.log || true
   rm -rf small-raw && xcrun xcresulttool export attachments --path small.xcresult --output-path small-raw || true
   python3 - <<'PY'
 import json, os, re, shutil

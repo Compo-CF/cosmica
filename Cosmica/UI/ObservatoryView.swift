@@ -229,6 +229,7 @@ struct ObservatoryView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 16)
             }
+            .accessibilityIdentifier("generatorList")
         }
     }
 }

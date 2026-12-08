@@ -44,6 +44,7 @@ struct BannerAdView: UIViewRepresentable {
 struct BannerAdSlot: View {
     @Environment(AdManager.self) var ads
     @State private var visible: Bool = true
+    static let accessibilityId = "bannerAdSlot"
 
     /// Seconds the banner is on-screen per cycle.
     private let visibleWindow: TimeInterval = 60
@@ -51,14 +52,25 @@ struct BannerAdSlot: View {
     private let hiddenWindow: TimeInterval = 45
 
     var body: some View {
+        // v4.0.9 — demo/screenshot runs draw a stand-in 50pt banner (no SDK, no request) so
+        // the CI walk can prove the layout leaves room for it. Real users never see this.
+        if DemoMode.showsAdPlaceholder {
+            Text("Test Ad 320×50")
+                .font(.caption.bold())
+                .foregroundStyle(.black)
+                .frame(maxWidth: .infinity)
+                .frame(height: 50)
+                .background(Color.yellow)
+                .accessibilityIdentifier(Self.accessibilityId)
         // v3.1.2 — also wait for consent: a BannerView requests an ad as soon as it's created.
-        if ads.removeAdsOwned || !ads.sdkStarted {
+        } else if ads.removeAdsOwned || !ads.sdkStarted {
             EmptyView()
         } else {
             BannerAdView(unitId: ads.bannerUnitId)
                 .frame(height: visible ? 50 : 0)
                 .opacity(visible ? 1 : 0)
                 .clipped()
+                .accessibilityIdentifier(Self.accessibilityId)
                 .animation(.easeInOut(duration: 0.45), value: visible)
                 .task {
                     // Endless visibility cycle; ends when the view goes away.
