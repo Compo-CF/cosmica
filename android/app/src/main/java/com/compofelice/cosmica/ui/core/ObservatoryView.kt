@@ -10,6 +10,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -77,14 +87,36 @@ fun ObservatoryView() {
     Box(Modifier.fillMaxSize()) {
         DSLayerBackground(homeLayer(state))
         StarField()
-        Column(Modifier.fillMaxSize().statusBarsPadding()) {
-            CurrencyBar()
-            TierStrip()
-            SeasonalTrailBanner()
-            state.activeEvent?.let { EventBanner(it) }
-            Box(Modifier.fillMaxWidth()) {
-                TapZone()
-                BoostChip(Modifier.align(Alignment.TopEnd))
+        // v4.0.9 — banner overlap fix (iOS 1-star review "banner ads cover the upgrades completely").
+        // The banner is in RootScreen's bottomBar, so it never draws over this screen, but on short
+        // phones with event banners and a large font scale the fixed header + 170dp orb left the
+        // generator list ~0dp tall: the banner sat right where the list should be. Now the orb
+        // shrinks (down to MIN_ORB) so the buy picker + list keep MIN_LIST, and the HUD chrome caps
+        // its font scale at 1.5 (the list rows still scale fully).
+        BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
+            val d = LocalDensity.current
+            var headerPx by remember { mutableIntStateOf(0) }
+            // Smallest height seen = with the cycling banner showing, so the orb doesn't resize each cycle.
+            val seen = remember { mutableStateOf(Dp.Infinity) }
+            val height = maxHeight
+            SideEffect { if (height < seen.value) seen.value = height }
+            val compact = LocalCompactHeight.isCompact()
+            val baseOrb: Dp = if (compact) 140.dp else 170.dp
+            val vPad: Dp = if (compact) 8.dp else 12.dp
+            val room = minOf(height, seen.value) - with(d) { headerPx.toDp() } - MIN_LIST - vPad * 2
+            val orbSize = if (headerPx == 0) baseOrb else room.coerceIn(MIN_ORB, baseOrb)
+        Column(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, 1.5f))) {
+                Column(Modifier.onSizeChanged { headerPx = it.height }) {
+                    CurrencyBar()
+                    TierStrip()
+                    SeasonalTrailBanner()
+                    state.activeEvent?.let { EventBanner(it) }
+                }
+                Box(Modifier.fillMaxWidth()) {
+                    TapZone(orbSize, vPad)
+                    BoostChip(Modifier.align(Alignment.TopEnd))
+                }
             }
             BuyModePicker(buyMode, setBuyMode)
             LazyColumn(
@@ -102,8 +134,13 @@ fun ObservatoryView() {
                 if (!claimable) item(key = "challenge_bottom") { WeeklyChallengeCard() }
             }
         }
+        }
     }
 }
+
+/** v4.0.9 — room the buy picker + generator list always keep, and the smallest the orb may get. */
+private val MIN_LIST = 220.dp
+private val MIN_ORB = 88.dp
 
 /** v4.0: the sky takes the colour of the furthest layer reached. */
 private fun homeLayer(s: GameState): DSLayer = when {
@@ -242,7 +279,7 @@ private class Floater(val id: Long, val value: Big, val dx: Float)
 
 /** The tap orb: radial glow in the skin / tier colour, sparkles glyph, and "+X" floaters on each tap. */
 @Composable
-private fun TapZone() {
+private fun TapZone(orbSize: Dp, vPad: Dp) {
     engineTick()
     val app = LocalApp.current
     val engine = app.engine
@@ -269,11 +306,8 @@ private fun TapZone() {
             },
         contentAlignment = Alignment.Center,
     ) {
-        // Shorter screens get a smaller orb so the generator list has room (iOS compact size class).
-        val compact = LocalCompactHeight.isCompact()
-        val orbSize: Dp = if (compact) 140.dp else 170.dp
-        val symbolSize: Dp = if (compact) 40.dp else 48.dp
-        val vPad: Dp = if (compact) 8.dp else 12.dp
+        // v4.0.9 — orb size comes from ObservatoryView (smaller on short screens so the list has room).
+        val symbolSize: Dp = orbSize * (48f / 170f)
         Box(Modifier.padding(vertical = vPad).size(orbSize), contentAlignment = Alignment.Center) {
             Box(
                 Modifier

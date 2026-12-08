@@ -50,6 +50,17 @@ for i in $(seq 1 15); do adb shell input tap 540 900; done
 sleep 2; shot after-taps
 dump; cp /tmp/ui.xml "$OUT/ui-observatory.xml"
 
+# v4.0.9 — small-phone pass: 360x640dp at 1.3x font, Observatory with the banner showing
+# (banner-overlap check; compare the generator list against the ad in the shots / ui xml).
+adb shell wm size 720x1280; adb shell wm density 320; adb shell settings put system font_scale 1.3
+adb shell am force-stop $PKG; sleep 2
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+sleep 20; tap_text "Observatory" || true; sleep 3; shot small-observatory
+dump; cp /tmp/ui.xml "$OUT/ui-small-observatory.xml"
+adb shell input swipe 360 1050 360 700 300; sleep 2; shot small-observatory-scrolled
+alive "small" || exit 1
+adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0
+
 adb logcat -d > "$OUT/logcat.txt"
 alive "end" || { grep -A30 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -80; exit 1; }
 if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then echo "::error::crash"; grep -A30 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -80; exit 1; fi
