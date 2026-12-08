@@ -13,12 +13,16 @@ settings:
     # extension (App Store rejects an extension whose version differs from
     # its app). scripts/testflight.sh overrides CURRENT_PROJECT_VERSION with the git
     # commit count; the value here only matters for manual Xcode archives.
-    MARKETING_VERSION: "4.0.7"
+    MARKETING_VERSION: "4.0.8"
     CURRENT_PROJECT_VERSION: "40"
     TARGETED_DEVICE_FAMILY: "1"
     ALWAYS_SEARCH_USER_PATHS: NO
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     DEVELOPMENT_TEAM: "7H5T5AR2X5"
+    # 4.0.8 — Meta client token (Meta for Developers > Cosmica > App settings > Advanced).
+    # Injected by CI from the META_CLIENT_TOKEN secret (repo is public); testflight-ci.sh refuses
+    # to ship without it. Empty for local/Mac builds: the SDK then just logs a warning.
+    FACEBOOK_CLIENT_TOKEN: ""
 packages:
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
@@ -26,6 +30,10 @@ packages:
   GoogleUserMessagingPlatform:
     url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
     from: "3.0.0"
+  # 4.0.8 — Meta SDK, core only, for App-installs campaign attribution (Services/MetaAttribution.swift).
+  Facebook:
+    url: https://github.com/facebook/facebook-ios-sdk
+    from: "19.0.0"
 targets:
   Cosmica:
     type: application
@@ -65,6 +73,16 @@ targets:
         NSUserTrackingUsageDescription: "Cosmica uses your identifier to show more relevant ads and support the game."
         GADApplicationIdentifier: "ca-app-pub-1927040492403163~7701480321"
         ITSAppUsesNonExemptEncryption: false
+        # 4.0.8 — Meta SDK. Auto event logging + advertiser-ID collection OFF; MetaAttribution
+        # starts the SDK after consent + ATT and turns IDFA collection on only if ATT is authorized.
+        FacebookAppID: "1463695968520612"
+        FacebookClientToken: "$(FACEBOOK_CLIENT_TOKEN)"
+        FacebookDisplayName: Cosmica
+        FacebookAutoLogAppEventsEnabled: false
+        FacebookAdvertiserIDCollectionEnabled: false
+        LSApplicationQueriesSchemes:
+          - fbapi
+          - fb-messenger-share-api
         # 4.0.7 — SKAdNetwork IDs (50, from Critter Conga's list: Google cstr6suwn9, Meta v9wttpbfk9 + n38lu8286q)
         # so Meta can optimize installs and AdMob bidding gets attribution.
         SKAdNetworkItems:
@@ -140,6 +158,8 @@ targets:
         product: GoogleMobileAds
       - package: GoogleUserMessagingPlatform
         product: GoogleUserMessagingPlatform
+      - package: Facebook
+        product: FacebookCore
       - target: CosmicaWidget   # embedded in PlugIns/
     entitlements:
       path: Generated/Cosmica.entitlements

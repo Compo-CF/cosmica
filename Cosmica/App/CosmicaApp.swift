@@ -157,6 +157,7 @@ struct CosmicaApp: App {
                 notif.scheduleAll(engine: engine)
             case .active:
                 sound.resume()
+                MetaAttribution.didBecomeActive()   // v4.0.8 — no-op until started
                 // v4.0.2 — a warm resume (app kept in memory) used to skip offline
                 // earnings entirely: no Night Shift ×4, no cap, no welcome-back sheet.
                 if launched, engine.offlinePending, !DemoMode.isActive { settleOffline() }
@@ -198,6 +199,8 @@ struct CosmicaApp: App {
         if consent.canRequestAds {
             ads.startAfterConsent(removeAdsOwned: iap.removeAdsOwned)
         }
+        // v4.0.8 — Meta SDK for install-ad attribution, after consent + ATT (see MetaAttribution).
+        MetaAttribution.start()
     }
 
     /// v3.0.2 — adopt the iCloud save when it holds more lasting progress than

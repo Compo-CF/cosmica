@@ -33,7 +33,7 @@ xcodebuild archive \
   -skipPackagePluginValidation -skipMacroValidation \
   CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" DEVELOPMENT_TEAM="$TEAM_ID" \
   COSMICA_APP_PROFILE="$APP_PROFILE" COSMICA_WIDGET_PROFILE="$WIDGET_PROFILE" \
-  CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+  CURRENT_PROJECT_VERSION="$BUILD_NUMBER" FACEBOOK_CLIENT_TOKEN="${META_CLIENT_TOKEN:-}" \
   > "$BUILD_DIR/archive.log" 2>&1 || true
 [ -d "$ARCHIVE" ] || { echo "archive failed"; grep -E "error:" "$BUILD_DIR/archive.log" | sort -u | head -40; tail -30 "$BUILD_DIR/archive.log"; exit 1; }
 BUILT="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$ARCHIVE/Info.plist")"
@@ -46,6 +46,15 @@ for id in cstr6suwn9 v9wttpbfk9 n38lu8286q; do
   /usr/libexec/PlistBuddy -c 'Print :SKAdNetworkItems' "$APP_PLIST" | grep -q "$id.skadnetwork" || { echo "missing SKAdNetwork $id"; exit 1; }
 done
 [ "$SKAN" -ge 50 ] || { echo "expected 50 SKAdNetworkItems, found $SKAN"; exit 1; }
+# 4.0.8 — Meta SDK keys must be in the shipped Info.plist, with auto logging + IDFA collection off.
+FB_ID="$(/usr/libexec/PlistBuddy -c 'Print :FacebookAppID' "$APP_PLIST" 2>/dev/null || true)"
+FB_TOKEN_LEN="$(/usr/libexec/PlistBuddy -c 'Print :FacebookClientToken' "$APP_PLIST" 2>/dev/null | tr -d '\n' | wc -c | tr -d ' ')"
+FB_AUTO="$(/usr/libexec/PlistBuddy -c 'Print :FacebookAutoLogAppEventsEnabled' "$APP_PLIST" 2>/dev/null || true)"
+FB_IDFA="$(/usr/libexec/PlistBuddy -c 'Print :FacebookAdvertiserIDCollectionEnabled' "$APP_PLIST" 2>/dev/null || true)"
+echo "Meta: app id $FB_ID, client token length $FB_TOKEN_LEN, auto-log $FB_AUTO, IDFA collection $FB_IDFA"
+[ "$FB_ID" = "1463695968520612" ] || { echo "FacebookAppID missing/wrong"; exit 1; }
+[ "$FB_TOKEN_LEN" -ge 20 ] || { echo "FacebookClientToken empty: set the META_CLIENT_TOKEN repo secret"; exit 1; }
+{ [ "$FB_AUTO" = "false" ] && [ "$FB_IDFA" = "false" ]; } || { echo "Meta auto-log / IDFA collection must be false in Info.plist"; exit 1; }
 
 DEST=export; [ "$UPLOAD" -eq 1 ] && DEST=upload
 cat > "$BUILD_DIR/ExportOptions.plist" <<EOF

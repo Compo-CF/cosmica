@@ -69,6 +69,8 @@ jobs:
           python3 scripts/ci/asc_profile.py install "Cosmica Widget AppStore CI"
 
       - name: Build, sign, upload
+        env:
+          META_CLIENT_TOKEN: ${{ secrets.META_CLIENT_TOKEN }}
         run: bash scripts/ci/testflight-ci.sh ${{ github.event.inputs.upload == 'no' && '--no-upload' || '' }}
 
       - name: Logs on failure

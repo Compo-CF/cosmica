@@ -305,6 +305,7 @@ final class IAPManager {
                     markTipped()
                 }
                 await txn.finish()
+                MetaAttribution.logPurchase(product)   // v4.0.8 — no-op unless the Meta SDK started
                 return true
             case .userCancelled:
                 return false
