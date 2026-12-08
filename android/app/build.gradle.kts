@@ -28,8 +28,8 @@ android {
         targetSdk = 36
         // Bump versionCode for every Play upload (CI refuses a code Play already has).
         // versionName tracks the iOS content version it matches.
-        versionCode = 2
-        versionName = "4.0.7"
+        versionCode = 3
+        versionName = "4.0.9"
 
         fun prop(name: String) = (project.findProperty("cosmica.$name") as String?)?.trim().orEmpty()
         // Live Android AdMob app (gradle.properties); Google's public test app ID if blank. Debug overrides below.

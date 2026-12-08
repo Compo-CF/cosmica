@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -91,8 +92,8 @@ fun ObservatoryView() {
         // The banner is in RootScreen's bottomBar, so it never draws over this screen, but on short
         // phones with event banners and a large font scale the fixed header + 170dp orb left the
         // generator list ~0dp tall: the banner sat right where the list should be. Now the orb
-        // shrinks (down to MIN_ORB) so the buy picker + list keep MIN_LIST, and the HUD chrome caps
-        // its font scale at 1.5 (the list rows still scale fully).
+        // shrinks (down to MIN_ORB) so the buy picker + list keep MIN_LIST; if even that can't fit,
+        // the whole screen scrolls as one list. The HUD chrome caps its font scale at 1.5.
         BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
             val d = LocalDensity.current
             var headerPx by remember { mutableIntStateOf(0) }
@@ -105,35 +106,62 @@ fun ObservatoryView() {
             val vPad: Dp = if (compact) 8.dp else 12.dp
             val room = minOf(height, seen.value) - with(d) { headerPx.toDp() } - MIN_LIST - vPad * 2
             val orbSize = if (headerPx == 0) baseOrb else room.coerceIn(MIN_ORB, baseOrb)
-        Column(Modifier.fillMaxSize()) {
-            CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, 1.5f))) {
-                Column(Modifier.onSizeChanged { headerPx = it.height }) {
-                    CurrencyBar()
-                    TierStrip()
-                    SeasonalTrailBanner()
-                    state.activeEvent?.let { EventBanner(it) }
-                }
-                Box(Modifier.fillMaxWidth()) {
-                    TapZone(orbSize, vPad)
-                    BoostChip(Modifier.align(Alignment.TopEnd))
+            // Too short even with the smallest orb (small phone + big font + event banners): the whole
+            // screen scrolls as one list instead, so the generators are never squeezed out.
+            val fits = headerPx == 0 || room >= MIN_ORB
+            val hudDensity = Density(d.density, minOf(d.fontScale, 1.5f))
+            val header: @Composable () -> Unit = {
+                CompositionLocalProvider(LocalDensity provides hudDensity) {
+                    Column(Modifier.onSizeChanged { headerPx = it.height }) {
+                        CurrencyBar()
+                        TierStrip()
+                        SeasonalTrailBanner()
+                        state.activeEvent?.let { EventBanner(it) }
+                    }
                 }
             }
-            BuyModePicker(buyMode, setBuyMode)
-            LazyColumn(
-                Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp),
-                contentPadding = PaddingValues(bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                // iOS shows the Weekly Challenge on the Big Bang tab; on Android it sits in this list:
-                // on top while a reward waits to be claimed, otherwise after the generators.
-                val claimable = engine.challengeClaimable
+            val tapZone: @Composable () -> Unit = {
+                CompositionLocalProvider(LocalDensity provides hudDensity) {
+                    Box(Modifier.fillMaxWidth()) {
+                        TapZone(orbSize, vPad)
+                        BoostChip(Modifier.align(Alignment.TopEnd))
+                    }
+                }
+            }
+            val claimable = engine.challengeClaimable
+            // iOS shows the Weekly Challenge on the Big Bang tab; on Android it sits in this list:
+            // on top while a reward waits to be claimed, otherwise after the generators.
+            val generators: LazyListScope.() -> Unit = {
                 if (claimable) item(key = "challenge_top") { WeeklyChallengeCard() }
                 items(state.generators.map { it.id }, key = { it }) { id ->
                     GeneratorRow(id, buyMode, Modifier.padding(horizontal = 16.dp))
                 }
                 if (!claimable) item(key = "challenge_bottom") { WeeklyChallengeCard() }
             }
-        }
+            if (fits) {
+                Column(Modifier.fillMaxSize()) {
+                    header()
+                    tapZone()
+                    BuyModePicker(buyMode, setBuyMode)
+                    LazyColumn(
+                        Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp),
+                        contentPadding = PaddingValues(bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        content = generators,
+                    )
+                }
+            } else {
+                LazyColumn(
+                    Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    item(key = "hud") { header() }
+                    item(key = "orb") { tapZone() }
+                    item(key = "picker") { BuyModePicker(buyMode, setBuyMode) }
+                    generators()
+                }
+            }
         }
     }
 }
