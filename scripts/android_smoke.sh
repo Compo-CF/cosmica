@@ -57,7 +57,7 @@ adb shell am force-stop $PKG; sleep 2
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 20; tap_text "Claim" || true; sleep 2; tap_text "Observatory" || true; sleep 3; shot small-observatory
 dump; cp /tmp/ui.xml "$OUT/ui-small-observatory.xml"
-adb shell input swipe 360 1050 360 700 300; sleep 2; shot small-observatory-scrolled
+adb shell input swipe 360 850 360 250 400; sleep 2; shot small-observatory-scrolled
 alive "small" || exit 1
 adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0
 
