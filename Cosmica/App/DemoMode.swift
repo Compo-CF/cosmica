@@ -49,6 +49,21 @@ enum DemoMode {
         for w in VoidWonderCatalog.all { s.wonderLevels[w.id] = 2 }
         s.unlockedAchievementIds = Set(AchievementCatalog.all.prefix(AchievementCatalog.all.count - 6).map(\.id))
         s.challengeStars = 9
+        // store-shots branch only: a Seasonal Trail part-way done, when the clock is inside a window.
+        if let ev = SeasonalTrails.open(now) {
+            for (step, g) in SeasonalTrails.make(ev, s) {
+                var base = g.base, target = g.target
+                if step == .bigBangs || step == .generators {
+                    let amt = g.target.double - g.base.double
+                    base = Big(g.base.double - 0.6 * amt); target = Big(g.base.double + 0.4 * amt)
+                }
+                s.solsticeBaselines[step.rawValue] = base
+                s.solsticeTargets[step.rawValue] = target
+            }
+            s.trailEventId = ev.id
+            s.solsticeMet = [TrailStep.dailies.rawValue, TrailStep.taps.rawValue]
+            s.solsticeClaimed = [TrailStep.dailies.rawValue]
+        }
         return s
     }
 
