@@ -1,0 +1,59 @@
+name: Store screenshot captures (store-shots branch only)
+on:
+  push:
+    branches: [store-shots-410]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture
+        run: |
+          set -x
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+          xcrun simctl list devices available | grep -i "iphone" | head -30
+          SIM=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] Pro Max \(" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | tail -1)
+          echo "SIM=$SIM"
+          # build first with the real clock, then move the clock inside the Winter Solstice Trail window
+          xcodebuild -project Cosmica.xcodeproj -scheme CosmicaScreens -destination "id=$SIM" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
+            build-for-testing > build.log 2>&1 || (tail -80 build.log; exit 1)
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          sudo systemsetup -setusingnetworktime off || true
+          sudo date 122017002026
+          date -u
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
+          xcodebuild -project Cosmica.xcodeproj -scheme CosmicaScreens -destination "id=$SIM" \
+            -resultBundlePath shots.xcresult -only-testing:CosmicaUITests/StoreShotsUITests \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
+            test-without-building > shots.log 2>&1 || true
+          grep -E "Test Case|error" shots.log | head -40 || true
+          sudo sntp -sS time.apple.com || sudo systemsetup -setusingnetworktime on || true
+          date -u
+          xcrun xcresulttool export attachments --path shots.xcresult --output-path raw
+          mkdir -p shots
+          python3 - <<'PY'
+          import json, os, shutil, re
+          m = json.load(open("raw/manifest.json"))
+          for t in m:
+              for a in t.get("attachments", []):
+                  n = a.get("suggestedHumanReadableName") or a["exportedFileName"]
+                  n = re.sub(r"_\d+_[0-9A-F-]{36}", "", os.path.splitext(n)[0])
+                  shutil.copy(os.path.join("raw", a["exportedFileName"]), os.path.join("shots", n + ".png"))
+          print(sorted(os.listdir("shots")))
+          PY
+      - name: Publish to store-shots-out
+        run: |
+          mkdir -p /tmp/pub && cp shots/*.png /tmp/pub/ && cd /tmp/pub
+          git init -q -b store-shots-out
+          git config user.name "cosmica-ci"; git config user.email "cosmica-ci@users.noreply.github.com"
+          git add -A && git commit -qm "store shots"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-shots-out
