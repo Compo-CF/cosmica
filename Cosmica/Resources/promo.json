@@ -1,0 +1,115 @@
+{
+  "version": 2,
+  "updated": "2026-12-10",
+  "studio": "After Hours Dev Studio",
+  "featured": "cosmica",
+  "providerToken": "1600444",
+  "campaignPrefix": "xpromo_",
+  "games": [
+    {
+      "id": "cosmica",
+      "appStoreID": "6784340038",
+      "name": "Cosmica: Idle Universe",
+      "tagline": "An idle galaxy that plays itself.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/cosmica.png",
+      "url": "https://apps.apple.com/app/id6784340038?pt=1600444",
+      "sortWeight": 0,
+      "accent": "#9B5CF6",
+      "featured": true
+    },
+    {
+      "id": "redline-rider",
+      "appStoreID": "6842473170",
+      "name": "Redline Rider: Retro Motocross",
+      "tagline": "Hit the ramps, nail the landing and keep your engine off the redline.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/redline-rider.png",
+      "url": "https://apps.apple.com/app/id6842473170?pt=1600444",
+      "sortWeight": 10,
+      "accent": "#D9572B"
+    },
+    {
+      "id": "golden-mend",
+      "appStoreID": "6841112809",
+      "name": "Golden Mend: Kintsugi",
+      "tagline": "Mend broken pottery and snow globes with gold.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/golden-mend.png",
+      "url": "https://apps.apple.com/app/id6841112809?pt=1600444",
+      "sortWeight": 20,
+      "accent": "#B8893A"
+    },
+    {
+      "id": "low-and-slow",
+      "appStoreID": "6823629432",
+      "name": "Merge BBQ: Low & Slow",
+      "tagline": "Merge your way to a Texas BBQ town. Real-time smokers.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/low-and-slow.png",
+      "url": "https://apps.apple.com/app/id6823629432?pt=1600444",
+      "sortWeight": 30,
+      "accent": "#C8562B"
+    },
+    {
+      "id": "wanderdeck",
+      "appStoreID": "6836925909",
+      "name": "Wanderdeck: Solitaire Tour",
+      "tagline": "A world tour of classic solitaire. Six games, every deal winnable.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/wanderdeck.png",
+      "url": "https://apps.apple.com/app/id6836925909?pt=1600444",
+      "sortWeight": 40,
+      "accent": "#785FA9"
+    },
+    {
+      "id": "neatly",
+      "appStoreID": "6832097718",
+      "name": "Neatly: Cozy Organizing",
+      "tagline": "Cozy organizing puzzles. Put every little thing in its place.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/neatly.png",
+      "url": "https://apps.apple.com/app/id6832097718?pt=1600444",
+      "sortWeight": 50,
+      "accent": "#9C6D4B",
+      "playPackage": "com.compofelice.neatly",
+      "playURL": "https://play.google.com/store/apps/details?id=com.compofelice.neatly"
+    },
+    {
+      "id": "ghostline",
+      "appStoreID": "6830660705",
+      "name": "Ghostline: Idle Racer",
+      "tagline": "Idle retro racer. Chase your own ghost lap.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/ghostline.png",
+      "url": "https://apps.apple.com/app/id6830660705?pt=1600444",
+      "sortWeight": 60,
+      "accent": "#78375D"
+    },
+    {
+      "id": "alchemica",
+      "appStoreID": "6821057970",
+      "name": "Alchemica: Roguelite",
+      "tagline": "Alchemy roguelite deckbuilder. Brew, combine, survive.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/alchemica.png",
+      "url": "https://apps.apple.com/app/id6821057970?pt=1600444",
+      "sortWeight": 70,
+      "accent": "#70416E"
+    },
+    {
+      "id": "pupdoku",
+      "appStoreID": "6797896315",
+      "name": "Pupdoku: Puppy Puzzles",
+      "tagline": "Cozy logic puzzles. Find the hidden puppies.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/pupdoku.png",
+      "url": "https://apps.apple.com/app/id6797896315?pt=1600444",
+      "sortWeight": 80,
+      "accent": "#E8893A"
+    },
+    {
+      "id": "critter-conga",
+      "appStoreID": "6817339425",
+      "name": "Critter Conga",
+      "tagline": "Lead a conga line of rescued critters.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/critter-conga.png",
+      "url": "https://apps.apple.com/app/id6817339425?pt=1600444",
+      "sortWeight": 90,
+      "accent": "#E0508A",
+      "playPackage": "com.compofelice.critterconga",
+      "playURL": "https://play.google.com/store/apps/details?id=com.compofelice.critterconga"
+    }
+  ]
+}

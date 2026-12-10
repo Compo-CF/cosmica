@@ -1,39 +1,26 @@
 import Foundation
 
-/// v3.5 — one game listed in the "More from After Hours Dev Studio" shelf.
+/// v2 — One game in the "More from After Hours Dev Studio" shelf.
+/// Shared template: app-promo/xpromo/swift/ (copy all four files; change nothing but styling).
 ///
-/// The authoritative list lives at
-/// https://compo-cf.github.io/cosmica/studio-games.json and is fetched by
-/// `StudioShelfProvider`. A bundled copy ships in `Resources/studio-games.json`
-/// so the first launch (and any launch without network) still has data.
-///
-/// Every optional field uses `decodeIfPresent` so adding new fields on the
-/// server never breaks older binaries that haven't been updated yet.
+/// The catalog is https://afterhoursdevstudio.com/promo.json, built by
+/// app-promo/brand/build_linkpage.py from config/apps.json (live games only, featured first).
+/// A bundled copy ships as `promo.json` so first launch and offline launches still have data.
+/// Every optional field uses `decodeIfPresent`, so new server fields never break older binaries.
 struct StudioGame: Codable, Identifiable, Hashable, Sendable {
-    /// Slug, lowercase, kebab-free. Used as the self-exclusion key and in
-    /// ShopStats event names, so changing it detaches historical counts.
     let id: String
-    /// Apple App Store numeric id, as a string for safety with large values.
     let appStoreID: String
     let name: String
     let tagline: String
-    /// Fully-qualified URL to a square icon PNG, 512x512 recommended.
-    /// Served from the Studio Pages bucket so new games don't need an app ship.
     let iconURL: URL
-    /// Lower goes earlier. Omit to sort by position in the JSON.
     var sortWeight: Int?
-    /// Free-form tags for future filtering, e.g. ["idle", "casual"]. Not shown.
-    var audienceTags: [String]?
-    /// App-side override: list `selfID` of any app that should NOT display this
-    /// card. The owning app's own slug is always auto-filtered so a shelf never
-    /// shows the app it's inside.
+    var featured: Bool?
     var hiddenFromApps: [String]?
-    /// Optional cutoff for "Featured" treatment (not yet surfaced in the view).
-    var featuredUntil: Date?
+
+    var isFeatured: Bool { featured ?? false }
 
     enum CodingKeys: String, CodingKey {
-        case id, appStoreID, name, tagline, iconURL
-        case sortWeight, audienceTags, hiddenFromApps, featuredUntil
+        case id, appStoreID, name, tagline, iconURL, sortWeight, featured, hiddenFromApps
     }
 
     init(from decoder: Decoder) throws {
@@ -43,31 +30,27 @@ struct StudioGame: Codable, Identifiable, Hashable, Sendable {
         name           = try c.decode(String.self, forKey: .name)
         tagline        = try c.decode(String.self, forKey: .tagline)
         iconURL        = try c.decode(URL.self,    forKey: .iconURL)
-        sortWeight     = try c.decodeIfPresent(Int.self,       forKey: .sortWeight)
-        audienceTags   = try c.decodeIfPresent([String].self,  forKey: .audienceTags)
-        hiddenFromApps = try c.decodeIfPresent([String].self,  forKey: .hiddenFromApps)
-        featuredUntil  = try c.decodeIfPresent(Date.self,      forKey: .featuredUntil)
+        sortWeight     = try c.decodeIfPresent(Int.self,      forKey: .sortWeight)
+        featured       = try c.decodeIfPresent(Bool.self,     forKey: .featured)
+        hiddenFromApps = try c.decodeIfPresent([String].self, forKey: .hiddenFromApps)
     }
 
     init(id: String, appStoreID: String, name: String, tagline: String, iconURL: URL,
-         sortWeight: Int? = nil, audienceTags: [String]? = nil,
-         hiddenFromApps: [String]? = nil, featuredUntil: Date? = nil) {
+         sortWeight: Int? = nil, featured: Bool? = nil, hiddenFromApps: [String]? = nil) {
         self.id = id
         self.appStoreID = appStoreID
         self.name = name
         self.tagline = tagline
         self.iconURL = iconURL
         self.sortWeight = sortWeight
-        self.audienceTags = audienceTags
+        self.featured = featured
         self.hiddenFromApps = hiddenFromApps
-        self.featuredUntil = featuredUntil
     }
 }
 
-/// Wire format for the hosted JSON. Keeps room to add catalog-level fields
-/// (e.g. a global "paused" flag) without touching the per-game schema.
 struct StudioCatalog: Codable, Sendable {
     let version: Int
-    let updated: String?
     let games: [StudioGame]
+    var providerToken: String?
+    var campaignPrefix: String?
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// v3.5 — Horizontal "More from After Hours Dev Studio" shelf.
+/// v3.5 (shelf v2, 2026-12-10: afterhoursdevstudio.com/promo.json, FEATURED tag, ct=xpromo_cosmica) — Horizontal "More from After Hours Dev Studio" shelf.
 ///
 /// Reads from the injected `StudioShelfProvider` and renders one card per game.
 /// Taps present `AppStoreProductSheet` so the user stays in Cosmica. Impressions
@@ -40,7 +40,9 @@ struct StudioShelfView: View {
             Task { await provider.refresh() }
         }
         .sheet(item: $selectedGame) { game in
-            AppStoreProductSheet(appStoreID: game.appStoreID)
+            AppStoreProductSheet(appStoreID: game.appStoreID,
+                                 providerToken: provider.providerToken,
+                                 campaignToken: provider.campaignToken)
                 .ignoresSafeArea()
         }
     }
@@ -65,7 +67,18 @@ struct StudioShelfView: View {
             selectedGame = game
         } label: {
             VStack(alignment: .leading, spacing: 8) {
-                icon(game)
+                HStack(alignment: .top) {
+                    icon(game)
+                    Spacer(minLength: 0)
+                    if game.isFeatured {
+                        Text("FEATURED")
+                            .font(.caption2.weight(.bold))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 3)
+                            .background(.yellow, in: Capsule())
+                            .foregroundStyle(.black)
+                    }
+                }
                 Text(game.name)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
