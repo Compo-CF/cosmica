@@ -1,0 +1,343 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Cosmica.xcodeproj -scheme CosmicaScreens -destination id=CAB8FC0E-A154-4E0F-B7AC-0878D41C2D32 -resultBundlePath small.xcresult "-only-testing:CosmicaUITests/ScreensUITests/test_captureLargeText" "-only-testing:CosmicaUITests/ScreensUITests/test_bannerLayout" -skipPackagePluginValidation -skipMacroValidation CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= test
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGN_STYLE = Manual
+    DEVELOPMENT_TEAM = 
+    PROVISIONING_PROFILE_SPECIFIER = 
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git @ 3.1.0
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads.git @ 12.14.0
+  Facebook: https://github.com/facebook/facebook-ios-sdk @ 19.0.1
+
+Writing result bundle at path:
+	/Users/runner/work/cosmica/cosmica/small.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:CAB8FC0E-A154-4E0F-B7AC-0878D41C2D32, OS:26.5, name:iPhone SE CI }
+{ platform:iOS Simulator, arch:x86_64, id:CAB8FC0E-A154-4E0F-B7AC-0878D41C2D32, OS:26.5, name:iPhone SE CI }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (12 targets)
+    Target 'CosmicaUITests' in project 'Cosmica'
+        ➜ Explicit dependency on target 'Cosmica' in project 'Cosmica'
+    Target 'Cosmica' in project 'Cosmica'
+        ➜ Explicit dependency on target 'CosmicaWidget' in project 'Cosmica'
+        ➜ Explicit dependency on target 'GoogleMobileAds' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+        ➜ Explicit dependency on target 'FacebookCore' in project 'Facebook'
+    Target 'FacebookCore' in project 'Facebook'
+        ➜ Explicit dependency on target 'FacebookCore' in project 'Facebook'
+        ➜ Explicit dependency on target 'Facebook_FacebookCore' in project 'Facebook'
+        ➜ Explicit dependency on target 'FacebookAEM' in project 'Facebook'
+    Target 'FacebookCore' in project 'Facebook'
+        ➜ Explicit dependency on target 'Facebook_FacebookCore' in project 'Facebook'
+        ➜ Explicit dependency on target 'FacebookAEM' in project 'Facebook'
+    Target 'FacebookAEM' in project 'Facebook'
+        ➜ Explicit dependency on target 'Facebook_FacebookAEM' in project 'Facebook'
+    Target 'Facebook_FacebookAEM' in project 'Facebook' (no dependencies)
+    Target 'Facebook_FacebookCore' in project 'Facebook' (no dependencies)
+    Target 'GoogleMobileAds' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleMobileAdsTarget' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+    Target 'GoogleMobileAdsTarget' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+    Target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+        ➜ Explicit dependency on target 'UserMessagingPlatformTarget' in project 'GoogleUserMessagingPlatform'
+    Target 'UserMessagingPlatformTarget' in project 'GoogleUserMessagingPlatform' (no dependencies)
+    Target 'CosmicaWidget' in project 'Cosmica' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/cosmica/cosmica/Cosmica/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 1f7c4c749a896d3b042816f1b5e2a752
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/XCBuildData/1f7c4c749a896d3b042816f1b5e2a752.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/cosmica/cosmica/Cosmica.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookCore.bundle/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Facebook.build/Debug-iphonesimulator/Facebook_FacebookCore.build/empty-Facebook_FacebookCore.plist (in target 'Facebook_FacebookCore' from project 'Facebook')
+    cd /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/SourcePackages/checkouts/facebook-ios-sdk
+    builtin-infoPlistUtility /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Facebook.build/Debug-iphonesimulator/Facebook_FacebookCore.build/empty-Facebook_FacebookCore.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookCore.bundle/Info.plist
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookAEM.bundle/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Facebook.build/Debug-iphonesimulator/Facebook_FacebookAEM.build/empty-Facebook_FacebookAEM.plist (in target 'Facebook_FacebookAEM' from project 'Facebook')
+    cd /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/SourcePackages/checkouts/facebook-ios-sdk
+    builtin-infoPlistUtility /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Facebook.build/Debug-iphonesimulator/Facebook_FacebookAEM.build/empty-Facebook_FacebookAEM.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookAEM.bundle/Info.plist
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaWidget.appex/Info.plist /Users/runner/work/cosmica/cosmica/Generated/CosmicaWidget-Info.plist (in target 'CosmicaWidget' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-infoPlistUtility /Users/runner/work/cosmica/cosmica/Generated/CosmicaWidget-Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaWidget.appex/Info.plist
+
+CompileAssetCatalogVariant thinned /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app /Users/runner/work/cosmica/cosmica/Cosmica/Resources/Assets.xcassets (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/cosmica/cosmica/Cosmica/Resources/Assets.xcassets --compile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --alternate-app-icon AppIcon-Core --alternate-app-icon AppIcon-Orb --alternate-app-icon AppIcon-Gold --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone14,6 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/cosmica/cosmica/Cosmica/Resources/Assets.xcassets (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-linkAssetCatalog --thinned /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app --plist-output /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Assets.car (in target 'Cosmica' from project 'Cosmica')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/AppIcon60x60@2x.png (in target 'Cosmica' from project 'Cosmica')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/AppIcon76x76@2x~ipad.png (in target 'Cosmica' from project 'Cosmica')
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PlugIns/CosmicaWidget.appex /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaWidget.appex (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaWidget.appex /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PlugIns
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Facebook_FacebookCore.bundle /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookCore.bundle (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookCore.bundle /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Facebook_FacebookAEM.bundle /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookAEM.bundle (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Facebook_FacebookAEM.bundle /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Info.plist /Users/runner/work/cosmica/cosmica/Generated/Info.plist (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-infoPlistUtility /Users/runner/work/cosmica/cosmica/Generated/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Facebook_FacebookAEM.bundle -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Facebook_FacebookCore.bundle -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks/FBAEMKit.framework -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks/FBSDKCoreKit.framework -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks/FBSDKCoreKit_Basics.framework -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks/GoogleMobileAds.framework -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks/UserMessagingPlatform.framework -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PlugIns/CosmicaWidget.appex -o /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Info.plist
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Cosmica.debug.dylib --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.z5Bs1i/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Cosmica.debug.dylib (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Cosmica.debug.dylib
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Cosmica.debug.dylib: replacing existing signature
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/__preview.dylib (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/__preview.dylib
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/__preview.dylib: replacing existing signature
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/Cosmica.build/Cosmica.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app
+/Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app: replacing existing signature
+
+ValidateEmbeddedBinary /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PlugIns/CosmicaWidget.appex (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/PlugIns/CosmicaWidget.appex -signing-cert - -info-plist-path /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app/Info.plist
+
+Validate /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app (in target 'Cosmica' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/Cosmica.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/CosmicaUITests.build/empty-CosmicaUITests.plist (in target 'CosmicaUITests' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-infoPlistUtility /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/CosmicaUITests.build/empty-CosmicaUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/CosmicaUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest (in target 'CosmicaUITests' from project 'Cosmica')
+    cd /Users/runner/work/cosmica/cosmica
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/CosmicaUITests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.z5Bs1i/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Products/Debug-iphonesimulator/CosmicaUITests-Runner.app/PlugIns/CosmicaUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/Cosmica-hgkseoisadhfytdgeqczzvleyxxy/Build/Intermediates.noindex/Cosmica.build/Debug-iphonesimulator/CosmicaUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+2026-12-10 17:32:19.761918+0000 CosmicaUITests-Runner[15100:53677] [Default] Running tests...
+2026-12-10 17:32:20.001056+0000 CosmicaUITests-Runner[15100:55707] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-10 17:32:20.047084+0000 CosmicaUITests-Runner[15100:55706] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[15100]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109644310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108990398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-10 17:32:28.928.
+Test Suite 'CosmicaUITests.xctest' started at 2026-12-10 17:32:28.929.
+Test Suite 'ScreensUITests' started at 2026-12-10 17:32:28.929.
+Test Case '-[CosmicaUITests.ScreensUITests test_bannerLayout]' started.
+    t =     0.00s Start Test at 2026-12-10 17:32:28.931
+    t =     0.95s Set Up
+    t =     0.95s     Open com.centricfiber.cosmica
+    t =     0.95s         Launch com.centricfiber.cosmica
+2026-12-10 17:32:34.569 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-10 17:32:34.571 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.45s             Setting up automation session
+    t =    16.25s             Wait for com.centricfiber.cosmica to idle
+    t =    28.15s Terminate com.centricfiber.cosmica:16013
+    t =    30.25s Open com.centricfiber.cosmica
+    t =    30.25s     Launch com.centricfiber.cosmica
+2026-12-10 17:32:59.233 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-10 17:32:59.233 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    31.73s         Setting up automation session
+    t =    33.82s         Wait for com.centricfiber.cosmica to idle
+    t =    42.45s Added attachment named '50-ads-observatory'
+    t =    42.49s Waiting 3.0s for "bannerAdSlot" Any to exist
+    t =    43.58s     Checking `Expect predicate `existsNoRetry == 1` for object "bannerAdSlot" Any`
+    t =    43.58s         Checking existence of `"bannerAdSlot" Any`
+    t =    45.75s         Capturing element debug description
+    t =    45.75s     Checking existence of `"bannerAdSlot" Any`
+    t =    48.22s Checking existence of `"generatorList" ScrollView`
+    t =    48.38s Checking existence of `TabBar (First Match)`
+    t =    48.54s Find the "bannerAdSlot" Any
+    t =    49.06s Find the "generatorList" ScrollView
+    t =    49.35s Find the TabBar (First Match)
+    t =    49.72s Find the Target Application 'com.centricfiber.cosmica'
+LAYOUT 50-ads-observatory screen=(375.0, 667.0) list=(0.0, 0.0, 375.0, 667.0) banner=(0.0, 534.0, 375.0, 50.0) tabBar=(0.0, 584.0, 375.0, 83.0)
+    t =    49.89s Terminate com.centricfiber.cosmica:16157
+    t =    50.91s Open com.centricfiber.cosmica
+    t =    50.91s     Launch com.centricfiber.cosmica
+2026-12-10 17:33:19.863 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-10 17:33:19.863 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    51.58s         Setting up automation session
+    t =    53.80s         Wait for com.centricfiber.cosmica to idle
+    t =    62.26s Added attachment named '51-ads-xl-observatory'
+    t =    62.26s Waiting 3.0s for "bannerAdSlot" Any to exist
+    t =    63.33s     Checking `Expect predicate `existsNoRetry == 1` for object "bannerAdSlot" Any`
+    t =    63.33s         Checking existence of `"bannerAdSlot" Any`
+    t =    65.58s         Capturing element debug description
+    t =    65.59s     Checking existence of `"bannerAdSlot" Any`
+    t =    67.58s Checking existence of `"generatorList" ScrollView`
+    t =    68.40s Checking existence of `TabBar (First Match)`
+    t =    68.57s Find the "bannerAdSlot" Any
+    t =    69.08s Find the "generatorList" ScrollView
+    t =    69.33s Find the TabBar (First Match)
+    t =    69.50s Find the Target Application 'com.centricfiber.cosmica'
+LAYOUT 51-ads-xl-observatory screen=(375.0, 667.0) list=(0.0, 0.0, 375.0, 667.0) banner=(0.0, 534.0, 375.0, 50.0) tabBar=(0.0, 584.0, 375.0, 83.0)
+    t =    69.63s Tear Down
+Test Case '-[CosmicaUITests.ScreensUITests test_bannerLayout]' passed (75.894 seconds).
+Test Case '-[CosmicaUITests.ScreensUITests test_captureLargeText]' started.
+    t =     0.00s Start Test at 2026-12-10 17:33:44.829
+    t =     0.06s Set Up
+    t =     0.07s     Open com.centricfiber.cosmica
+    t =     0.07s         Launch com.centricfiber.cosmica
+    t =     0.07s             Terminate com.centricfiber.cosmica:16568
+2026-12-10 17:33:45.962 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-10 17:33:45.962 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.67s             Setting up automation session
+    t =     4.04s             Wait for com.centricfiber.cosmica to idle
+    t =    11.27s Terminate com.centricfiber.cosmica:16913
+    t =    13.36s Open com.centricfiber.cosmica
+    t =    13.36s     Launch com.centricfiber.cosmica
+2026-12-10 17:33:58.196 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-10 17:33:58.196 xcodebuild[12695:45361] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.03s         Setting up automation session
+    t =    16.23s         Wait for com.centricfiber.cosmica to idle
+    t =    24.46s Added attachment named '40-xl-observatory'
+    t =    24.46s Waiting 3.0s for "Upgrades" Button to exist
+    t =    25.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Upgrades" Button`
+    t =    25.49s         Checking existence of `"Upgrades" Button`
+    t =    26.25s Tap "Upgrades" Button
+    t =    26.25s     Wait for com.centricfiber.cosmica to idle
+    t =    26.37s     Find the "Upgrades" Button
+    t =    26.74s     Check for interrupting elements affecting "Upgrades" Button
+    t =    27.19s     Synthesize event
+    t =    27.83s     Wait for com.centricfiber.cosmica to idle
+    t =    32.60s Added attachment named '41-xl-upgrades'
+    t =    32.60s Waiting 3.0s for "Shop" Button to exist
+    t =    33.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Shop" Button`
+    t =    33.67s         Checking existence of `"Shop" Button`
+    t =    34.28s Tap "Shop" Button
+    t =    34.28s     Wait for com.centricfiber.cosmica to idle
+    t =    34.43s     Find the "Shop" Button
+    t =    35.10s     Check for interrupting elements affecting "cart" Button
+    t =    35.93s     Synthesize event
+    t =    36.32s     Wait for com.centricfiber.cosmica to idle
+    t =    39.50s Added attachment named '42-xl-shop'
+    t =    39.50s Waiting 3.0s for "Big Bang" Button to exist
+    t =    40.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Big Bang" Button`
+    t =    40.55s         Checking existence of `"Big Bang" Button`
+    t =    40.72s Tap "Big Bang" Button
+    t =    40.73s     Wait for com.centricfiber.cosmica to idle
+    t =    40.79s     Find the "Big Bang" Button
+    t =    40.97s     Check for interrupting elements affecting "burst.fill" Button
+    t =    41.23s     Synthesize event
+    t =    41.60s     Wait for com.centricfiber.cosmica to idle
+    t =    45.12s Added attachment named '43-xl-bigbang'
+    t =    45.12s Swipe up Target Application 'com.centricfiber.cosmica'
+    t =    45.12s     Wait for com.centricfiber.cosmica to idle
+    t =    45.13s     Find the Target Application 'com.centricfiber.cosmica'
+    t =    45.48s     Check for interrupting elements affecting "Cosmica" Application
+    t =    45.68s     Synthesize event
+    t =    46.15s     Wait for com.centricfiber.cosmica to idle
+    t =    49.03s Added attachment named '44-xl-bigbang-lower'
+    t =    49.04s Checking existence of `Button (First Match)`
+    t =    49.71s Find the Button (First Match)
+    t =    50.10s Swipe up Target Application 'com.centricfiber.cosmica'
+    t =    50.10s     Wait for com.centricfiber.cosmica to idle
+    t =    50.12s     Find the Target Application 'com.centricfiber.cosmica'
+    t =    50.35s     Check for interrupting elements affecting "Cosmica" Application
+    t =    50.51s     Synthesize event
+    t =    51.12s     Wait for com.centricfiber.cosmica to idle
+    t =    53.49s Checking existence of `"Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button`
+    t =    53.93s Find the "Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button
+    t =    54.42s Swipe up Target Application 'com.centricfiber.cosmica'
+    t =    54.42s     Wait for com.centricfiber.cosmica to idle
+    t =    54.72s     Find the Target Application 'com.centricfiber.cosmica'
+    t =    55.00s     Check for interrupting elements affecting "Cosmica" Application
+    t =    55.24s     Synthesize event
+    t =    55.71s     Wait for com.centricfiber.cosmica to idle
+    t =    58.14s Checking existence of `"Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button`
+    t =    59.23s Find the "Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button
+    t =    60.64s Swipe up Target Application 'com.centricfiber.cosmica'
+    t =    60.64s     Wait for com.centricfiber.cosmica to idle
+    t =    60.64s     Find the Target Application 'com.centricfiber.cosmica'
+    t =    60.90s     Check for interrupting elements affecting "Cosmica" Application
+    t =    61.54s     Synthesize event
+    t =    62.09s     Wait for com.centricfiber.cosmica to idle
+    t =    63.33s Checking existence of `"Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button`
+    t =    64.36s Find the "Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button
+    t =    65.41s Tap "Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button
+    t =    65.41s     Wait for com.centricfiber.cosmica to idle
+    t =    65.42s     Find the "Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button
+    t =    66.33s     Check for interrupting elements affecting "Omniverse, 42 Echoes  ·  ×43.00 everything, +1" Button
+    t =    66.80s     Synthesize event
+    t =    67.22s     Wait for com.centricfiber.cosmica to idle
+    t =    69.89s Added attachment named '45-xl-omniverse'
+    t =    69.90s Tear Down
+Test Case '-[CosmicaUITests.ScreensUITests test_captureLargeText]' passed (76.216 seconds).
+Test Suite 'ScreensUITests' passed at 2026-12-10 17:35:01.045.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 152.110 (152.116) seconds
+Test Suite 'CosmicaUITests.xctest' passed at 2026-12-10 17:35:01.047.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 152.110 (152.118) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 17:35:01.048.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 152.110 (152.120) seconds
+2026-12-10 17:35:06.582 xcodebuild[12695:45361] [MT] IDETestOperationsObserverDebug: 380.604 elapsed -- Testing started completed.
+2026-12-10 17:35:06.583 xcodebuild[12695:45361] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-10 17:35:06.583 xcodebuild[12695:45361] [MT] IDETestOperationsObserverDebug: 380.604 sec, +380.604 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cosmica/cosmica/small.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
