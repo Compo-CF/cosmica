@@ -1,51 +1,100 @@
 {
   "version": 1,
-  "updated": "2026-11-10",
+  "updated": "2026-12-10",
+  "featured": "cosmica",
   "games": [
     {
       "id": "cosmica",
       "appStoreID": "6784340038",
       "name": "Cosmica: Idle Universe",
-      "tagline": "Idle space game. Prestige, wonders, cosmoi.",
-      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ff/4c/47/ff4c47b9-5705-9af7-87e6-adb8571c54ee/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
-      "sortWeight": 5,
-      "audienceTags": ["idle", "space"]
+      "tagline": "An idle galaxy that plays itself.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/cosmica.png",
+      "sortWeight": 0,
+      "featured": true,
+      "url": "https://apps.apple.com/app/id6784340038?pt=1600444"
     },
     {
-      "id": "ghostline",
-      "appStoreID": "6830660705",
-      "name": "Ghostline: Idle Racer",
-      "tagline": "Idle retro racing. Ghost laps speed up the team.",
-      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/c8/50/62c850e1-80ec-abc0-35c7-8f5e7a9089ee/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/512x512bb.jpg",
+      "id": "redline-rider",
+      "appStoreID": "6842473170",
+      "name": "Redline Rider: Retro Motocross",
+      "tagline": "Hit the ramps, nail the landing and keep your engine off the redline.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/redline-rider.png",
       "sortWeight": 10,
-      "audienceTags": ["idle", "racing"]
+      "url": "https://apps.apple.com/app/id6842473170?pt=1600444"
     },
     {
-      "id": "pupdoku",
-      "appStoreID": "6797896315",
-      "name": "Pupdoku: Puppy Puzzles",
-      "tagline": "Queens-style logic puzzles with a Bones economy.",
-      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/21/68/23/216823e1-42d7-4f97-8294-fe5e99621131/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+      "id": "golden-mend",
+      "appStoreID": "6841112809",
+      "name": "Golden Mend: Kintsugi",
+      "tagline": "Mend broken pottery and snow globes with gold.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/golden-mend.png",
       "sortWeight": 20,
-      "audienceTags": ["puzzle", "casual"]
+      "url": "https://apps.apple.com/app/id6841112809?pt=1600444"
     },
     {
       "id": "low-and-slow",
       "appStoreID": "6823629432",
       "name": "Merge BBQ: Low & Slow",
-      "tagline": "Merge-2 Texas BBQ town-builder and road trip.",
-      "iconURL": "https://compo-cf.github.io/cosmica/studio/low-and-slow.png",
+      "tagline": "Merge your way to a Texas BBQ town. Real-time smokers.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/low-and-slow.png",
       "sortWeight": 30,
-      "audienceTags": ["merge", "casual"]
+      "url": "https://apps.apple.com/app/id6823629432?pt=1600444"
+    },
+    {
+      "id": "wanderdeck",
+      "appStoreID": "6836925909",
+      "name": "Wanderdeck: Solitaire Tour",
+      "tagline": "A world tour of classic solitaire. Six games, every deal winnable.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/wanderdeck.png",
+      "sortWeight": 40,
+      "url": "https://apps.apple.com/app/id6836925909?pt=1600444"
     },
     {
       "id": "neatly",
       "appStoreID": "6832097718",
       "name": "Neatly: Cozy Organizing",
-      "tagline": "Cozy photoreal organizing puzzles.",
-      "iconURL": "https://compo-cf.github.io/cosmica/studio/neatly.png",
-      "sortWeight": 40,
-      "audienceTags": ["cozy", "puzzle"]
+      "tagline": "Cozy organizing puzzles. Put every little thing in its place.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/neatly.png",
+      "sortWeight": 50,
+      "playPackage": "com.compofelice.neatly",
+      "url": "https://apps.apple.com/app/id6832097718?pt=1600444"
+    },
+    {
+      "id": "ghostline",
+      "appStoreID": "6830660705",
+      "name": "Ghostline: Idle Racer",
+      "tagline": "Idle retro racer. Chase your own ghost lap.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/ghostline.png",
+      "sortWeight": 60,
+      "url": "https://apps.apple.com/app/id6830660705?pt=1600444"
+    },
+    {
+      "id": "alchemica",
+      "appStoreID": "6821057970",
+      "name": "Alchemica: Roguelite",
+      "tagline": "Alchemy roguelite deckbuilder. Brew, combine, survive.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/alchemica.png",
+      "sortWeight": 70,
+      "url": "https://apps.apple.com/app/id6821057970?pt=1600444"
+    },
+    {
+      "id": "pupdoku",
+      "appStoreID": "6797896315",
+      "name": "Pupdoku: Puppy Puzzles",
+      "tagline": "Cozy logic puzzles. Find the hidden puppies.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/pupdoku.png",
+      "sortWeight": 80,
+      "url": "https://apps.apple.com/app/id6797896315?pt=1600444"
+    },
+    {
+      "id": "critter-conga",
+      "appStoreID": "6817339425",
+      "name": "Critter Conga",
+      "tagline": "Lead a conga line of rescued critters.",
+      "iconURL": "https://afterhoursdevstudio.com/icons/critter-conga.png",
+      "sortWeight": 90,
+      "playPackage": "com.compofelice.critterconga",
+      "url": "https://apps.apple.com/app/id6817339425?pt=1600444"
     }
   ]
 }
