@@ -106,14 +106,15 @@ fun GeneratorRow(generatorId: String, buyMode: GeneratorBuyMode, modifier: Modif
 
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
+                // M-02: the name takes all the free width (it used to split it 50/50 with a Spacer, which
+                // broke "Observatory" mid-word) and wraps only between words.
+                WordSafeText(
                     gen.name, style = DS.Typo.headline, color = Color.White, maxLines = 2,
-                    overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f),
                 )
                 gen.specializationDetail?.let { spec ->
                     Icon(sfIcon(spec.symbol), contentDescription = spec.name, tint = SysColor.orange, modifier = Modifier.size(14.dp))
                 }
-                Spacer(Modifier.weight(1f))
                 if (autoBuyUnlocked) {
                     Icon(
                         if (autoBuyOn) Icons.Filled.Settings else Icons.Outlined.Settings,
@@ -135,7 +136,7 @@ fun GeneratorRow(generatorId: String, buyMode: GeneratorBuyMode, modifier: Modif
                 Text("${gen.count}", style = DS.Typo.number, color = DS.secondary, maxLines = 1, softWrap = false)
             }
             Text(
-                "${Formatter.short(gen.unitRate(state.upgrades))}/s each",
+                "${Formatter.rate(gen.unitRate(state.upgrades))}/s each",
                 style = DS.Typo.caption.copy(fontFeatureSettings = "tnum"), color = SysColor.green,
             )
         }

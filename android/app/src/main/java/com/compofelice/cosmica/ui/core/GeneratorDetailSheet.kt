@@ -111,8 +111,8 @@ private fun StatBlock(gen: Generator) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         DetailStatRow("Owned", "${gen.count}")
-        DetailStatRow("Per-unit rate", "${Formatter.short(gen.unitRate(upgrades))}/s")
-        DetailStatRow("Total rate", "${Formatter.short(gen.ratePerSecond(upgrades))}/s")
+        DetailStatRow("Per-unit rate", "${Formatter.rate(gen.unitRate(upgrades))}/s")
+        DetailStatRow("Total rate", "${Formatter.rate(gen.ratePerSecond(upgrades))}/s")
         DetailStatRow("Next cost", "${Formatter.short(gen.nextCost)} ✦")
     }
 }

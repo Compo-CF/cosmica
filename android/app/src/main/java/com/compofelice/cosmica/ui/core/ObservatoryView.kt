@@ -2,6 +2,7 @@ package com.compofelice.cosmica.ui.core
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -366,8 +368,35 @@ private fun TapZone(orbSize: Dp, vPad: Dp) {
                     FloaterText(f, orbSize) { floats.remove(f) }
                 }
             }
+            // S-02 (PrimeTestLab): new players saw a glowing star and no instruction. A pulsing hint sits
+            // over the bottom of the orb (no layout change) until the first 10 taps ever.
+            if (engine.state.totalTaps < FIRST_RUN_TAP_HINT) TapHint(Modifier.align(Alignment.BottomCenter))
         }
     }
+}
+
+private const val FIRST_RUN_TAP_HINT = 10L
+
+@Composable
+private fun TapHint(modifier: Modifier) {
+    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "tapHint")
+    val a by pulse.animateFloat(
+        initialValue = 0.55f, targetValue = 1f, label = "tapHintAlpha",
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            tween(900, easing = FastOutSlowInEasing), androidx.compose.animation.core.RepeatMode.Reverse,
+        ),
+    )
+    Text(
+        "Tap the orb to earn Stardust ✦",
+        style = DS.Typo.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
+        color = Color.White, maxLines = 1, softWrap = false,
+        modifier = modifier
+            .wrapContentWidth(unbounded = true)
+            .alpha(a)
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.45f))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+    )
 }
 
 @Composable

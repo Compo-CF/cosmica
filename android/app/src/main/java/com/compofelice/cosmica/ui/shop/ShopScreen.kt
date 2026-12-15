@@ -160,7 +160,7 @@ private fun CurrencyRow() {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text("${Formatter.short(s.stardust)} ✦", style = DS.Typo.number, color = DS.stardust)
-        Text("+${Formatter.short(s.stardustPerSecond)}/sec", style = DS.Typo.caption, color = DS.secondary)
+        Text("+${Formatter.rate(s.stardustPerSecond)}/sec", style = DS.Typo.caption, color = DS.secondary)
         Spacer(Modifier.weight(1f))
         Text("${Formatter.short(s.cosmicShards)} ◈", style = DS.Typo.number, color = ShopColors.cyan)
         if (s.boostMultiplier > 1.0) {
@@ -336,7 +336,7 @@ private fun DoublerCard(markSeen: (String) -> Unit) {
             if (owned) "Owned: every Stardust you earn is doubled, forever ✨"
             else "All Stardust earnings ×2, forever. Stacks with boosts and survives every Big Bang and True Cosmos.",
             extra = if (!owned && rate > 0) ({
-                Text("Right now that's +${Formatter.short(rate)} ✦/s", fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                Text("Right now that's +${Formatter.rate(rate)} ✦/s", fontSize = 12.sp, fontWeight = FontWeight.Bold,
                     color = ShopColors.orange)
             }) else null,
             trailing = if (!owned && price != null) ({

@@ -163,8 +163,8 @@ internal fun openUrl(context: Context, url: String): Boolean = try {
 }
 
 internal object Links {
-    const val PRIVACY = "https://compo-cf.github.io/cosmica/privacy/"
-    const val TERMS = "https://compo-cf.github.io/cosmica/terms/"
+    const val PRIVACY = "https://afterhoursdevstudio.com/cosmica/privacy/#android"  // M-03: opens on the Android section
+    const val TERMS = "https://afterhoursdevstudio.com/cosmica/terms/"
     const val PACKAGE = "com.compofelice.cosmica"
     const val MARKET = "market://details?id=$PACKAGE"
     const val PLAY_WEB = "https://play.google.com/store/apps/details?id=$PACKAGE"

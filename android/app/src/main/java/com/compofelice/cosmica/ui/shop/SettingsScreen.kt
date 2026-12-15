@@ -115,7 +115,7 @@ fun SettingsScreen() {
                     DSStatRow("Prestiges", "${st.prestigeCount}")
                     DSStatRow("Total Taps", "${st.totalTaps}")
                     DSStatRow("Current Tier", st.currentTier.title)
-                    DSStatRow("Earnings / sec", Formatter.short(st.stardustPerSecond) + " ✦/s")
+                    DSStatRow("Earnings / sec", Formatter.rate(st.stardustPerSecond) + " ✦/s")
                     if (st.multiverseCount > 0) {
                         DSStatRow("Void Sparks", Formatter.count(st.voidSparks))
                         DSStatRow("Multiverses Collapsed", "${st.multiverseCount}")

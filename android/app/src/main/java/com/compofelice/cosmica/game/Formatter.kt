@@ -79,6 +79,25 @@ object Formatter {
         return sign + fixed(a, 0)
     }
 
+    /**
+     * Earnings rates (Android vc4, PrimeTestLab M-01). `short` rounds everything under 1,000 to a
+     * whole number, so a lone Backyard Telescope's 0.1/sec read as "+0 /sec" and "0/s each" while
+     * Stardust kept rising. Small rates keep their decimals: "0.1", "0.05", "2.5", "12.3"; 100 and up
+     * fall through to `short` ("128", "4.56K"). Trailing zeros are dropped ("1", not "1.0").
+     */
+    fun rate(value: Double): String {
+        if (!value.isFinite()) return "∞"
+        val a = abs(value)
+        if (a == 0.0 || a >= 100) return short(value)
+        val sign = if (value < 0) "-" else ""
+        if (a < 0.01) return "$sign<0.01"
+        val decimals = if (a < 1) 2 else 1
+        return sign + BigDecimal(a).setScale(decimals, RoundingMode.HALF_EVEN).stripTrailingZeros().toPlainString()
+    }
+
+    fun rate(value: Big): String =
+        if (value.magnitude < 100) rate(value.double) else short(value)
+
     /** "×1.25" for everyday multipliers; "×4.51Qa" once they get large. */
     fun multiplier(value: Double): String {
         if (!value.isFinite()) return "×∞"

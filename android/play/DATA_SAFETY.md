@@ -29,8 +29,11 @@ no account). Optional deletion URL: leave empty.
 Processed ephemerally? No for the ad data. Collected data is not sold for any other purpose.
 
 ## Other App content sections
-- **Privacy policy:** `https://compo-cf.github.io/cosmica/privacy/` (same page as iOS; it already covers AdMob).
-  An Android section must be live on `main` (Pages serves main:/docs) before production; drafted in docs/privacy.md on this branch.
+- **Privacy policy:** `https://afterhoursdevstudio.com/cosmica/privacy/` (one page for both platforms; the old
+  compo-cf.github.io URL in the Console redirects there). Android section `#android` added 2026-12-15 (PrimeTestLab
+  M-03): Auto Backup save, Play Billing, AdMob ad ID / approx location / interactions / diagnostics, UMP consent,
+  In-App Review, Shop counts never uploaded on Android. Re-checked against the table above 2026-12-15: matches.
+  Source snapshot: `~/app-promo/brand/app_pages/cosmica/privacy.html` -> `build_app_pages.py`.
 - **Ads:** Yes, the app contains ads.
 - **App access:** All functionality is available without special access.
 - **Content rating (IARC questionnaire):** Category *Game*. No violence, no sexuality, no language, no

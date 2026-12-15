@@ -28,7 +28,7 @@ android {
         targetSdk = 36
         // Bump versionCode for every Play upload (CI refuses a code Play already has).
         // versionName tracks the iOS content version it matches.
-        versionCode = 3
+        versionCode = 4
         versionName = "4.0.9"
 
         fun prop(name: String) = (project.findProperty("cosmica.$name") as String?)?.trim().orEmpty()

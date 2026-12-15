@@ -299,7 +299,7 @@ private fun HubCurrencyBar() {
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(IOS.green))
-                Text("+${Formatter.short(state.stardustPerSecond)}", fontSize = 18.sp, fontWeight = FontWeight.Black, color = IOS.green)
+                Text("+${Formatter.rate(state.stardustPerSecond)}", fontSize = 18.sp, fontWeight = FontWeight.Black, color = IOS.green)
                 Text("/sec", style = PT.subheadlineBold, color = IOS.green.copy(alpha = 0.75f))
             }
             if (state.boostMultiplier > 1.0) {
@@ -393,11 +393,13 @@ private fun TierCard() {
         if (next != null) {
             // v3.1 — progress in powers of ten (tiers are ~1000× apart).
             PBar(Progress.logProgress(state.lifetimeStardust, tier.threshold, next.threshold), tierColor)
-            Text("Next: ${next.title} at ${Formatter.short(next.threshold)} ✦ lifetime", style = PT.caption, color = DS.secondary)
+            // S-01 (PrimeTestLab): the numbers right under the bar, "522 of 100K ✦".
             Text(
-                "This run: ${Formatter.short(state.lifetimeStardust)} ✦. Tier progress resets on Big Bang.",
-                style = PT.caption2, color = DS.secondary,
+                "${Formatter.short(state.lifetimeStardust)} of ${Formatter.short(next.threshold)} ✦",
+                style = PT.subheadlineBold, color = Color.White,
             )
+            Text("Next: ${next.title} at ${Formatter.short(next.threshold)} ✦ lifetime", style = PT.caption, color = DS.secondary)
+            Text("Counts Stardust earned this run. Tier progress resets on Big Bang.", style = PT.caption2, color = DS.secondary)
         } else {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(

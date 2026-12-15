@@ -67,7 +67,7 @@ fun CurrencyBar(modifier: Modifier = Modifier, translucent: Boolean = true) {
             }
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp)
             .semantics {
-                contentDescription = "$stardustText Stardust, earning ${Formatter.short(rate)} per second, " +
+                contentDescription = "$stardustText Stardust, earning ${Formatter.rate(rate)} per second, " +
                     "${Formatter.short(state.cosmicShards)} Cosmic Shards"
             },
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -115,7 +115,7 @@ private fun RatePill(rate: Big) {
     ) {
         PulsingDot(SysColor.green)
         Text(
-            "+${Formatter.short(rate)}",
+            "+${Formatter.rate(rate)}",
             style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Black, fontFeatureSettings = "tnum"),
             color = SysColor.green, maxLines = 1,
         )
