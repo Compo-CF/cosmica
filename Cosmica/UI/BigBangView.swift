@@ -471,7 +471,13 @@ struct BigBangView: View {
             } else if !iap.removeAdsOwned && ads.interstitialReady {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                     if let root = UIApplication.shared.topMostViewController() {
-                        ads.showInterstitialIfReady(from: root)
+                        // v4.1 — AdPacing: new-player grace, paying players, caps.
+                        ads.showInterstitialIfReady(
+                            from: root,
+                            firstLaunch: engine.state.firstLaunch,
+                            totalBigBangs: engine.state.totalBigBangs,
+                            payingPlayer: iap.automationCoreOwned || iap.supporterOwned
+                                || iap.doublerOwned || iap.premiumOwned)
                     }
                 }
             }

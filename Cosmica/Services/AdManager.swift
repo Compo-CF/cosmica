@@ -41,7 +41,9 @@ final class AdManager: NSObject {
     private var rewardedAd: RewardedAd?
     private var interstitialAd: InterstitialAd?
     private var lastInterstitialShownAt: Date?
-    private let interstitialMinInterval: TimeInterval = 180  // 3 min
+    /// v4.1 — pacing inputs (rules in `AdPacing`; the gap went from 3 to 5 min).
+    private var lastRewardedShownAt: Date?
+    private var interstitialsThisSession = 0
 
     /// v3.1.2 — false until the consent flow allows ads; nothing is requested before then
     /// (BannerAdSlot also waits on this, since a banner loads itself when it appears).
@@ -155,6 +157,7 @@ final class AdManager: NSObject {
         rewardedReady = false
         ad.fullScreenContentDelegate = adWatcher
         watchFullScreenAd(then: onDismiss)
+        lastRewardedShownAt = Date()   // v4.1 — no forced ad right after one the player chose
         ad.present(from: root) {
             onReward()
         }
@@ -201,9 +204,17 @@ final class AdManager: NSObject {
         }
     }
 
-    func showInterstitialIfReady(from root: UIViewController) {
+    /// v4.1 — `AdPacing` decides whether it may show (new-player grace, paying
+    /// players, 5 min gap, daily and session caps, quiet after a rewarded ad).
+    func showInterstitialIfReady(from root: UIViewController,
+                                 firstLaunch: Date, totalBigBangs: Int, payingPlayer: Bool) {
         guard !removeAdsOwned else { return }
-        if let last = lastInterstitialShownAt, Date().timeIntervalSince(last) < interstitialMinInterval { return }
+        let now = Date()
+        let allowed = AdPacing.allowsInterstitial(.init(
+            firstLaunch: firstLaunch, totalBigBangs: totalBigBangs, payingPlayer: payingPlayer,
+            lastInterstitialAt: lastInterstitialShownAt, lastRewardedAt: lastRewardedShownAt,
+            shownToday: AdPacing.shownToday(now), shownThisSession: interstitialsThisSession, now: now))
+        guard allowed else { return }
         guard let ad = interstitialAd, isFresh(interstitialLoadedAt) else {
             interstitialAd = nil
             Task { await loadInterstitial() }
@@ -213,7 +224,9 @@ final class AdManager: NSObject {
         ad.fullScreenContentDelegate = adWatcher
         watchFullScreenAd()
         ad.present(from: root)
-        lastInterstitialShownAt = Date()
+        lastInterstitialShownAt = now
+        interstitialsThisSession += 1
+        AdPacing.recordShown(now)
         interstitialReady = false
         Task { await loadInterstitial() }
     }

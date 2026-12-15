@@ -21,6 +21,7 @@ struct RootView: View {
     @State private var showTipReminder: Bool = false
     @State private var showWhatsNew: Bool = false
     @State private var showTrialOffer: Bool = false
+    @State private var showEngagedOffer: Bool = false
 
     enum Tab: Hashable { case observatory, upgrades, prestige, shop, settings }
 
@@ -74,6 +75,11 @@ struct RootView: View {
         .sheet(isPresented: $showTrialOffer) {
             TrialEndOfferSheet { showTrialOffer = false }
                 .presentationDetents([.medium, .large])
+        }
+        // v4.1 — rare Everything Bundle offer for settled players (rules in EngagedOffer).
+        .sheet(isPresented: $showEngagedOffer) {
+            EngagedOfferSheet { showEngagedOffer = false }
+                .presentationDetents([.medium])
         }
         // Absolute Ascension — highest-priority full-screen moment. Engine flips
         // showAbsoluteCelebration the first time lifetime crosses 1e36 ✦; the sheet
@@ -162,6 +168,7 @@ struct RootView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 20_000_000_000)
                 maybeShowTrialOffer()
+                maybeShowEngagedOffer()
             }
         }
         // Fire the gentle tip reminder at most once per cold launch, after any
@@ -231,6 +238,36 @@ struct RootView: View {
         guard iap.displayPrice(for: leadId) != nil else { return }
         TrialEndOffer.recordShown(forExpiry: expiry, at: now)
         showTrialOffer = true
+    }
+
+    /// v4.1 — the rare Everything Bundle offer. Same "nothing else on screen"
+    /// guards as the trial-end offer; `EngagedOffer` holds the player rules.
+    private func maybeShowEngagedOffer() {
+        let now = Date()
+        guard !showSplash,
+              hasSeenOnboarding,
+              !showOnboarding, !showTipReminder, !showWhatsNew, !showTrialOffer, !showEngagedOffer,
+              offlineSummary == nil,
+              (dailyDismissed || !engine.dailyRewardAvailable),
+              !engine.showAbsoluteCelebration,
+              let top = UIApplication.shared.topMostViewController(),
+              top.presentingViewController == nil,
+              EngagedOffer.shouldShow(.init(
+                  removeAdsOwned: iap.removeAdsOwned,
+                  automationOwned: iap.automationCoreOwned,
+                  premiumOwned: iap.premiumOwned,
+                  totalBigBangs: engine.state.totalBigBangs,
+                  firstLaunch: engine.state.firstLaunch,
+                  trialExpiresAt: engine.state.automationTrialExpiresAt,
+                  timesShown: EngagedOffer.timesShown(),
+                  lastShownAt: EngagedOffer.lastShownAt(),
+                  lastTrialOfferShownAt: TrialEndOffer.lastShownAt(),
+                  now: now))
+        else { return }
+        // Never show a price that can't be bought.
+        guard iap.displayPrice(for: IAPManager.everythingBundleProductId) != nil else { return }
+        EngagedOffer.recordShown(at: now)
+        showEngagedOffer = true
     }
 }
 
