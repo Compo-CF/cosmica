@@ -54,6 +54,7 @@ import com.compofelice.cosmica.LocalApp
 import com.compofelice.cosmica.ads.AdConfig
 import com.compofelice.cosmica.ads.BannerAd
 import com.compofelice.cosmica.game.Big
+import com.compofelice.cosmica.game.services.EngagedOffer
 import com.compofelice.cosmica.game.services.TrialEndOffer
 import com.compofelice.cosmica.store.ProductId
 import com.compofelice.cosmica.ui.core.CorePrefs
@@ -78,6 +79,7 @@ import com.compofelice.cosmica.ui.shop.SettingsScreen
 import com.compofelice.cosmica.ui.shop.ShopScreen
 import com.compofelice.cosmica.ui.shop.TipReminder
 import com.compofelice.cosmica.ui.shop.TipReminderSheet
+import com.compofelice.cosmica.ui.shop.EngagedOfferSheet
 import com.compofelice.cosmica.ui.shop.TrialEndOfferSheet
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -91,7 +93,7 @@ private enum class RootTab(val label: String, val icon: ImageVector) {
 }
 
 /** Which auto-presented bottom sheet is up. Only one at a time, highest priority first. */
-private enum class RootSheet { WELCOME_BACK, DAILY, WHATS_NEW, TIP, TRIAL_END }
+private enum class RootSheet { WELCOME_BACK, DAILY, WHATS_NEW, TIP, TRIAL_END, ENGAGED_OFFER }
 
 /** Cold-launch splash length before it fades (iOS CosmicaApp: 1.7 s, then a 0.45 s fade). */
 private const val SPLASH_MS = 1_700L
@@ -120,6 +122,7 @@ fun RootScreen() {
     var showTip by rememberSaveable { mutableStateOf(false) }
     var showWhatsNew by rememberSaveable { mutableStateOf(false) }
     var showTrialOffer by rememberSaveable { mutableStateOf(false) }
+    var showEngagedOffer by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
 
     val absoluteUp = !showSplash && engine.showAbsoluteCelebration
@@ -208,6 +211,37 @@ fun RootScreen() {
             if (app.price(lead) == null) continue
             TrialEndOffer.recordShown(expiry, now, prefs)
             showTrialOffer = true
+        }
+    }
+
+    // v4.1: a rare Everything Bundle offer for settled players who never started a trial. Rules in EngagedOffer;
+    // same "nothing else on screen" guards as the trial offer, and only once the bundle's price has loaded.
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(20_000)
+            val now = engine.clock()
+            if (showSplash || !hasSeenOnboarding || showTip || showWhatsNew || showTrialOffer || showEngagedOffer) continue
+            if (offline != null || (engine.dailyRewardAvailable && !dailyDismissed)) continue
+            if (engine.showAbsoluteCelebration || engine.showOmniverseDoor) continue
+            if (OpenSheets.count > 0 || app.activity == null) continue
+            val show = EngagedOffer.shouldShow(
+                EngagedOffer.Context(
+                    removeAdsOwned = engine.removeAdsOwned,
+                    automationOwned = engine.automationCoreOwned,
+                    premiumOwned = engine.premiumOwned,
+                    totalBigBangs = engine.state.totalBigBangs,
+                    firstLaunch = engine.state.firstLaunch,
+                    trialExpiresAt = engine.state.automationTrialExpiresAt,
+                    timesShown = EngagedOffer.timesShown(prefs),
+                    lastShownAt = EngagedOffer.lastShownAt(prefs),
+                    lastTrialOfferShownAt = TrialEndOffer.lastShownAt(prefs),
+                    now = now,
+                ),
+            )
+            if (!show) continue
+            if (app.price(ProductId.EVERYTHING_BUNDLE) == null) continue
+            EngagedOffer.recordShown(now, prefs)
+            showEngagedOffer = true
         }
     }
 
@@ -327,6 +361,7 @@ fun RootScreen() {
         showWhatsNew -> RootSheet.WHATS_NEW
         showTip -> RootSheet.TIP
         showTrialOffer -> RootSheet.TRIAL_END
+        showEngagedOffer -> RootSheet.ENGAGED_OFFER
         else -> null
     }
     when (sheet) {
@@ -351,6 +386,9 @@ fun RootScreen() {
         }
         RootSheet.TRIAL_END -> RootBottomSheet(onDismissRequest = { showTrialOffer = false }) { close ->
             TrialEndOfferSheet(onDismiss = close)
+        }
+        RootSheet.ENGAGED_OFFER -> RootBottomSheet(onDismissRequest = { showEngagedOffer = false }) { close ->
+            EngagedOfferSheet(onDismiss = close)
         }
         null -> Unit
     }

@@ -11,6 +11,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import com.compofelice.cosmica.BuildConfig
+import com.compofelice.cosmica.game.services.AdPacing
+import com.compofelice.cosmica.game.services.KeyValueStore
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -40,8 +42,6 @@ object AdConfig {
     val interstitialUnit = pick(BuildConfig.ADMOB_INTERSTITIAL, TEST_INTERSTITIAL)
     val bannerUnit = pick(BuildConfig.ADMOB_BANNER, TEST_BANNER)
 
-    /** iOS AdManager.interstitialMinInterval: at most one interstitial every 3 minutes. */
-    const val INTERSTITIAL_MIN_INTERVAL_MS = 180_000L
     /** iOS AdManager.maxAdAge: a loaded ad older than this is thrown away and reloaded. */
     const val MAX_AD_AGE_MS = 55L * 60 * 1000
     /** Banner cycles visible 60 s / hidden 45 s and collapses its space (idle-game playbook). */
@@ -68,6 +68,8 @@ class AdManager(context: Context) {
     private var interstitial: InterstitialAd? = null
     private var interstitialLoadedAt = 0L
     private var lastInterstitialAt = 0L
+    private var lastRewardedShownAt = 0L
+    private var interstitialsThisSession = 0
     private var loadingRewarded = false
     private var loadingInterstitial = false
 
@@ -123,6 +125,7 @@ class AdManager(context: Context) {
     fun showRewarded(activity: Activity, onReward: () -> Unit, onDismiss: () -> Unit = {}): Boolean {
         val ad = rewarded?.takeIf { fresh(rewardedLoadedAt) } ?: run { rewarded = null; loadRewarded(); return false }
         var earned = false
+        lastRewardedShownAt = System.currentTimeMillis()
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
                 rewarded = null
@@ -150,15 +153,40 @@ class AdManager(context: Context) {
         })
     }
 
-    /** After a manual Big Bang only (iOS rule). Respects the 3-minute floor and Remove Ads; [onDone] always runs. */
-    fun showInterstitialIfReady(activity: Activity, onDone: () -> Unit = {}) {
+    /**
+     * After a manual Big Bang only (iOS rule). [AdPacing] decides (v4.1 parity): nothing in the first 24 h or
+     * before the 3rd Big Bang, never for paying players, 5-minute floor, 4 a day, 3 a session, quiet for 10
+     * minutes after a rewarded ad. [onDone] always runs.
+     */
+    fun showInterstitialIfReady(
+        activity: Activity,
+        firstLaunch: Long,
+        totalBigBangs: Long,
+        payingPlayer: Boolean,
+        store: KeyValueStore,
+        onDone: () -> Unit = {},
+    ) {
         val now = System.currentTimeMillis()
         val ad = interstitial?.takeIf { fresh(interstitialLoadedAt) }
-        if (removeAdsOwned || ad == null || now - lastInterstitialAt < AdConfig.INTERSTITIAL_MIN_INTERVAL_MS) {
+        val allowed = !removeAdsOwned && AdPacing.allowsInterstitial(
+            AdPacing.Context(
+                firstLaunch = firstLaunch,
+                totalBigBangs = totalBigBangs,
+                payingPlayer = payingPlayer,
+                lastInterstitialAt = lastInterstitialAt.takeIf { it > 0 },
+                lastRewardedAt = lastRewardedShownAt.takeIf { it > 0 },
+                shownToday = AdPacing.shownToday(now, store),
+                shownThisSession = interstitialsThisSession,
+                now = now,
+            ),
+        )
+        if (!allowed || ad == null) {
             if (ad == null) loadInterstitial()
             onDone(); return
         }
         lastInterstitialAt = now
+        interstitialsThisSession += 1
+        AdPacing.recordShown(now, store)
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() { interstitial = null; onDone(); loadInterstitial() }
             override fun onAdFailedToShowFullScreenContent(error: AdError) { interstitial = null; onDone(); loadInterstitial() }

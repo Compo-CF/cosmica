@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -108,6 +109,48 @@ fun TrialEndOfferSheet(onDismiss: () -> Unit) {
                     }
                 }.padding(8.dp),
             )
+        }
+        Text(
+            "Not now", fontSize = 13.sp, color = DS.secondary,
+            modifier = Modifier.clickable(onClick = onDismiss).padding(8.dp),
+        )
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+// endregion
+
+// region EngagedOfferSheet
+
+/**
+ * iOS `EngagedOfferSheet` (v4.1): the rare Everything Bundle offer (rules in `EngagedOffer`). One product,
+ * one button, an easy "Not now". The caller only presents it once the bundle's Play price has loaded.
+ */
+@Composable
+fun EngagedOfferSheet(onDismiss: () -> Unit) {
+    val app = LocalApp.current
+    val inFlight = app.billing.purchaseInFlight
+    val price = app.price(ProductId.EVERYTHING_BUNDLE)
+
+    LaunchedEffect(Unit) { app.shopStats.view("engaged_offer") }
+
+    Column(
+        Modifier.fillMaxWidth().background(Color.Black).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Spacer(Modifier.height(24.dp))
+        Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = ShopColors.orange, modifier = Modifier.size(54.dp))
+        Text("Enjoying Cosmica?", style = DS.Typo.title, color = Color.White, textAlign = TextAlign.Center)
+        Text(
+            "Everything Bundle keeps your universe growing while you're away: auto-buy and auto Big Bang, with no ads, for one price.",
+            fontSize = 15.sp, color = DS.secondary, textAlign = TextAlign.Center,
+        )
+        if (price != null) {
+            ShopWideButton(
+                "Everything Bundle · $price", ShopColors.orangeYellow, enabled = !inFlight,
+                subtitle = "Automation + no ads, forever.", minHeight = 56, modifier = Modifier.fillMaxWidth(),
+            ) { app.buy(ProductId.EVERYTHING_BUNDLE) { ok -> if (ok) onDismiss() } }   // AppModel shows any error in its toast
         }
         Text(
             "Not now", fontSize = 13.sp, color = DS.secondary,

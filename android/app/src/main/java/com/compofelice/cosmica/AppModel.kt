@@ -127,10 +127,21 @@ class AppModel(context: Context, val scope: CoroutineScope = MainScope()) : Purc
         if (!shown) toast = "No ad available right now. Try again in a minute."
     }
 
-    /** After a manual Big Bang only (iOS rule); the AdManager applies the 3-minute floor and Remove Ads. */
+    /** Has bought anything that unlocks a feature (iOS `payingPlayer`): never gets a forced ad, and is never pitched the bundle. */
+    val payingPlayer: Boolean
+        get() = engine.removeAdsOwned || engine.automationCoreOwned || engine.supporterOwned ||
+            engine.state.doublerOwned || engine.premiumOwned
+
+    /** After a manual Big Bang only (iOS rule); [com.compofelice.cosmica.game.services.AdPacing] decides (v4.1). */
     fun afterManualBigBang() {
         val act = activity ?: return
-        ads.showInterstitialIfReady(act)
+        ads.showInterstitialIfReady(
+            act,
+            firstLaunch = engine.state.firstLaunch,
+            totalBigBangs = engine.state.totalBigBangs,
+            payingPlayer = payingPlayer,
+            store = prefs,
+        )
     }
 
     fun requestReview(reason: String) = review.maybePrompt(reason, engine.state)
