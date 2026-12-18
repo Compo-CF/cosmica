@@ -71,6 +71,7 @@ struct TrailEvent: Identifiable, Equatable {
 enum SeasonalTrails {
     static let solsticeId = "solstice_2026"
     static let binaryStarsId = "binary_stars_2027"
+    static let cometChaseId = "comet_chase_2027"
 
     /// 13 Dec 2026 16:00 UTC → 10 Jan 2027 16:00 UTC (In-App Event 6838322984).
     static let solstice = TrailEvent(
@@ -100,7 +101,23 @@ enum SeasonalTrails {
                           generatorsManual: 2_000, generatorsAuto: 50_000, weeklies: 2, bestRunFactor: 100),
         orbId: "binary", orbName: "Binary")
 
-    static let all: [TrailEvent] = [solstice, binaryStars]
+    /// 15 Feb 2027 08:00 UTC → 18 Mar 2027 07:00 UTC (an hour after Binary Stars ends; just under
+    /// Apple's 31-day event cap). A comet crosses the sky: the goals lean on building (generators
+    /// first, then Big Bangs) and the run goal asks you to outrun it, ×1,000 your best run.
+    static let cometChase = TrailEvent(
+        id: cometChaseId, title: "Comet Chase", symbol: "sparkles",
+        tint: TrailRGB(r: 0.45, g: 0.95, b: 0.85),
+        openHeadline: "A comet is crossing your sky",
+        pitch: "Five goals to keep pace with a passing comet. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Comet orb, which can only be earned during the event.",
+        comingHeadline: "Coming February 15", runsTo: "runs to March 17.",
+        start: Date(timeIntervalSince1970: 1_802_678_400),
+        end: Date(timeIntervalSince1970: 1_805_353_200),
+        steps: [.generators, .taps, .bigBangs, .dailies, .bestRun],
+        sizes: TrailSizes(dailies: 6, taps: 3_000, bigBangsFirst: 1, bigBangsManual: 15, bigBangsAuto: 75,
+                          generatorsManual: 1_500, generatorsAuto: 40_000, weeklies: 2, bestRunFactor: 1_000),
+        orbId: "comet", orbName: "Comet")
+
+    static let all: [TrailEvent] = [solstice, binaryStars, cometChase]
 
     static func event(id: String) -> TrailEvent? { all.first { $0.id == id } }
     static func open(_ now: Date) -> TrailEvent? { all.first { $0.isOpen(now) } }
@@ -219,7 +236,7 @@ enum SeasonalTrails {
         case .bigBangs:   return "Big Bang, sized to how you play"
         case .generators: return "Buy generators, sized to how you play"
         case .weeklies:   return "Complete \(Int(z.weeklies)) Weekly Challenges"
-        case .bestRun:    return "Beat your best run by ×\(Int(z.bestRunFactor))"
+        case .bestRun:    return "Beat your best run by ×\(Int(z.bestRunFactor).formatted())"
         }
     }
 }

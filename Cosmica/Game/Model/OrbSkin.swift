@@ -13,6 +13,8 @@ enum OrbSkin: String, CaseIterable, Identifiable {
     case frost
     // v4.0.5 — binary: earned only during Binary Stars (Jan 15–Feb 14 2027).
     case binary
+    // v4.1.1 — comet: earned only during Comet Chase (Feb 15–Mar 17 2027).
+    case comet
 
     var id: String { rawValue }
 
@@ -33,6 +35,7 @@ enum OrbSkin: String, CaseIterable, Identifiable {
         case .void:   return "Void"
         case .frost:  return "Frost"
         case .binary: return "Binary"
+        case .comet:  return "Comet"
         }
     }
 
@@ -52,6 +55,9 @@ enum OrbSkin: String, CaseIterable, Identifiable {
         case .binary: return Date() < SeasonalTrails.binaryStars.end
             ? "Finish Binary Stars (Jan 15 – Feb 14)"
             : "Binary Stars 2027 (event ended)"
+        case .comet:  return Date() < SeasonalTrails.cometChase.end
+            ? "Finish Comet Chase (Feb 15 – Mar 17)"
+            : "Comet Chase 2027 (event ended)"
         }
     }
 
@@ -67,6 +73,7 @@ enum OrbSkin: String, CaseIterable, Identifiable {
         case .void:   return Color(red: 0.45, green: 0.20, blue: 0.95)
         case .frost:  return Color(red: 0.86, green: 0.96, blue: 1.00)
         case .binary: return Color(red: 1.00, green: 0.50, blue: 0.74)
+        case .comet:  return Color(red: 0.78, green: 1.00, blue: 0.95)
         }
     }
 
@@ -83,6 +90,7 @@ enum OrbSkin: String, CaseIterable, Identifiable {
         case .void:   return Color(red: 0.85, green: 0.75, blue: 1.00)
         case .frost:  return Color(red: 0.45, green: 0.80, blue: 1.00)
         case .binary: return Color(red: 0.50, green: 0.75, blue: 1.00)
+        case .comet:  return Color(red: 1.00, green: 0.62, blue: 0.30)
         }
     }
 
@@ -97,6 +105,7 @@ enum OrbSkin: String, CaseIterable, Identifiable {
         case .void:   return state.cosmosCount >= 10
         case .frost:  return state.trailOrbsEarned.contains(SeasonalTrails.solsticeId) || state.solsticeOrbEarned
         case .binary: return state.trailOrbsEarned.contains(SeasonalTrails.binaryStarsId)
+        case .comet:  return state.trailOrbsEarned.contains(SeasonalTrails.cometChaseId)
         }
     }
 

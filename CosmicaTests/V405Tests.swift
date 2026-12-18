@@ -27,7 +27,7 @@ final class V405Tests: XCTestCase {
         XCTAssertNil(SeasonalTrails.open(gap))
         XCTAssertEqual(SeasonalTrails.featured(gap)?.id, binary.id)
         XCTAssertEqual(SeasonalTrails.featured(during)?.id, binary.id)
-        XCTAssertNil(SeasonalTrails.featured(binary.end.addingTimeInterval(60)))
+        XCTAssertNotEqual(SeasonalTrails.featured(binary.end.addingTimeInterval(60))?.id, binary.id, "Binary Stars is gone once it ends")
     }
 
     func test_goals_areTwinSized() {
