@@ -26,38 +26,38 @@ enum OrbSkin: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .tier:   return "Tier color"
-        case .golden: return "Golden"
-        case .singularity: return "Singularity"
-        case .aurora: return "Aurora"
-        case .nebula: return "Nebula"
-        case .pulsar: return "Pulsar"
-        case .void:   return "Void"
-        case .frost:  return "Frost"
-        case .binary: return "Binary"
-        case .comet:  return "Comet"
+        case .tier:   return String(localized: "Tier color")
+        case .golden: return String(localized: "Golden")
+        case .singularity: return String(localized: "Singularity")
+        case .aurora: return String(localized: "Aurora")
+        case .nebula: return String(localized: "Nebula")
+        case .pulsar: return String(localized: "Pulsar")
+        case .void:   return String(localized: "Void")
+        case .frost:  return String(localized: "Frost")
+        case .binary: return String(localized: "Binary")
+        case .comet:  return String(localized: "Comet")
         }
     }
 
     /// How to unlock it, shown while locked.
     var requirement: String {
         switch self {
-        case .tier:   return "Changes as you climb the tiers"
-        case .golden: return "Supporter Pack"
-        case .singularity: return "Ultimate Bundle or Deluxe Upgrade"
-        case .aurora: return "Reach Absolute"
-        case .nebula: return "Complete a True Cosmos"
-        case .pulsar: return "Earn 5 Challenge Stars"
-        case .void:   return "Complete 10 True Cosmoi"
+        case .tier:   return String(localized: "Changes as you climb the tiers")
+        case .golden: return String(localized: "Supporter Pack")
+        case .singularity: return String(localized: "Ultimate Bundle or Deluxe Upgrade")
+        case .aurora: return String(localized: "Reach Absolute")
+        case .nebula: return String(localized: "Complete a True Cosmos")
+        case .pulsar: return String(localized: "Earn 5 Challenge Stars")
+        case .void:   return String(localized: "Complete 10 True Cosmoi")
         case .frost:  return Date() < SeasonalTrails.solstice.end
-            ? "Finish the Winter Solstice Trail (until Jan 10)"
-            : "Winter Solstice Trail 2026 (event ended)"
+            ? String(localized: "Finish the Winter Solstice Trail (until Jan 10)")
+            : String(localized: "Winter Solstice Trail 2026 (event ended)")
         case .binary: return Date() < SeasonalTrails.binaryStars.end
-            ? "Finish Binary Stars (Jan 15 – Feb 14)"
-            : "Binary Stars 2027 (event ended)"
+            ? String(localized: "Finish Binary Stars (Jan 15 – Feb 14)")
+            : String(localized: "Binary Stars 2027 (event ended)")
         case .comet:  return Date() < SeasonalTrails.cometChase.end
-            ? "Finish Comet Chase (Feb 15 – Mar 17)"
-            : "Comet Chase 2027 (event ended)"
+            ? String(localized: "Finish Comet Chase (Feb 15 – Mar 17)")
+            : String(localized: "Comet Chase 2027 (event ended)")
         }
     }
 

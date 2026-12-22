@@ -12,26 +12,26 @@ struct OnboardingView: View {
         OnboardingPage(
             symbol: "sparkles",
             color: Color(red: 0.62, green: 0.33, blue: 0.89),
-            title: "Welcome to Cosmica",
-            body: "You're an astronomer charting the universe. Tap the cosmic orb to earn Stardust ✦ — your fundamental currency."
+            title: String(localized: "Welcome to Cosmica"),
+            body: String(localized: "You're an astronomer charting the universe. Tap the cosmic orb to earn Stardust ✦ — your fundamental currency.")
         ),
         OnboardingPage(
             symbol: "scope",
             color: Color(red: 0.30, green: 0.70, blue: 0.95),
-            title: "Build Your Observatory",
-            body: "Spend Stardust on telescopes, probes, and megastructures. Each one earns Stardust automatically — even when the app is closed."
+            title: String(localized: "Build Your Observatory"),
+            body: String(localized: "Spend Stardust on telescopes, probes, and megastructures. Each one earns Stardust automatically — even when the app is closed.")
         ),
         OnboardingPage(
             symbol: "burst.fill",
             color: Color(red: 0.95, green: 0.55, blue: 0.30),
-            title: "Big Bang to Ascend",
-            body: "Your first Big Bang unlocks at 10B lifetime Stardust — reset your generators in exchange for Cosmic Shards ◈, each granting permanent +2% earnings forever. The longer you wait, the more shards you get."
+            title: String(localized: "Big Bang to Ascend"),
+            body: String(localized: "Your first Big Bang unlocks at 10B lifetime Stardust — reset your generators in exchange for Cosmic Shards ◈, each granting permanent +2% earnings forever. The longer you wait, the more shards you get.")
         ),
         OnboardingPage(
             symbol: "cart.fill",
             color: Color(red: 0.40, green: 0.85, blue: 0.50),
-            title: "Boost Your Discovery",
-            body: "The Shop offers temporary 2× boosts and offline catch-ups — earned by watching short ads or purchased directly. Have fun, observer."
+            title: String(localized: "Boost Your Discovery"),
+            body: String(localized: "The Shop offers temporary 2× boosts and offline catch-ups — earned by watching short ads or purchased directly. Have fun, observer.")
         ),
     ]
 
@@ -48,7 +48,7 @@ struct OnboardingView: View {
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
 
                 Button(action: advance) {
-                    Text(page == pages.count - 1 ? "Start Playing" : "Next")
+                    Text(page == pages.count - 1 ? String(localized: "Start Playing") : String(localized: "Next"))
                         .font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 54)
                         .background(

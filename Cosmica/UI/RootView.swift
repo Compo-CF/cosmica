@@ -323,8 +323,8 @@ struct OfflineWelcomeBackSheet: View {
                         HStack {
                             Image(systemName: "play.rectangle.fill")
                             Text(ads.rewardedReady
-                                 ? "Watch Ad · +\(Formatter.short(extra)) ✦ (up to \(Formatter.duration(engine.adCatchUpCap)))"
-                                 : "Ad loading…")
+                                 ? String(localized: "Watch Ad · +\(Formatter.short(extra)) ✦ (up to \(Formatter.duration(engine.adCatchUpCap)))")
+                                 : String(localized: "Ad loading…"))
                         }
                         .font(.subheadline.bold())
                         .frame(maxWidth: .infinity, minHeight: 46)

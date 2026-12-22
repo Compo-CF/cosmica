@@ -40,21 +40,21 @@ enum RiftCatalog {
     static let shortNightRewardPerTier: TimeInterval = 12 * 3600
 
     static let all: [Rift] = [
-        Rift(id: dimStarsId, title: "Dim Stars",
-             rule: "Generators 9–16 produce nothing.",
-             reward: "Generators 1–8 ×10, per tier.", symbol: "moon.stars"),
-        Rift(id: silentVoidId, title: "Silent Void",
-             rule: "Void Sparks and Reality Fragments give no bonus.",
-             reward: "True Cosmos and Multiverse yields ×1.5, per tier.", symbol: "speaker.slash"),
-        Rift(id: heavyVeilId, title: "Heavy Veil",
-             rule: "Dilation starts at 1e100 and counts each ×10 at 40%.",
-             reward: "+0.7% dilation per tier, past Thin the Veil's cap.", symbol: "cloud.fog"),
-        Rift(id: loneHandId, title: "Lone Hand",
-             rule: "No automation of any kind. Taps are worth ×100.",
-             reward: "Taps ×5, per tier.", symbol: "hand.raised"),
-        Rift(id: shortNightId, title: "Short Night",
-             rule: "No offline earnings. Production ×3.",
-             reward: "+12 hours of offline cap, per tier.", symbol: "sunrise"),
+        Rift(id: dimStarsId, title: String(localized: "Dim Stars"),
+             rule: String(localized: "Generators 9–16 produce nothing."),
+             reward: String(localized: "Generators 1–8 ×10, per tier."), symbol: "moon.stars"),
+        Rift(id: silentVoidId, title: String(localized: "Silent Void"),
+             rule: String(localized: "Void Sparks and Reality Fragments give no bonus."),
+             reward: String(localized: "True Cosmos and Multiverse yields ×1.5, per tier."), symbol: "speaker.slash"),
+        Rift(id: heavyVeilId, title: String(localized: "Heavy Veil"),
+             rule: String(localized: "Dilation starts at 1e100 and counts each ×10 at 40%."),
+             reward: String(localized: "+0.7% dilation per tier, past Thin the Veil's cap."), symbol: "cloud.fog"),
+        Rift(id: loneHandId, title: String(localized: "Lone Hand"),
+             rule: String(localized: "No automation of any kind. Taps are worth ×100."),
+             reward: String(localized: "Taps ×5, per tier."), symbol: "hand.raised"),
+        Rift(id: shortNightId, title: String(localized: "Short Night"),
+             rule: String(localized: "No offline earnings. Production ×3."),
+             reward: String(localized: "+12 hours of offline cap, per tier."), symbol: "sunrise"),
     ]
 
     static func rift(id: String) -> Rift? { all.first { $0.id == id } }

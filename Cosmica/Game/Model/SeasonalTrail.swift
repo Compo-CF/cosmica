@@ -75,47 +75,47 @@ enum SeasonalTrails {
 
     /// 13 Dec 2026 16:00 UTC → 10 Jan 2027 16:00 UTC (In-App Event 6838322984).
     static let solstice = TrailEvent(
-        id: solsticeId, title: "Winter Solstice Trail", symbol: "snowflake",
+        id: solsticeId, title: String(localized: "Winter Solstice Trail"), symbol: "snowflake",
         tint: TrailRGB(r: 0.55, g: 0.85, b: 1.0),
-        openHeadline: "The longest night is here",
-        pitch: "Five winter goals. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Frost orb, which can only be earned during the event.",
-        comingHeadline: "Coming December 13", runsTo: "runs to January 10.",
+        openHeadline: String(localized: "The longest night is here"),
+        pitch: String(localized: "Five winter goals. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Frost orb, which can only be earned during the event."),
+        comingHeadline: String(localized: "Coming December 13"), runsTo: String(localized: "runs to January 10."),
         start: Date(timeIntervalSince1970: 1_797_177_600),
         end: Date(timeIntervalSince1970: 1_799_596_800),
         steps: [.dailies, .taps, .bigBangs, .generators, .bestRun],
         sizes: TrailSizes(),
-        orbId: "frost", orbName: "Frost")
+        orbId: "frost", orbName: String(localized: "Frost"))
 
     /// 15 Jan 2027 08:00 UTC → 15 Feb 2027 07:00 UTC (Valentine's Day included everywhere).
     /// Twin stars: every goal comes in twos (2× the Solstice sizes, two weekly challenges).
     static let binaryStars = TrailEvent(
-        id: binaryStarsId, title: "Binary Stars", symbol: "circle.circle.fill",
+        id: binaryStarsId, title: String(localized: "Binary Stars"), symbol: "circle.circle.fill",
         tint: TrailRGB(r: 1.0, g: 0.55, b: 0.78),
-        openHeadline: "Two stars, one orbit",
-        pitch: "Five twin-star goals, each in twos. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Binary orb, which can only be earned during the event.",
-        comingHeadline: "Coming January 15", runsTo: "runs to February 14.",
+        openHeadline: String(localized: "Two stars, one orbit"),
+        pitch: String(localized: "Five twin-star goals, each in twos. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Binary orb, which can only be earned during the event."),
+        comingHeadline: String(localized: "Coming January 15"), runsTo: String(localized: "runs to February 14."),
         start: Date(timeIntervalSince1970: 1_800_000_000),
         end: Date(timeIntervalSince1970: 1_802_674_800),
         steps: [.dailies, .taps, .weeklies, .bigBangs, .bestRun],
         sizes: TrailSizes(dailies: 7, taps: 2_000, bigBangsFirst: 2, bigBangsManual: 20, bigBangsAuto: 100,
                           generatorsManual: 2_000, generatorsAuto: 50_000, weeklies: 2, bestRunFactor: 100),
-        orbId: "binary", orbName: "Binary")
+        orbId: "binary", orbName: String(localized: "Binary"))
 
     /// 15 Feb 2027 08:00 UTC → 18 Mar 2027 07:00 UTC (an hour after Binary Stars ends; just under
     /// Apple's 31-day event cap). A comet crosses the sky: the goals lean on building (generators
     /// first, then Big Bangs) and the run goal asks you to outrun it, ×1,000 your best run.
     static let cometChase = TrailEvent(
-        id: cometChaseId, title: "Comet Chase", symbol: "sparkles",
+        id: cometChaseId, title: String(localized: "Comet Chase"), symbol: "sparkles",
         tint: TrailRGB(r: 0.45, g: 0.95, b: 0.85),
-        openHeadline: "A comet is crossing your sky",
-        pitch: "Five goals to keep pace with a passing comet. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Comet orb, which can only be earned during the event.",
-        comingHeadline: "Coming February 15", runsTo: "runs to March 17.",
+        openHeadline: String(localized: "A comet is crossing your sky"),
+        pitch: String(localized: "Five goals to keep pace with a passing comet. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Comet orb, which can only be earned during the event."),
+        comingHeadline: String(localized: "Coming February 15"), runsTo: String(localized: "runs to March 17."),
         start: Date(timeIntervalSince1970: 1_802_678_400),
         end: Date(timeIntervalSince1970: 1_805_353_200),
         steps: [.generators, .taps, .bigBangs, .dailies, .bestRun],
         sizes: TrailSizes(dailies: 6, taps: 3_000, bigBangsFirst: 1, bigBangsManual: 15, bigBangsAuto: 75,
                           generatorsManual: 1_500, generatorsAuto: 40_000, weeklies: 2, bestRunFactor: 1_000),
-        orbId: "comet", orbName: "Comet")
+        orbId: "comet", orbName: String(localized: "Comet"))
 
     static let all: [TrailEvent] = [solstice, binaryStars, cometChase]
 
@@ -218,12 +218,12 @@ enum SeasonalTrails {
     static func title(_ step: TrailStep, _ s: GameState) -> String {
         let n = goalAmount(step, s)
         switch step {
-        case .dailies:    return "Claim \(Formatter.count(n)) daily rewards"
-        case .taps:       return "Tap the orb \(Formatter.count(n)) times"
-        case .bigBangs:   return n == Big(1) ? "Your first Big Bang" : "Big Bang \(Formatter.count(n)) times"
-        case .generators: return "Buy \(Formatter.count(n)) generators"
-        case .weeklies:   return "Complete \(Formatter.count(n)) Weekly Challenges"
-        case .bestRun:    return "Reach \(Formatter.short(n)) ✦ in one run"
+        case .dailies:    return String(localized: "Claim \(Formatter.count(n)) daily rewards")
+        case .taps:       return String(localized: "Tap the orb \(Formatter.count(n)) times")
+        case .bigBangs:   return n == Big(1) ? String(localized: "Your first Big Bang") : String(localized: "Big Bang \(Formatter.count(n)) times")
+        case .generators: return String(localized: "Buy \(Formatter.count(n)) generators")
+        case .weeklies:   return String(localized: "Complete \(Formatter.count(n)) Weekly Challenges")
+        case .bestRun:    return String(localized: "Reach \(Formatter.short(n)) ✦ in one run")
         }
     }
 
@@ -231,12 +231,12 @@ enum SeasonalTrails {
     static func previewTitle(_ step: TrailStep, _ ev: TrailEvent) -> String {
         let z = ev.sizes
         switch step {
-        case .dailies:    return "Claim daily rewards on \(Int(z.dailies)) days"
-        case .taps:       return "Tap the orb \(Formatter.count(z.taps)) times"
-        case .bigBangs:   return "Big Bang, sized to how you play"
-        case .generators: return "Buy generators, sized to how you play"
-        case .weeklies:   return "Complete \(Int(z.weeklies)) Weekly Challenges"
-        case .bestRun:    return "Beat your best run by ×\(Int(z.bestRunFactor).formatted())"
+        case .dailies:    return String(localized: "Claim daily rewards on \(Int(z.dailies)) days")
+        case .taps:       return String(localized: "Tap the orb \(Formatter.count(z.taps)) times")
+        case .bigBangs:   return String(localized: "Big Bang, sized to how you play")
+        case .generators: return String(localized: "Buy generators, sized to how you play")
+        case .weeklies:   return String(localized: "Complete \(Int(z.weeklies)) Weekly Challenges")
+        case .bestRun:    return String(localized: "Beat your best run by ×\(Int(z.bestRunFactor).formatted())")
         }
     }
 }

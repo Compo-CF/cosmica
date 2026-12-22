@@ -22,18 +22,18 @@ enum Tier: Int, CaseIterable, Codable, Comparable {
 
     var title: String {
         switch self {
-        case .stargazer:             return "Stargazer"
-        case .astronomer:            return "Astronomer"
-        case .astrophysicist:        return "Astrophysicist"
+        case .stargazer:             return String(localized: "Stargazer")
+        case .astronomer:            return String(localized: "Astronomer")
+        case .astrophysicist:        return String(localized: "Astrophysicist")
         case .cosmologist:           return "Cosmologist"
-        case .galacticCartographer:  return "Galactic Cartographer"
-        case .architectOfTheVoid:    return "Architect of the Void"
-        case .demiurge:              return "Demiurge"
-        case .cosmocrat:             return "Cosmocrat"
-        case .omniscient:            return "Omniscient"
-        case .primordial:            return "Primordial"
-        case .transcendent:          return "Transcendent"
-        case .absolute:              return "Absolute"
+        case .galacticCartographer:  return String(localized: "Galactic Cartographer")
+        case .architectOfTheVoid:    return String(localized: "Architect of the Void")
+        case .demiurge:              return String(localized: "Demiurge")
+        case .cosmocrat:             return String(localized: "Cosmocrat")
+        case .omniscient:            return String(localized: "Omniscient")
+        case .primordial:            return String(localized: "Primordial")
+        case .transcendent:          return String(localized: "Transcendent")
+        case .absolute:              return String(localized: "Absolute")
         }
     }
 

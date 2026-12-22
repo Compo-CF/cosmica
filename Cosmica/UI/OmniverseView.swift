@@ -15,7 +15,7 @@ struct OmniverseView: View {
     static let teal = Color(red: 0.35, green: 0.95, blue: 0.85)
 
     /// "1 Echo", "42 Echoes".
-    static func echoes(_ n: Big) -> String { "\(Formatter.count(n)) \(n == 1 ? "Echo" : "Echoes")" }
+    static func echoes(_ n: Big) -> String { n == 1 ? String(localized: "\(Formatter.count(n)) Echo") : String(localized: "\(Formatter.count(n)) Echoes") }
 
     var body: some View {
         ZStack {
@@ -36,7 +36,7 @@ struct OmniverseView: View {
                                 Image(systemName: "tornado").foregroundStyle(Self.teal)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Rifts").font(.headline).foregroundStyle(.white)
-                                    Text(engine.activeRift.map { "In \($0.title)" } ?? "Challenge runs with permanent rewards")
+                                    Text(engine.activeRift.map { String(localized: "In \($0.title)") } ?? String(localized: "Challenge runs with permanent rewards"))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -109,11 +109,11 @@ struct OmniverseView: View {
     private var resetSummaryCard: some View {
         card {
             Text("A collapse resets").font(.headline).foregroundStyle(.white)
-            bullet("Void Sparks (Spark Memory keeps a share), Void Wonders, Reality Fragments")
-            bullet("Cosmic Shards, the Cosmic Tree, generators and the current run")
-            bullet("The Cosmos Goal ladder starts again from the first cosmos")
+            bullet(String(localized: "Void Sparks (Spark Memory keeps a share), Void Wonders, Reality Fragments"))
+            bullet(String(localized: "Cosmic Shards, the Cosmic Tree, generators and the current run"))
+            bullet(String(localized: "The Cosmos Goal ladder starts again from the first cosmos"))
             Text("Kept").font(.headline).foregroundStyle(.white).padding(.top, 4)
-            bullet("Echoes, Omniverse nodes, Cosmic Wonders, achievements, challenge stars, purchases")
+            bullet(String(localized: "Echoes, Omniverse nodes, Cosmic Wonders, achievements, challenge stars, purchases"))
         }
     }
 
@@ -126,7 +126,7 @@ struct OmniverseView: View {
 
     private var nodesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            DSSectionHeader(title: "Omniverse Nodes", note: Self.echoes(engine.state.echoes), layer: .omniverse)
+            DSSectionHeader(title: String(localized: "Omniverse Nodes"), note: Self.echoes(engine.state.echoes), layer: .omniverse)
             ForEach(OmniverseTree.all) { node in
                 OmniverseNodeRow(node: node) {
                     if engine.buyOmniverseNode(id: node.id) { haptics.skillUnlock() } else { haptics.error() }

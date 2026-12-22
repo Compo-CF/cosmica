@@ -58,7 +58,7 @@ struct DailyRewardView: View {
             } label: {
                 HStack {
                     Image(systemName: "play.rectangle.fill")
-                    Text(ads.rewardedReady ? "Watch Ad · Claim ×2" : "Ad loading…")
+                    Text(ads.rewardedReady ? String(localized: "Watch Ad · Claim ×2") : String(localized: "Ad loading…"))
                 }
                 .font(.subheadline.bold())
                 .frame(maxWidth: .infinity, minHeight: 44)

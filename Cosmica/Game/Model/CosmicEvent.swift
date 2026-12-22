@@ -28,11 +28,11 @@ enum CosmicEventEffect: Codable, Hashable {
 
 enum CosmicEventCatalog {
     static let events: [CosmicEvent] = [
-        CosmicEvent(id: "supernova",   name: "Supernova",   detail: "2× Stardust per second", symbol: "sparkles",         duration: 300, effect: .stardustPerSecond(multiplier: 2.0)),
-        CosmicEvent(id: "meteor",      name: "Meteor Shower", detail: "3× tap value",         symbol: "sparkle.magnifyingglass", duration: 180, effect: .tapValue(multiplier: 3.0)),
-        CosmicEvent(id: "gravity",     name: "Gravity Well", detail: "1.5× ✦/s and 1.5× taps", symbol: "circle.hexagongrid.fill", duration: 240, effect: .stardustPerSecond(multiplier: 1.5)),
-        CosmicEvent(id: "wormhole",    name: "Wormhole",     detail: "2× Cosmic Shards from any source", symbol: "tornado", duration: 300, effect: .shardGrantMultiplier(multiplier: 2.0)),
-        CosmicEvent(id: "big_bang",    name: "Big Bang Echo", detail: "+50% Cosmic Shards on next Big Bang", symbol: "burst.fill", duration: 600, effect: .bigBangYield(multiplier: 1.5)),
+        CosmicEvent(id: "supernova",   name: String(localized: "Supernova"),   detail: String(localized: "2× Stardust per second"), symbol: "sparkles",         duration: 300, effect: .stardustPerSecond(multiplier: 2.0)),
+        CosmicEvent(id: "meteor",      name: String(localized: "Meteor Shower"), detail: String(localized: "3× tap value"),         symbol: "sparkle.magnifyingglass", duration: 180, effect: .tapValue(multiplier: 3.0)),
+        CosmicEvent(id: "gravity",     name: String(localized: "Gravity Well"), detail: String(localized: "1.5× ✦/s and 1.5× taps"), symbol: "circle.hexagongrid.fill", duration: 240, effect: .stardustPerSecond(multiplier: 1.5)),
+        CosmicEvent(id: "wormhole",    name: String(localized: "Wormhole"),     detail: String(localized: "2× Cosmic Shards from any source"), symbol: "tornado", duration: 300, effect: .shardGrantMultiplier(multiplier: 2.0)),
+        CosmicEvent(id: "big_bang",    name: String(localized: "Big Bang Echo"), detail: String(localized: "+50% Cosmic Shards on next Big Bang"), symbol: "burst.fill", duration: 600, effect: .bigBangYield(multiplier: 1.5)),
     ]
 
     static func event(id: String) -> CosmicEvent? {

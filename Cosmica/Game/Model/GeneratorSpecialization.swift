@@ -37,34 +37,34 @@ enum GeneratorSpecCatalog {
     static let specs: [GeneratorSpecialization] = [
         GeneratorSpecialization(
             id: "overcharged",
-            name: "Overcharged",
-            detail: "×3 output from this generator. Each one costs twice as much.",
+            name: String(localized: "Overcharged"),
+            detail: String(localized: "×3 output from this generator. Each one costs twice as much."),
             symbol: "flame.fill",
-            flavor: "Runs the instrument past its rated tolerance — bright, hot and expensive.",
+            flavor: String(localized: "Runs the instrument past its rated tolerance — bright, hot and expensive."),
             onlineMultiplier: 3, offlineMultiplier: 3, costMultiplier: 2, resonance: 0
         ),
         GeneratorSpecialization(
             id: "attuned",
-            name: "Resonant",
-            detail: "+10% output to every other generator. No bonus to this one.",
+            name: String(localized: "Resonant"),
+            detail: String(localized: "+10% output to every other generator. No bonus to this one."),
             symbol: "waveform.path.ecg",
-            flavor: "Tuned to the whole array, so everything around it sings a little louder.",
+            flavor: String(localized: "Tuned to the whole array, so everything around it sings a little louder."),
             onlineMultiplier: 1, offlineMultiplier: 1, costMultiplier: 1, resonance: 0.10
         ),
         GeneratorSpecialization(
             id: "steady",
-            name: "Night Shift",
-            detail: "×4 output from this generator while you're away. Normal while you play.",
+            name: String(localized: "Night Shift"),
+            detail: String(localized: "×4 output from this generator while you're away. Normal while you play."),
             symbol: "moon.stars.fill",
-            flavor: "Does its best work when nobody is watching.",
+            flavor: String(localized: "Does its best work when nobody is watching."),
             onlineMultiplier: 1, offlineMultiplier: 4, costMultiplier: 1, resonance: 0
         ),
         GeneratorSpecialization(
             id: "thrifty",
-            name: "Thrifty",
-            detail: "This generator costs half as much. Output unchanged.",
+            name: String(localized: "Thrifty"),
+            detail: String(localized: "This generator costs half as much. Output unchanged."),
             symbol: "tag.fill",
-            flavor: "Built from spare parts. Nobody can tell the difference.",
+            flavor: String(localized: "Built from spare parts. Nobody can tell the difference."),
             onlineMultiplier: 1, offlineMultiplier: 1, costMultiplier: 0.5, resonance: 0
         ),
     ]

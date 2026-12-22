@@ -41,14 +41,14 @@ struct TrialEndOfferSheet: View {
 
             VStack(spacing: 10) {
                 if leadIsBundle, let price = iap.displayPrice(for: IAPManager.everythingBundleProductId) {
-                    offerButton(title: "Everything Bundle · \(price)",
-                                subtitle: "Automation + no ads, forever. Best value.",
+                    offerButton(title: String(localized: "Everything Bundle · \(price)"),
+                                subtitle: String(localized: "Automation + no ads, forever. Best value."),
                                 productId: IAPManager.everythingBundleProductId,
                                 prominent: true)
                 }
                 if let price = iap.displayPrice(for: IAPManager.automationCoreProductId) {
-                    offerButton(title: leadIsBundle ? "Automation only · \(price)" : "Automation Core · \(price)",
-                                subtitle: leadIsBundle ? nil : "Auto-buy and auto Big Bang, forever.",
+                    offerButton(title: leadIsBundle ? String(localized: "Automation only · \(price)") : String(localized: "Automation Core · \(price)"),
+                                subtitle: leadIsBundle ? nil : String(localized: "Auto-buy and auto Big Bang, forever."),
                                 productId: IAPManager.automationCoreProductId,
                                 prominent: !leadIsBundle)
                 }

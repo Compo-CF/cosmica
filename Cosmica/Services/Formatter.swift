@@ -2,6 +2,16 @@ import Foundation
 
 /// Compact formatter for cosmic-scale numbers. 1.23K / 4.56M / 7.89B / 1.23T / 4.56Qa…
 enum Formatter {
+    /// Number style for the language the app is shown in: "1.23K" in English, "1,23K" in
+    /// German and French. Follows the app's language, not the phone's region, so the short
+    /// form and the grouped form ("1.000") never mix styles.
+    static let locale: Locale = {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return language.hasPrefix("en") ? Locale(identifier: "en_US_POSIX") : Locale(identifier: language)
+    }()
+    /// Grouped counts: English players keep their region's separators, as before.
+    private static let groupingLocale: Locale = locale.identifier.hasPrefix("en") ? .current : locale
+
     /// Suffix ladder (powers of 1000). Order: largest threshold first.
     ///
     /// The -decillion tier (1e36 through 1e60) uses `d`-suffixed abbreviations
@@ -47,7 +57,7 @@ enum Formatter {
             var exponent = Int(log10(abs).rounded(.down))
             var mantissa = abs / pow(10, Double(exponent))
             if mantissa >= 9.995 { mantissa /= 10; exponent += 1 }
-            return String(format: "%@%.2fe%d", sign, mantissa, exponent)
+            return String(format: "%@%.2fe%d", locale: locale, sign, mantissa, exponent)
         }
         for (threshold, suffix) in ladder {
             if abs >= threshold {
@@ -55,9 +65,9 @@ enum Formatter {
                 if scaled >= 100 {
                     return String(format: "%@%.0f%@", sign, scaled, suffix)
                 } else if scaled >= 10 {
-                    return String(format: "%@%.1f%@", sign, scaled, suffix)
+                    return String(format: "%@%.1f%@", locale: locale, sign, scaled, suffix)
                 } else {
-                    return String(format: "%@%.2f%@", sign, scaled, suffix)
+                    return String(format: "%@%.2f%@", locale: locale, sign, scaled, suffix)
                 }
             }
         }
@@ -71,7 +81,7 @@ enum Formatter {
     /// late-game shard or fragment multiplier never prints 20 digits.
     static func multiplier(_ value: Double) -> String {
         guard value.isFinite else { return "×∞" }
-        return value < 1000 ? String(format: "×%.2f", value) : "×" + short(value)
+        return value < 1000 ? String(format: "×%.2f", locale: locale, value) : "×" + short(value)
     }
 
     /// Whole-number count with grouping ("1,000"), switching to `short` at a million.
@@ -79,6 +89,7 @@ enum Formatter {
         guard value.isFinite else { return "∞" }
         guard Swift.abs(value) < 1e6 else { return short(value) }
         let f = NumberFormatter()
+        f.locale = groupingLocale
         f.numberStyle = .decimal
         f.maximumFractionDigits = 0
         return f.string(from: NSNumber(value: value.rounded())) ?? "\(Int(value.rounded()))"
@@ -95,11 +106,11 @@ enum Formatter {
         var exponent = value.exponent
         if mantissa >= 9.995 { mantissa /= 10; exponent += 1 }
         let sign = value.sign < 0 ? "-" : ""
-        return String(format: "%@%.2fe%@", sign, mantissa, exponentText(exponent))
+        return String(format: "%@%.2fe%@", locale: locale, sign, mantissa, exponentText(exponent))
     }
 
     static func multiplier(_ value: Big) -> String {
-        value < 1000 ? String(format: "×%.2f", value.double) : "×" + short(value)
+        value < 1000 ? String(format: "×%.2f", locale: locale, value.double) : "×" + short(value)
     }
 
     static func count(_ value: Big) -> String {
@@ -110,6 +121,7 @@ enum Formatter {
     private static func exponentText(_ exponent: Double) -> String {
         guard Swift.abs(exponent) >= 10_000 else { return String(format: "%.0f", exponent) }
         let f = NumberFormatter()
+        f.locale = groupingLocale
         f.numberStyle = .decimal
         f.maximumFractionDigits = 0
         return f.string(from: NSNumber(value: exponent)) ?? String(format: "%.0f", exponent)
@@ -122,9 +134,9 @@ enum Formatter {
         let hours = (s % 86_400) / 3_600
         let mins = (s % 3_600) / 60
         let secs = s % 60
-        if days > 0 { return "\(days)d \(hours)h" }
-        if hours > 0 { return "\(hours)h \(mins)m" }
-        if mins > 0 { return "\(mins)m \(secs)s" }
-        return "\(secs)s"
+        if days > 0 { return String(localized: "\(days)d \(hours)h") }
+        if hours > 0 { return String(localized: "\(hours)h \(mins)m") }
+        if mins > 0 { return String(localized: "\(mins)m \(secs)s") }
+        return String(localized: "\(secs)s")
     }
 }

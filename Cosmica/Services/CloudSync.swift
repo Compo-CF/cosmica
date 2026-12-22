@@ -92,14 +92,14 @@ actor CloudSync {
         do {
             switch try await container.accountStatus() {
             case .available:               return "available"
-            case .noAccount:               return "not signed in to iCloud"
-            case .restricted:              return "restricted (parental controls / MDM)"
-            case .couldNotDetermine:       return "could not determine"
-            case .temporarilyUnavailable:  return "temporarily unavailable"
+            case .noAccount:               return String(localized: "not signed in to iCloud")
+            case .restricted:              return String(localized: "restricted (parental controls / MDM)")
+            case .couldNotDetermine:       return String(localized: "could not determine")
+            case .temporarilyUnavailable:  return String(localized: "temporarily unavailable")
             @unknown default:              return "unknown"
             }
         } catch {
-            return "error: \(error.localizedDescription)"
+            return String(localized: "error: \(error.localizedDescription)")
         }
     }
 
@@ -109,17 +109,17 @@ actor CloudSync {
         guard let ck = error as? CKError else { return error.localizedDescription }
         let name: String
         switch ck.code {
-        case .quotaExceeded:            name = "iCloud storage is full"
-        case .notAuthenticated:         name = "not signed in to iCloud (or iCloud is off for Cosmica)"
-        case .networkUnavailable, .networkFailure: name = "no network connection"
-        case .serviceUnavailable, .zoneBusy, .requestRateLimited: name = "iCloud is busy, try again shortly"
-        case .accountTemporarilyUnavailable: name = "iCloud account temporarily unavailable"
-        case .permissionFailure:        name = "permission failure"
-        case .serverRecordChanged:      name = "save conflict"
-        case .invalidArguments:         name = "invalid arguments (possible schema mismatch)"
-        case .limitExceeded:            name = "save too large"
-        case .badContainer, .missingEntitlement: name = "iCloud container / entitlement problem"
-        default:                        name = "CloudKit error"
+        case .quotaExceeded:            name = String(localized: "iCloud storage is full")
+        case .notAuthenticated:         name = String(localized: "not signed in to iCloud (or iCloud is off for Cosmica)")
+        case .networkUnavailable, .networkFailure: name = String(localized: "no network connection")
+        case .serviceUnavailable, .zoneBusy, .requestRateLimited: name = String(localized: "iCloud is busy, try again shortly")
+        case .accountTemporarilyUnavailable: name = String(localized: "iCloud account temporarily unavailable")
+        case .permissionFailure:        name = String(localized: "permission failure")
+        case .serverRecordChanged:      name = String(localized: "save conflict")
+        case .invalidArguments:         name = String(localized: "invalid arguments (possible schema mismatch)")
+        case .limitExceeded:            name = String(localized: "save too large")
+        case .badContainer, .missingEntitlement: name = String(localized: "iCloud container / entitlement problem")
+        default:                        name = String(localized: "CloudKit error")
         }
         return "\(name) [code \(ck.code.rawValue)] \(ck.localizedDescription)"
     }

@@ -51,16 +51,16 @@ struct SettingsView: View {
                 }
 
                 Section("Stats") {
-                    statRow("Stardust", Formatter.short(engine.state.stardust) + " ✦")
-                    statRow("Lifetime Stardust", Formatter.short(engine.state.lifetimeStardust) + " ✦")
-                    statRow("Cosmic Shards", Formatter.short(engine.state.cosmicShards) + " ◈")
-                    statRow("Prestiges", "\(engine.state.prestigeCount)")
-                    statRow("Total Taps", "\(engine.state.totalTaps)")
-                    statRow("Current Tier", engine.state.currentTier.title)
-                    statRow("Earnings / sec", Formatter.short(engine.state.stardustPerSecond) + " ✦/s")
+                    statRow(String(localized: "Stardust"), Formatter.short(engine.state.stardust) + " ✦")
+                    statRow(String(localized: "Lifetime Stardust"), Formatter.short(engine.state.lifetimeStardust) + " ✦")
+                    statRow(String(localized: "Cosmic Shards"), Formatter.short(engine.state.cosmicShards) + " ◈")
+                    statRow(String(localized: "Prestiges"), "\(engine.state.prestigeCount)")
+                    statRow(String(localized: "Total Taps"), "\(engine.state.totalTaps)")
+                    statRow(String(localized: "Current Tier"), engine.state.currentTier.title)
+                    statRow(String(localized: "Earnings / sec"), Formatter.short(engine.state.stardustPerSecond) + " ✦/s")
                     if engine.state.multiverseCount > 0 {
-                        statRow("Void Sparks", Formatter.count(engine.state.voidSparks))
-                        statRow("Multiverses Collapsed", "\(engine.state.multiverseCount)")
+                        statRow(String(localized: "Void Sparks"), Formatter.count(engine.state.voidSparks))
+                        statRow(String(localized: "Multiverses Collapsed"), "\(engine.state.multiverseCount)")
                     }
                 }
 
@@ -74,7 +74,7 @@ struct SettingsView: View {
                     HStack {
                         Text("Remove Ads")
                         Spacer()
-                        Text(iap.removeAdsOwned ? "Owned" : "Not owned")
+                        Text(iap.removeAdsOwned ? String(localized: "Owned") : String(localized: "Not owned"))
                             .foregroundStyle(iap.removeAdsOwned ? .green : .secondary)
                     }
                     HStack {
@@ -87,7 +87,7 @@ struct SettingsView: View {
                     HStack {
                         Text("Stardust Doubler")
                         Spacer()
-                        Text(iap.doublerOwned ? "Owned · ×2 forever" : "Not owned")
+                        Text(iap.doublerOwned ? String(localized: "Owned · ×2 forever") : String(localized: "Not owned"))
                             .foregroundStyle(iap.doublerOwned ? .green : .secondary)
                     }
                     if iap.premiumOwned {
@@ -391,7 +391,7 @@ struct SettingsView: View {
     }
 
     private func tipLabel(_ idx: Int) -> String {
-        ["Small tip", "Medium tip", "Generous tip"][min(idx, 2)]
+        [String(localized: "Small tip"), String(localized: "Medium tip"), String(localized: "Generous tip")][min(idx, 2)]
     }
 
     // v3.0 Phase 5 — Notifications. Local notifications only (no APNs).
@@ -468,11 +468,11 @@ struct SettingsView: View {
 
     // v3.0: Automation Core row status. Owned > Trial > Not owned.
     private var automationStatusLabel: String {
-        if iap.automationCoreOwned { return "Owned" }
+        if iap.automationCoreOwned { return String(localized: "Owned") }
         if automation.trialActive {
-            return "Trial · " + Formatter.duration(automation.trialRemaining) + " left"
+            return String(localized: "Trial · \(Formatter.duration(automation.trialRemaining)) left")
         }
-        return "Not owned"
+        return String(localized: "Not owned")
     }
 
     private var automationStatusColor: Color {
@@ -487,7 +487,7 @@ struct SettingsView: View {
         loadingPrevious = true
         defer { loadingPrevious = false }
         guard await CloudSync.shared.accountAvailable() else {
-            cloudMessage = "Sign in to iCloud in the Settings app to use your iCloud save."
+            cloudMessage = String(localized: "Sign in to iCloud in the Settings app to use your iCloud save.")
             return
         }
         do {
@@ -495,10 +495,10 @@ struct SettingsView: View {
                 pendingPrevious = snapshot
                 showPreviousConfirm = true
             } else {
-                cloudMessage = "No earlier save yet. Cosmica creates one about once a day while you play, and before any reset or restore."
+                cloudMessage = String(localized: "No earlier save yet. Cosmica creates one about once a day while you play, and before any reset or restore.")
             }
         } catch {
-            cloudMessage = "Couldn't read your iCloud save: \(CloudSync.describe(error))"
+            cloudMessage = String(localized: "Couldn't read your iCloud save: \(CloudSync.describe(error))")
         }
     }
 
@@ -506,8 +506,8 @@ struct SettingsView: View {
         let s = snapshot.state
         let when = snapshot.savedAt.map {
             $0.formatted(.relative(presentation: .named))
-        } ?? "at an unknown time"
-        return "Saved \(when): \(s.cosmosCount) True Cosmos, \(s.prestigeCount) Big Bangs this cosmos, \(s.unlockedAchievementIds.count) achievements. Your current progress becomes the new backup."
+        } ?? String(localized: "at an unknown time")
+        return String(localized: "Saved \(when): \(s.cosmosCount) True Cosmos, \(s.prestigeCount) Big Bangs this cosmos, \(s.unlockedAchievementIds.count) achievements. Your current progress becomes the new backup.")
     }
 
     private func restore(_ snapshot: CloudSync.Snapshot) {
@@ -518,9 +518,9 @@ struct SettingsView: View {
         Task {
             do {
                 _ = try await CloudSync.shared.push(state: restored, force: true)
-                cloudMessage = "Previous save restored."
+                cloudMessage = String(localized: "Previous save restored.")
             } catch {
-                cloudMessage = "Restored on this device, but the iCloud upload failed: \(CloudSync.describe(error)). It will retry the next time you leave the app."
+                cloudMessage = String(localized: "Restored on this device, but the iCloud upload failed: \(CloudSync.describe(error)). It will retry the next time you leave the app.")
             }
         }
     }

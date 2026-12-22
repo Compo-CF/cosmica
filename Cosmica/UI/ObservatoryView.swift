@@ -230,7 +230,7 @@ struct ObservatoryView: View {
                     .background(Self.gold, in: Capsule())
             }
             Spacer()
-            Text("×\(String(format: "%.2f", tier.multiplier))").font(.caption.bold()).foregroundStyle(tier.color)
+            Text("×\(String(format: "%.2f", locale: Formatter.locale, tier.multiplier))").font(.caption.bold()).foregroundStyle(tier.color)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)

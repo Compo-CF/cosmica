@@ -60,7 +60,7 @@ struct AchievementsView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Text("×\(String(format: "%.3f", mult))")
+                Text("×\(String(format: "%.3f", locale: Formatter.locale, mult))")
                     .font(.title3.bold())
                     .foregroundStyle(.orange)
                     .monospacedDigit()
@@ -118,7 +118,7 @@ private struct AchievementRow: View {
     }
 
     private var bonusPct: String {
-        String(format: "%.1f", achievement.tier.bonus * 100)
+        String(format: "%.1f", locale: Formatter.locale, achievement.tier.bonus * 100)
     }
 
     private var tierColor: Color {

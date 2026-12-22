@@ -80,7 +80,7 @@ struct BoostNudgeSheet: View {
                 } label: {
                     HStack {
                         Image(systemName: "play.rectangle.fill")
-                        Text(ads.rewardedReady ? "Watch Ad — \(engine.boostLabel(3600)) free" : "Ad loading…")
+                        Text(ads.rewardedReady ? String(localized: "Watch Ad — \(engine.boostLabel(3600)) free") : String(localized: "Ad loading…"))
                     }
                     .font(.subheadline.bold())
                     .frame(maxWidth: .infinity, minHeight: 46)

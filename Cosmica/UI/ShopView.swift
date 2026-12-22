@@ -39,17 +39,17 @@ struct ShopView: View {
                             removeAdsLoaded: iap.product(for: IAPManager.removeAdsProductId) != nil) {
                             removeAdsCard.seen("removeads", in: self)
                         }
-                        sectionHeader("Time Warp")
+                        sectionHeader(String(localized: "Time Warp"))
                         timeWarpCard.seen("timewarp", in: self)
-                        sectionHeader("Earnings Boost")
+                        sectionHeader(String(localized: "Earnings Boost"))
                         // v3.3 — permanent ×2; only shown once StoreKit has it (or it's owned).
                         if iap.doublerOwned || iap.product(for: IAPManager.stardustDoublerProductId) != nil {
                             doublerCard.seen("stardust_doubler", in: self)
                         }
                         boost2xCard.seen("boost", in: self)
-                        sectionHeader("Offline Catch-Up")
+                        sectionHeader(String(localized: "Offline Catch-Up"))
                         offlineCatchUpCard.seen("offline", in: self)
-                        sectionHeader("Cosmic Shards")
+                        sectionHeader(String(localized: "Cosmic Shards"))
                         shardsPackCard(productId: IAPManager.shardsSmallProductId,
                                        pack: GameEngine.smallShardPack, icon: "diamond", color: .cyan)
                             .seen("shards_pack_small", in: self)
@@ -60,13 +60,13 @@ struct ShopView: View {
                         if iap.product(for: IAPManager.shardsHugeProductId) != nil {
                             shardsPackCard(productId: IAPManager.shardsHugeProductId,
                                            pack: GameEngine.hugeShardPack, icon: "sparkles", color: .indigo,
-                                           tag: "Best value")
+                                           tag: String(localized: "Best value"))
                                 .seen("shards_pack_huge", in: self)
                         }
-                        sectionHeader("Automation")
+                        sectionHeader(String(localized: "Automation"))
                         automationCard.seen("automation_core", in: self)
                         if iap.supporterOwned || iap.product(for: IAPManager.supporterProductId) != nil {
-                            sectionHeader("Support the Developer")
+                            sectionHeader(String(localized: "Support the Developer"))
                             supporterCard.seen("supporter", in: self)
                         }
                         // v3.5 — cross-promo to Anthony's other games. Zero cost,
@@ -104,7 +104,7 @@ struct ShopView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(purchaseErrorMessage.isEmpty
-                     ? "This item isn't available right now. The App Store may still be preparing the products — try again in a few minutes."
+                     ? String(localized: "This item isn't available right now. The App Store may still be preparing the products — try again in a few minutes.")
                      : purchaseErrorMessage)
             }
         }
@@ -150,17 +150,17 @@ struct ShopView: View {
                    IAPManager.stardustDoublerProductId, IAPManager.supporterProductId]
                 : [IAPManager.stardustDoublerProductId, IAPManager.supporterProductId]
             let bullets: [(icon: String, text: String)] = (ultimate ? [
-                ("rectangle.slash", "No banner or interstitial ads"),
-                ("gearshape.2.fill", "Automation Core: auto-buy and auto-Big-Bang"),
+                ("rectangle.slash", String(localized: "No banner or interstitial ads")),
+                ("gearshape.2.fill", String(localized: "Automation Core: auto-buy and auto-Big-Bang")),
             ] : []) + [
-                ("infinity.circle.fill", "Stardust Doubler: every Stardust ×2, forever"),
-                ("star.circle.fill", "Supporter Pack: golden orb and Supporter badge"),
-                ("circle.circle.fill", "The Singularity orb, only in this pack"),
+                ("infinity.circle.fill", String(localized: "Stardust Doubler: every Stardust ×2, forever")),
+                ("star.circle.fill", String(localized: "Supporter Pack: golden orb and Supporter badge")),
+                ("circle.circle.fill", String(localized: "The Singularity orb, only in this pack")),
             ]
             cardBackground {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 10) {
-                        Text(sale ? "BLACK FRIDAY SALE" : (ultimate ? "EVERYTHING" : "UPGRADE YOUR BUNDLE"))
+                        Text(sale ? String(localized: "BLACK FRIDAY SALE") : (ultimate ? String(localized: "EVERYTHING") : String(localized: "UPGRADE YOUR BUNDLE")))
                             .lineLimit(1).minimumScaleFactor(0.6)   // v4.0.1 — tags stay on one line
                             .font(.caption2.bold())
                             .foregroundStyle(.black)
@@ -175,7 +175,7 @@ struct ShopView: View {
                         }
                         Spacer()
                     }
-                    Text(ultimate ? "Ultimate Bundle" : "Deluxe Upgrade")
+                    Text(ultimate ? String(localized: "Ultimate Bundle") : String(localized: "Deluxe Upgrade"))
                         .font(.title3.bold())
                         .foregroundStyle(.white)
                     VStack(alignment: .leading, spacing: 6) {
@@ -259,13 +259,13 @@ struct ShopView: View {
     private func setPieceInfo(_ id: String) -> (name: String, blurb: String, icon: String, color: Color) {
         switch id {
         case IAPManager.removeAdsProductId:
-            return ("Remove Ads", "No banner or interstitial ads", "rectangle.slash", .yellow)
+            return (String(localized: "Remove Ads"), String(localized: "No banner or interstitial ads"), "rectangle.slash", .yellow)
         case IAPManager.automationCoreProductId:
-            return ("Automation Core", "Auto-buy and auto-Big-Bang", "gearshape.2.fill", .green)
+            return (String(localized: "Automation Core"), String(localized: "Auto-buy and auto-Big-Bang"), "gearshape.2.fill", .green)
         case IAPManager.stardustDoublerProductId:
-            return ("Stardust Doubler", "Every Stardust ×2, forever", "infinity.circle.fill", .orange)
+            return (String(localized: "Stardust Doubler"), String(localized: "Every Stardust ×2, forever"), "infinity.circle.fill", .orange)
         default:
-            return ("Supporter Pack", "Golden orb and Supporter badge", "star.circle.fill", .yellow)
+            return (String(localized: "Supporter Pack"), String(localized: "Golden orb and Supporter badge"), "star.circle.fill", .yellow)
         }
     }
 
@@ -378,8 +378,8 @@ struct ShopView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Remove Ads").font(.headline).foregroundStyle(.white)
                     Text(owned
-                         ? "Banner and interstitial ads disabled. Thanks ✨"
-                         : "Disable banner & interstitial ads forever. Rewarded ads stay (they give bonuses).")
+                         ? String(localized: "Banner and interstitial ads disabled. Thanks ✨")
+                         : String(localized: "Disable banner & interstitial ads forever. Rewarded ads stay (they give bonuses)."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -414,8 +414,8 @@ struct ShopView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Stardust Doubler").font(.headline).foregroundStyle(.white)
                     Text(owned
-                         ? "Owned: every Stardust you earn is doubled, forever ✨"
-                         : "All Stardust earnings ×2, forever. Stacks with boosts and survives every Big Bang and True Cosmos.")
+                         ? String(localized: "Owned: every Stardust you earn is doubled, forever ✨")
+                         : String(localized: "All Stardust earnings ×2, forever. Stacks with boosts and survives every Big Bang and True Cosmos."))
                         .font(.caption).foregroundStyle(.secondary)
                     if !owned && rate > 0 {
                         Text("Right now that's +\(Formatter.short(rate)) ✦/s")
@@ -452,8 +452,8 @@ struct ShopView: View {
                         Text("Earnings Boost").font(.headline).foregroundStyle(.white)
                         // v4.0.3 — ads give 2×, the paid boost 3×, and the two multiply.
                         Text(boosted
-                             ? "\(GameState.boostText(engine.state.boostMultiplier)) active — \(formattedBoostRemaining())"
-                             : "Ads: 2× Stardust. Paid: 3× for a day. Together: 6×.")
+                             ? String(localized: "\(GameState.boostText(engine.state.boostMultiplier)) active — \(formattedBoostRemaining())")
+                             : String(localized: "Ads: 2× Stardust. Paid: 3× for a day. Together: 6×."))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -462,8 +462,8 @@ struct ShopView: View {
                     // v4.0.3 — at most 8h banked from ads (GameEngine.adBoostBankCap).
                     let full = engine.adBoostFull()
                     actionButton(
-                        title: full ? "Boost Full" : (ads.rewardedReady ? "Watch Ad" : "Loading…"),
-                        subtitle: full ? "8h max from ads" : engine.boostLabel(3600),
+                        title: full ? String(localized: "Boost Full") : (ads.rewardedReady ? String(localized: "Watch Ad") : String(localized: "Loading…")),
+                        subtitle: full ? String(localized: "8h max from ads") : engine.boostLabel(3600),
                         color: .orange,
                         disabled: full
                     ) {
@@ -471,7 +471,7 @@ struct ShopView: View {
                     }
                     actionButton(
                         title: iap.priceLabel(for: IAPManager.boost2x24hrProductId),
-                        subtitle: "3× · \(engine.boostLabel(24 * 3600)) · stacks",
+                        subtitle: String(localized: "3× · \(engine.boostLabel(24 * 3600)) · stacks"),
                         color: .purple,
                         disabled: iap.purchaseInFlight
                     ) {
@@ -503,16 +503,16 @@ struct ShopView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Offline Catch-Up").font(.headline).foregroundStyle(.white)
                         Text(iapAmount > 0
-                             ? "Your last time away was \(Formatter.duration(engine.state.lastAwaySeconds)); your cap counted \(Formatter.duration(engine.state.lastAwayPaidSeconds)). Claim the rest."
-                             : "When you're away longer than your offline cap, claim the time it missed here.")
+                             ? String(localized: "Your last time away was \(Formatter.duration(engine.state.lastAwaySeconds)); your cap counted \(Formatter.duration(engine.state.lastAwayPaidSeconds)). Claim the rest.")
+                             : String(localized: "When you're away longer than your offline cap, claim the time it missed here."))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
                 }
                 HStack(spacing: 10) {
                     actionButton(
-                        title: adAmount <= 0 ? "Nothing missed" : (ads.rewardedReady ? "Watch Ad" : "Loading…"),
-                        subtitle: adAmount > 0 ? "Up to 24h · +\(Formatter.short(adAmount)) ✦" : "24 hour cap",
+                        title: adAmount <= 0 ? String(localized: "Nothing missed") : (ads.rewardedReady ? String(localized: "Watch Ad") : String(localized: "Loading…")),
+                        subtitle: adAmount > 0 ? String(localized: "Up to 24h · +\(Formatter.short(adAmount)) ✦") : String(localized: "24 hour cap"),
                         color: .blue,
                         disabled: adAmount <= 0
                     ) {
@@ -522,8 +522,8 @@ struct ShopView: View {
                         }
                     }
                     actionButton(
-                        title: iapAmount <= 0 ? "Nothing missed" : iap.priceLabel(for: IAPManager.offline7dayProductId),
-                        subtitle: iapAmount > 0 ? "Up to 7 days · +\(Formatter.short(iapAmount)) ✦" : "7 day cap",
+                        title: iapAmount <= 0 ? String(localized: "Nothing missed") : iap.priceLabel(for: IAPManager.offline7dayProductId),
+                        subtitle: iapAmount > 0 ? String(localized: "Up to 7 days · +\(Formatter.short(iapAmount)) ✦") : String(localized: "7 day cap"),
                         color: .indigo,
                         disabled: iap.purchaseInFlight || iapAmount <= 0
                     ) {
@@ -626,9 +626,9 @@ struct ShopView: View {
     private var freeWarpButton: some View {
         let available = engine.freeWarpAvailable()
         let amount = engine.timeWarpAmount(hours: GameEngine.freeWarpHours)
-        let title = !available ? "Claimed today" : (ads.rewardedReady ? "Watch Ad · Free" : "Loading…")
-        let subtitle = !available ? "Your free warp is back tomorrow"
-            : (amount > 0 ? "30 min · +\(Formatter.short(amount)) ✦, once a day" : "Buy a generator first")
+        let title = !available ? String(localized: "Claimed today") : (ads.rewardedReady ? String(localized: "Watch Ad · Free") : String(localized: "Loading…"))
+        let subtitle = !available ? String(localized: "Your free warp is back tomorrow")
+            : (amount > 0 ? String(localized: "30 min · +\(Formatter.short(amount)) ✦, once a day") : String(localized: "Buy a generator first"))
         return actionButton(title: title, subtitle: subtitle, color: .green,
                             disabled: !available || amount <= 0) {
             watchAd(placement: "free_warp") {
@@ -645,7 +645,7 @@ struct ShopView: View {
             let amount = engine.timeWarpAmount(hours: hours)
             actionButton(
                 title: price,
-                subtitle: amount > 0 ? "\(Int(hours))h · +\(Formatter.short(amount)) ✦" : "Buy a generator first",
+                subtitle: amount > 0 ? "\(Int(hours))h · +\(Formatter.short(amount)) ✦" : String(localized: "Buy a generator first"),
                 color: color,
                 disabled: iap.purchaseInFlight || amount <= 0
             ) {
@@ -672,8 +672,8 @@ struct ShopView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Supporter Pack").font(.headline).foregroundStyle(.white)
                     Text(owned
-                         ? "Thank you! Your golden orb and Supporter badge are on (switch the orb in Settings)."
-                         : "Cosmica is made by one person. Support it and get a golden tap orb and a Supporter badge.")
+                         ? String(localized: "Thank you! Your golden orb and Supporter badge are on (switch the orb in Settings).")
+                         : String(localized: "Cosmica is made by one person. Support it and get a golden tap orb and a Supporter badge."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -710,10 +710,10 @@ struct ShopView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Automation Core").font(.headline).foregroundStyle(.white)
                         Text(owned
-                             ? "Automation unlocked. Tap the gear on a generator to auto-buy it; auto-Big-Bang is on the Big Bang tab."
+                             ? String(localized: "Automation unlocked. Tap the gear on a generator to auto-buy it; auto-Big-Bang is on the Big Bang tab.")
                              : (trialing
-                                ? "Trial · \(Formatter.duration(automation.trialRemaining)) left. Tap the gear on a generator to auto-buy it."
-                                : "Auto-buy generators and auto-Big-Bang. Works on your first generators right away. Try 4 hours free."))
+                                ? String(localized: "Trial · \(Formatter.duration(automation.trialRemaining)) left. Tap the gear on a generator to auto-buy it.")
+                                : String(localized: "Auto-buy generators and auto-Big-Bang. Works on your first generators right away. Try 4 hours free.")))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -721,8 +721,8 @@ struct ShopView: View {
                 if !owned {
                     HStack(spacing: 10) {
                         actionButton(
-                            title: ads.rewardedReady ? "Watch Ad" : "Loading…",
-                            subtitle: "4 hours",
+                            title: ads.rewardedReady ? String(localized: "Watch Ad") : String(localized: "Loading…"),
+                            subtitle: String(localized: "4 hours"),
                             color: .orange,
                             disabled: false
                         ) {
@@ -733,7 +733,7 @@ struct ShopView: View {
                         }
                         actionButton(
                             title: price,
-                            subtitle: "Forever",
+                            subtitle: String(localized: "Forever"),
                             color: .purple,
                             disabled: iap.purchaseInFlight
                         ) {
@@ -782,7 +782,7 @@ struct ShopView: View {
                 guard let exp, exp > Date() else { return nil }
                 return "\(GameState.boostText(rate)) \(Formatter.duration(exp.timeIntervalSinceNow))"
             }
-        return parts.joined(separator: " · ") + " left"
+        return String(localized: "\(parts.joined(separator: " · ")) left")
     }
 
     /// Attempts an IAP purchase and surfaces failures with a user-visible alert.
@@ -798,7 +798,7 @@ struct ShopView: View {
             await iap.loadProducts()
             guard iap.product(for: productId) != nil else {
                 iap.lastError = nil
-                purchaseErrorMessage = "Couldn't reach the App Store for this item. Check your connection and try again in a moment."
+                purchaseErrorMessage = String(localized: "Couldn't reach the App Store for this item. Check your connection and try again in a moment.")
                 purchaseErrorAlert = true
                 return
             }
@@ -823,7 +823,7 @@ struct ShopView: View {
             iap.lastError = nil
         } else if iap.product(for: productId) == nil {
             // Product just isn't loaded yet — surface this so the button doesn't feel dead.
-            purchaseErrorMessage = "The App Store hasn't loaded this product yet. It may still be preparing after a recent purchase configuration change — try again in a moment."
+            purchaseErrorMessage = String(localized: "The App Store hasn't loaded this product yet. It may still be preparing after a recent purchase configuration change — try again in a moment.")
             purchaseErrorAlert = true
         }
     }

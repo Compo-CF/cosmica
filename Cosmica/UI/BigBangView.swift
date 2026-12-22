@@ -142,10 +142,10 @@ struct BigBangView: View {
             ProgressView(value: progress)
                 .tint(.cyan)
             HStack {
-                Text(engine.canPrestige ? "Next shard:" : "Big Bang unlocks at:")
+                Text(engine.canPrestige ? String(localized: "Next shard:") : String(localized: "Big Bang unlocks at:"))
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Text(Formatter.short(PrestigeCalculator.nextShardThreshold(lifetimeStardust: lifetime, floor: floor)) + " ✦ lifetime")
+                Text("\(Formatter.short(PrestigeCalculator.nextShardThreshold(lifetimeStardust: lifetime, floor: floor))) ✦ lifetime")
                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
             }
         }
@@ -181,7 +181,7 @@ struct BigBangView: View {
                     .frame(width: 44)
                 VStack(alignment: .leading) {
                     Text(tier.title).font(.title3.bold()).foregroundStyle(.white)
-                    Text("×\(String(format: "%.2f", tier.multiplier)) permanent earnings").font(.caption).foregroundStyle(.secondary)
+                    Text("×\(String(format: "%.2f", locale: Formatter.locale, tier.multiplier)) permanent earnings").font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
             }
@@ -209,7 +209,7 @@ struct BigBangView: View {
                                 startPoint: .leading, endPoint: .trailing
                             )
                         )
-                    Text(engine.state.hasAbsoluteAscended ? "Absolute Observer — the ladder is complete." : "Maximum tier reached.")
+                    Text(engine.state.hasAbsoluteAscended ? String(localized: "Absolute Observer — the ladder is complete.") : String(localized: "Maximum tier reached."))
                         .font(.caption).foregroundStyle(tier.color)
                 }
             }
@@ -221,8 +221,8 @@ struct BigBangView: View {
 
     private var cosmicTreeLink: some View {
         NavigationLink { CosmicTreeView() } label: {
-            DSLinkRow(layer: .bigBang, symbol: "circle.hexagongrid.fill", title: "Cosmic Tree",
-                      subtitle: "Spend \(Formatter.short(engine.state.cosmicShards)) ◈ on permanent upgrades")
+            DSLinkRow(layer: .bigBang, symbol: "circle.hexagongrid.fill", title: String(localized: "Cosmic Tree"),
+                      subtitle: String(localized: "Spend \(Formatter.short(engine.state.cosmicShards)) ◈ on permanent upgrades"))
         }
         .buttonStyle(.plain)
     }
@@ -230,8 +230,8 @@ struct BigBangView: View {
     /// Always-visible achievements board.
     private var achievementsLink: some View {
         NavigationLink { AchievementsView() } label: {
-            DSLinkRow(layer: .core, symbol: "rosette", title: "Achievements",
-                      subtitle: "\(engine.state.unlockedAchievementIds.count) / \(AchievementCatalog.all.count) unlocked  ·  ×\(String(format: "%.3f", engine.state.achievementMultiplier)) permanent")
+            DSLinkRow(layer: .core, symbol: "rosette", title: String(localized: "Achievements"),
+                      subtitle: String(localized: "\(engine.state.unlockedAchievementIds.count) / \(AchievementCatalog.all.count) unlocked  ·  ×\(String(format: "%.3f", locale: Formatter.locale, engine.state.achievementMultiplier)) permanent"))
         }
         .buttonStyle(.plain)
     }
@@ -239,8 +239,8 @@ struct BigBangView: View {
     /// Endgame Wonders, once a True Cosmos is done.
     private var wondersLink: some View {
         NavigationLink { WondersView() } label: {
-            DSLinkRow(layer: .cosmos, symbol: "building.columns.fill", title: "Cosmic Wonders",
-                      subtitle: "\(engine.state.builtWonderIds.count) / \(WondersCatalog.all.count) built  ·  permanent across every reset")
+            DSLinkRow(layer: .cosmos, symbol: "building.columns.fill", title: String(localized: "Cosmic Wonders"),
+                      subtitle: String(localized: "\(engine.state.builtWonderIds.count) / \(WondersCatalog.all.count) built  ·  permanent across every reset"))
         }
         .buttonStyle(.plain)
     }
@@ -248,8 +248,8 @@ struct BigBangView: View {
     /// v4.0 — Omniverse entry point, once the door has opened.
     private var omniverseLink: some View {
         NavigationLink { OmniverseView() } label: {
-            DSLinkRow(layer: .omniverse, symbol: "circle.hexagonpath.fill", title: "Omniverse",
-                      subtitle: "\(OmniverseView.echoes(engine.state.echoes))  ·  \(Formatter.multiplier(engine.state.echoMultiplier)) everything",
+            DSLinkRow(layer: .omniverse, symbol: "circle.hexagonpath.fill", title: String(localized: "Omniverse"),
+                      subtitle: String(localized: "\(OmniverseView.echoes(engine.state.echoes))  ·  \(Formatter.multiplier(engine.state.echoMultiplier)) everything"),
                       badge: engine.canCollapseOmniverse ? "+\(Formatter.count(engine.availableEchoes))" : nil)
         }
         .buttonStyle(.plain)
@@ -258,8 +258,8 @@ struct BigBangView: View {
     /// v3.4 — Multiverse Collapse entry point, once it has opened (10 cosmoi).
     private var multiverseLink: some View {
         NavigationLink { MultiverseView() } label: {
-            DSLinkRow(layer: .multiverse, symbol: "circle.circle.fill", title: "Multiverse",
-                      subtitle: "\(Formatter.count(engine.state.voidSparks)) Void Sparks  ·  \(Formatter.multiplier(engine.state.voidSparkMultiplier)) permanent",
+            DSLinkRow(layer: .multiverse, symbol: "circle.circle.fill", title: String(localized: "Multiverse"),
+                      subtitle: String(localized: "\(Formatter.count(engine.state.voidSparks)) Void Sparks  ·  \(Formatter.multiplier(engine.state.voidSparkMultiplier)) permanent"),
                       badge: engine.canCollapseMultiverse ? "+\(Formatter.count(engine.availableSparks))" : nil)
         }
         .buttonStyle(.plain)
@@ -268,10 +268,10 @@ struct BigBangView: View {
     /// Meta-prestige entry point, once the player has crossed Absolute.
     private var trueCosmosLink: some View {
         NavigationLink { TrueCosmosView() } label: {
-            DSLinkRow(layer: .cosmos, symbol: "infinity.circle.fill", title: "True Cosmos",
+            DSLinkRow(layer: .cosmos, symbol: "infinity.circle.fill", title: String(localized: "True Cosmos"),
                       subtitle: engine.state.cosmosCount > 0
-                        ? "\(engine.state.cosmosCount) cosmos collapsed  ·  \(Formatter.multiplier(engine.state.realityFragmentMultiplier)) permanent"
-                        : "Collapse the universe for permanent Reality Fragments",
+                        ? String(localized: "\(engine.state.cosmosCount) cosmos collapsed  ·  \(Formatter.multiplier(engine.state.realityFragmentMultiplier)) permanent")
+                        : String(localized: "Collapse the universe for permanent Reality Fragments"),
                       badge: engine.canTrueCosmos ? "+\(Formatter.count(engine.availableFragments))" : nil)
         }
         .buttonStyle(.plain)
@@ -396,18 +396,18 @@ struct BigBangView: View {
         let available = engine.availableShards
         let threshold = engine.state.autoBigBangThreshold
         if engine.state.autoBigBangHoldForAbsolute && !engine.state.hasAbsoluteAscended {
-            return "Holding for Absolute. This run: \(Formatter.short(engine.state.lifetimeStardust)) of \(Formatter.short(Tier.absolute.threshold)) ✦."
+            return String(localized: "Holding for Absolute. This run: \(Formatter.short(engine.state.lifetimeStardust)) of \(Formatter.short(Tier.absolute.threshold)) ✦.")
         }
         if available >= threshold {
-            return "Ready — firing on the next tick."
+            return String(localized: "Ready — firing on the next tick.")
         }
         if let last = engine.state.lastAutoBangAt {
             let elapsed = Date().timeIntervalSince(last)
             if elapsed < 3600 {
-                return "Last auto-fire: \(Formatter.duration(elapsed)) ago. Waiting for \(Formatter.short(threshold - available)) more ◈."
+                return String(localized: "Last auto-fire: \(Formatter.duration(elapsed)) ago. Waiting for \(Formatter.short(threshold - available)) more ◈.")
             }
         }
-        return "Waiting for \(Formatter.short(threshold - available)) more ◈."
+        return String(localized: "Waiting for \(Formatter.short(threshold - available)) more ◈.")
     }
 
     private var bigBangButton: some View {

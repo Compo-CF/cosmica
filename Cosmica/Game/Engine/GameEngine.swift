@@ -653,7 +653,7 @@ final class GameEngine {
     func boostLabel(_ duration: TimeInterval) -> String {
         let total = Int((duration + CosmicTree.boostExtensionSeconds(state.cosmicSkillLevels)) / 60)
         let h = total / 60, m = total % 60
-        return m > 0 ? "\(h)h \(m)m" : "\(h)h"
+        return m > 0 ? String(localized: "\(h)h \(m)m") : String(localized: "\(h)h")
     }
 
     func grantBoost(duration: TimeInterval) {

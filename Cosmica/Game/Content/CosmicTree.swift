@@ -47,17 +47,17 @@ struct CosmicSkill: Identifiable {
 /// decision every Big Bang.
 enum CosmicTree {
     static let skills: [CosmicSkill] = [
-        CosmicSkill(id: "focus",         name: "Cosmic Focus",         detail: "+8% ✦/sec per level",                symbol: "sparkles",           baseCost: 3, growth: 1.6, maxLevel: 12, rankMultiplier: 1.10),
-        CosmicSkill(id: "harvest",       name: "Harvest Moon",         detail: "+10% Stardust from all sources / lvl", symbol: "moon.stars",         baseCost: 2, growth: 1.6, maxLevel: 12, rankMultiplier: 1.10),
-        CosmicSkill(id: "deep_field",    name: "Deep Field",           detail: "+12% from Backyard→Orbital gens / lvl", symbol: "scope",              baseCost: 4, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
-        CosmicSkill(id: "wormhole",      name: "Wormhole Resonance",   detail: "+12% from Solar→Wormhole gens / lvl",  symbol: "tornado",            baseCost: 4, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
-        CosmicSkill(id: "multiverse",    name: "Multiverse Weave",     detail: "+12% from Dyson→Demiurge gens / lvl", symbol: "circle.dotted.and.circle", baseCost: 4, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
-        CosmicSkill(id: "chronal",       name: "Chronal Resonance",    detail: "+12% from Chrono→Primordial gens / lvl", symbol: "clock.arrow.circlepath", baseCost: 5, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
-        CosmicSkill(id: "big_bang",      name: "Big Bang Yield",       detail: "+15% Cosmic Shards on Big Bang / lvl", symbol: "burst.fill",         baseCost: 5, growth: 1.8, maxLevel: 6, rankMultiplier: 1.10),
-        CosmicSkill(id: "tap_mastery",   name: "Tap Mastery",          detail: "+25% tap value per level",           symbol: "hand.tap.fill",       baseCost: 3, growth: 1.6, maxLevel: 8, rankMultiplier: 1.25),
-        CosmicSkill(id: "nightwatch",    name: "Nightwatch",           detail: "+2h offline cap per level",          symbol: "moon.zzz.fill",      baseCost: 4, growth: 1.7, maxLevel: 8),
-        CosmicSkill(id: "vanguard",      name: "Vanguard",             detail: "Start each Big Bang with more ✦",     symbol: "shippingbox.fill",   baseCost: 5, growth: 1.8, maxLevel: 6),
-        CosmicSkill(id: "boost_extend",  name: "Boost Extension",      detail: "+5 min on every 2× boost / lvl",     symbol: "bolt.badge.clock.fill", baseCost: 4, growth: 1.7, maxLevel: 8),
+        CosmicSkill(id: "focus",         name: String(localized: "Cosmic Focus"),         detail: String(localized: "+8% ✦/sec per level"),                symbol: "sparkles",           baseCost: 3, growth: 1.6, maxLevel: 12, rankMultiplier: 1.10),
+        CosmicSkill(id: "harvest",       name: String(localized: "Harvest Moon"),         detail: String(localized: "+10% Stardust from all sources / lvl"), symbol: "moon.stars",         baseCost: 2, growth: 1.6, maxLevel: 12, rankMultiplier: 1.10),
+        CosmicSkill(id: "deep_field",    name: String(localized: "Deep Field"),           detail: String(localized: "+12% from Backyard→Orbital gens / lvl"), symbol: "scope",              baseCost: 4, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
+        CosmicSkill(id: "wormhole",      name: String(localized: "Wormhole Resonance"),   detail: String(localized: "+12% from Solar→Wormhole gens / lvl"),  symbol: "tornado",            baseCost: 4, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
+        CosmicSkill(id: "multiverse",    name: String(localized: "Multiverse Weave"),     detail: String(localized: "+12% from Dyson→Demiurge gens / lvl"), symbol: "circle.dotted.and.circle", baseCost: 4, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
+        CosmicSkill(id: "chronal",       name: String(localized: "Chronal Resonance"),    detail: String(localized: "+12% from Chrono→Primordial gens / lvl"), symbol: "clock.arrow.circlepath", baseCost: 5, growth: 1.7, maxLevel: 8, rankMultiplier: 1.15),
+        CosmicSkill(id: "big_bang",      name: String(localized: "Big Bang Yield"),       detail: String(localized: "+15% Cosmic Shards on Big Bang / lvl"), symbol: "burst.fill",         baseCost: 5, growth: 1.8, maxLevel: 6, rankMultiplier: 1.10),
+        CosmicSkill(id: "tap_mastery",   name: String(localized: "Tap Mastery"),          detail: String(localized: "+25% tap value per level"),           symbol: "hand.tap.fill",       baseCost: 3, growth: 1.6, maxLevel: 8, rankMultiplier: 1.25),
+        CosmicSkill(id: "nightwatch",    name: String(localized: "Nightwatch"),           detail: String(localized: "+2h offline cap per level"),          symbol: "moon.zzz.fill",      baseCost: 4, growth: 1.7, maxLevel: 8),
+        CosmicSkill(id: "vanguard",      name: String(localized: "Vanguard"),             detail: String(localized: "Start each Big Bang with more ✦"),     symbol: "shippingbox.fill",   baseCost: 5, growth: 1.8, maxLevel: 6),
+        CosmicSkill(id: "boost_extend",  name: String(localized: "Boost Extension"),      detail: String(localized: "+5 min on every 2× boost / lvl"),     symbol: "bolt.badge.clock.fill", baseCost: 4, growth: 1.7, maxLevel: 8),
 
         // v3.0 — Autonomy branch. Each is a one-shot unlock (maxLevel 1) that
         // opens auto-buy on a widening slice of generators. Gated behind
@@ -68,8 +68,8 @@ enum CosmicTree {
         // Bang, so a day-one trial or purchase did nothing for days. Automation
         // now covers that cluster on its own; `GameState` refunds anyone who
         // bought Reactor (see `reactorSkillId`).
-        CosmicSkill(id: "autonomy_nexus",    name: "Autonomous Nexus",    detail: "Extend auto-buy through the Wormhole cluster",     symbol: "gearshape.arrow.triangle.2.circlepath",  baseCost: 100, growth: 1.0, maxLevel: 1),
-        CosmicSkill(id: "autonomy_absolute", name: "Autonomous Absolute", detail: "Auto-buy on every generator — Multiverse + Chronal", symbol: "infinity",                            baseCost: 500, growth: 1.0, maxLevel: 1),
+        CosmicSkill(id: "autonomy_nexus",    name: String(localized: "Autonomous Nexus"),    detail: String(localized: "Extend auto-buy through the Wormhole cluster"),     symbol: "gearshape.arrow.triangle.2.circlepath",  baseCost: 100, growth: 1.0, maxLevel: 1),
+        CosmicSkill(id: "autonomy_absolute", name: String(localized: "Autonomous Absolute"), detail: String(localized: "Auto-buy on every generator — Multiverse + Chronal"), symbol: "infinity",                            baseCost: 500, growth: 1.0, maxLevel: 1),
     ]
 
     static func skill(_ id: String) -> CosmicSkill? { skills.first { $0.id == id } }

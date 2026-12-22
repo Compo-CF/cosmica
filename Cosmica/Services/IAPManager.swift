@@ -236,7 +236,7 @@ final class IAPManager {
         product(for: productId)?.displayPrice
     }
 
-    static let loadingPriceLabel = "Loading…"
+    static let loadingPriceLabel = String(localized: "Loading…")
 
     /// Button title for a product: its real, localized App Store price, or
     /// "Loading…" until StoreKit has it. Never a made-up price — before 3.3.1
@@ -270,7 +270,7 @@ final class IAPManager {
                 }
             }
         } catch {
-            lastError = "Couldn't load products: \(error.localizedDescription)"
+            lastError = String(localized: "Couldn't load products: \(error.localizedDescription)")
         }
     }
 
@@ -280,7 +280,7 @@ final class IAPManager {
     @discardableResult
     func purchase(_ productId: String) async -> Bool {
         guard let product = product(for: productId) else {
-            lastError = "Product unavailable: \(productId)"
+            lastError = String(localized: "Product unavailable: \(productId)")
             return false
         }
         purchaseInFlight = true
@@ -291,7 +291,7 @@ final class IAPManager {
             switch result {
             case .success(let verification):
                 guard case .verified(let txn) = verification else {
-                    lastError = "Purchase couldn't be verified."
+                    lastError = String(localized: "Purchase couldn't be verified.")
                     return false
                 }
                 // Add what this product unlocks to what's already owned.
@@ -310,13 +310,13 @@ final class IAPManager {
             case .userCancelled:
                 return false
             case .pending:
-                lastError = "Purchase pending — check back after it clears."
+                lastError = String(localized: "Purchase pending — check back after it clears.")
                 return false
             @unknown default:
                 return false
             }
         } catch {
-            lastError = "Purchase failed: \(error.localizedDescription)"
+            lastError = String(localized: "Purchase failed: \(error.localizedDescription)")
             return false
         }
     }
@@ -332,7 +332,7 @@ final class IAPManager {
         do {
             try await AppStore.sync()
         } catch {
-            lastError = "Restore failed: \(error.localizedDescription)"
+            lastError = String(localized: "Restore failed: \(error.localizedDescription)")
         }
         await refreshEntitlements()
     }

@@ -16,7 +16,7 @@ struct BlackFridayBanner: View {
                BlackFridaySale.onSale(now: ctx.date, price: product.price,
                                       regular: BlackFridaySale.regular(id)?.price) {
                 Button { notif.pendingTab = .shop } label: {
-                    row(name: id == IAPManager.ultimateBundleProductId ? "Ultimate Bundle" : "Deluxe Upgrade",
+                    row(name: id == IAPManager.ultimateBundleProductId ? String(localized: "Ultimate Bundle") : String(localized: "Deluxe Upgrade"),
                         price: product.displayPrice, now: ctx.date)
                 }
                 .buttonStyle(.plain)

@@ -146,7 +146,7 @@ private struct StatsColumn: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text("◈ \(Formatter.short(snap.cosmicShards)) shards")
-            Text("\(snap.prestigeCount) Big Bang\(snap.prestigeCount == 1 ? "" : "s")")
+            Text(snap.prestigeCount == 1 ? String(localized: "1 Big Bang") : String(localized: "\(snap.prestigeCount) Big Bangs"))
             if snap.cosmosCount > 0 {
                 Text("\(snap.cosmosCount) True Cosmos")
             }
@@ -211,8 +211,8 @@ private struct EmptyStateView: View {
                 .font(.caption2.weight(.bold))
                 .foregroundStyle(.white.opacity(0.6))
             Spacer(minLength: 0)
-            Text(hasSave ? "Buy a generator to start earning while you're away."
-                         : "Open Cosmica to start tracking your stardust.")
+            Text(hasSave ? String(localized: "Buy a generator to start earning while you're away.")
+                         : String(localized: "Open Cosmica to start tracking your stardust."))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.white)
             Spacer(minLength: 0)
@@ -295,7 +295,7 @@ struct CosmicaLockView: View {
     private func inline(_ snap: WidgetSnapshot?) -> some View {
         if let snap {
             let amount = Formatter.short(snap.waiting(at: entry.date))
-            Label(snap.isFull(at: entry.date) ? "+\(amount) ✦ · full" : "+\(amount) ✦ waiting",
+            Label(snap.isFull(at: entry.date) ? String(localized: "+\(amount) ✦ · full") : String(localized: "+\(amount) ✦ waiting"),
                   systemImage: "sparkles")
         } else {
             Label("Open Cosmica", systemImage: "sparkles")

@@ -84,17 +84,17 @@ enum OmniverseTree {
     static let sparkMemoryPerLevel: Double = 0.10
 
     static let all: [OmniverseNode] = [
-        OmniverseNode(id: veilId, title: "Thin the Veil",
-                      detail: "Past 1.8e308, each ×10 of production counts for 1% more",
+        OmniverseNode(id: veilId, title: String(localized: "Thin the Veil"),
+                      detail: String(localized: "Past 1.8e308, each ×10 of production counts for 1% more"),
                       symbol: "aqi.medium", baseCost: 5, costGrowth: 3, maxLevel: 12),
-        OmniverseNode(id: autoCosmosId, title: "Cosmic Autopilot",
-                      detail: "True Cosmos runs itself whenever it would at least double your Reality Fragments",
+        OmniverseNode(id: autoCosmosId, title: String(localized: "Cosmic Autopilot"),
+                      detail: String(localized: "True Cosmos runs itself whenever it would at least double your Reality Fragments"),
                       symbol: "infinity.circle", baseCost: 3, costGrowth: 1, maxLevel: 1),
-        OmniverseNode(id: autoCollapseId, title: "Void Autopilot",
-                      detail: "The Multiverse collapses itself whenever it would at least double your Void Sparks",
+        OmniverseNode(id: autoCollapseId, title: String(localized: "Void Autopilot"),
+                      detail: String(localized: "The Multiverse collapses itself whenever it would at least double your Void Sparks"),
                       symbol: "circle.hexagongrid", baseCost: 10, costGrowth: 1, maxLevel: 1),
-        OmniverseNode(id: sparkMemoryId, title: "Spark Memory",
-                      detail: "Keep 10% of your Void Sparks through each Omniverse collapse per level",
+        OmniverseNode(id: sparkMemoryId, title: String(localized: "Spark Memory"),
+                      detail: String(localized: "Keep 10% of your Void Sparks through each Omniverse collapse per level"),
                       symbol: "sparkle.magnifyingglass", baseCost: 20, costGrowth: 4, maxLevel: 5),
     ]
 

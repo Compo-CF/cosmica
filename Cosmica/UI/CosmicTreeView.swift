@@ -67,14 +67,14 @@ struct CosmicTreeView: View {
                 HStack {
                     Text(skill.name).font(.subheadline.bold()).foregroundStyle(.white)
                     Spacer()
-                    Text(ranks > 0 ? "Lv \(skill.maxLevel) · ★\(ranks)" : "Lv \(min(level, skill.maxLevel))/\(skill.maxLevel)")
+                    Text(ranks > 0 ? String(localized: "Lv \(skill.maxLevel) · ★\(ranks)") : String(localized: "Lv \(min(level, skill.maxLevel))/\(skill.maxLevel)"))
                         .font(.caption.bold())
                         .foregroundStyle(maxed ? .green : (ranks > 0 ? Self.stellar : .secondary))
                         .monospacedDigit()
                 }
                 Text(skill.detail).font(.caption).foregroundStyle(.secondary)
                 if regularDone, let rank = skill.rankMultiplier {
-                    Text("Stellar rank: ×\(String(format: "%.2f", rank)) per rank (4× the cost each time)")
+                    Text("Stellar rank: ×\(String(format: "%.2f", locale: Formatter.locale, rank)) per rank (4× the cost each time)")
                         .font(.caption2).foregroundStyle(Self.stellar)
                 } else {
                     ProgressView(value: Double(min(level, skill.maxLevel)), total: Double(skill.maxLevel)).tint(.cyan)

@@ -142,8 +142,8 @@ final class NotificationManager: NSObject {
         let content = UNMutableNotificationContent()
         content.title = "Cosmica"
         content.body = engine.canPrestige
-            ? "Your reactor is ready. Come collect your Cosmic Shards. ◈"
-            : "Your reactor is warming up. It'll be ready to Big Bang."
+            ? String(localized: "Your reactor is ready. Come collect your Cosmic Shards. ◈")
+            : String(localized: "Your reactor is warming up. It'll be ready to Big Bang.")
         content.sound = .default
         content.userInfo = ["tab": PendingTab.bigBang.rawValue]
 
@@ -166,7 +166,7 @@ final class NotificationManager: NSObject {
 
         let content = UNMutableNotificationContent()
         content.title = "Cosmica"
-        content.body = "Your daily reward is ready to claim."
+        content.body = String(localized: "Your daily reward is ready to claim.")
         content.sound = .default
         content.userInfo = ["tab": PendingTab.observatory.rawValue]
 

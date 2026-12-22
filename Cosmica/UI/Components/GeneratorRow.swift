@@ -120,7 +120,7 @@ struct GeneratorRow: View {
     }
 
     private var nameText: some View {
-        Text(generator.name)
+        Text(generator.displayName)
             .font(.headline)
             .lineLimit(2).minimumScaleFactor(0.6)   // v4.0.1 — no mid-word breaks at large sizes
             .foregroundStyle(.white)
@@ -143,7 +143,7 @@ struct GeneratorRow: View {
                                 .foregroundStyle(autoBuyOn ? .orange : .secondary)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(autoBuyOn ? "Auto-buy on" : "Auto-buy off")
+                        .accessibilityLabel(autoBuyOn ? String(localized: "Auto-buy on") : String(localized: "Auto-buy off"))
                     }
                     Button { showDetail = true } label: {
                         Image(systemName: "info.circle")
@@ -166,7 +166,7 @@ struct GeneratorRow: View {
                 }
             } label: {
                 VStack(spacing: 2) {
-                    Text(buyMode == .max ? "Max" : "Buy \(purchaseAmount)")
+                    Text(buyMode == .max ? String(localized: "Max") : String(localized: "Buy \(purchaseAmount)"))
                         .font(.caption.bold())
                     Text("\(Formatter.short(totalCost)) ✦")
                         .font(.caption2)
@@ -211,7 +211,7 @@ struct BuyModePicker: View {
                     if buyMode != mode { haptics.purchase() }
                     buyMode = mode
                 } label: {
-                    Text(mode.rawValue)
+                    Text(mode == .max ? String(localized: "Max") : mode.rawValue)
                         .font(.caption.bold())
                         .monospacedDigit()
                         .frame(maxWidth: .infinity, minHeight: 30)

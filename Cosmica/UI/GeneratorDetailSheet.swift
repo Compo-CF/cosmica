@@ -31,7 +31,7 @@ struct GeneratorDetailSheet: View {
                     Text("Generator not found").foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle(generator?.name ?? "Generator")
+            .navigationTitle(generator?.displayName ?? String(localized: "Generator"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color.black, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -71,10 +71,10 @@ struct GeneratorDetailSheet: View {
 
     private func statBlock(gen: Generator) -> some View {
         VStack(spacing: 10) {
-            statRow("Owned",           value: "\(gen.count)")
-            statRow("Per-unit rate",   value: "\(Formatter.short(gen.unitRate(with: engine.state.upgrades)))/s")
-            statRow("Total rate",      value: "\(Formatter.short(gen.ratePerSecond(with: engine.state.upgrades)))/s")
-            statRow("Next cost",       value: "\(Formatter.short(gen.nextCost)) ✦")
+            statRow(String(localized: "Owned"),           value: "\(gen.count)")
+            statRow(String(localized: "Per-unit rate"),   value: "\(Formatter.short(gen.unitRate(with: engine.state.upgrades)))/s")
+            statRow(String(localized: "Total rate"),      value: "\(Formatter.short(gen.ratePerSecond(with: engine.state.upgrades)))/s")
+            statRow(String(localized: "Next cost"),       value: "\(Formatter.short(gen.nextCost)) ✦")
         }
         .padding()
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
@@ -105,7 +105,7 @@ struct GeneratorDetailSheet: View {
             } else if gen.count < GeneratorSpecCatalog.ownershipRequirement {
                 lockedCard(needed: GeneratorSpecCatalog.ownershipRequirement - gen.count)
             } else {
-                Text("Pick one archetype for \(gen.name) — locked until you Big Bang.")
+                Text("Pick one archetype for \(gen.displayName) — locked until you Big Bang.")
                     .font(.caption).foregroundStyle(.secondary)
                 ForEach(GeneratorSpecCatalog.specs) { spec in
                     specCard(spec: spec, chosen: false, canPick: true)

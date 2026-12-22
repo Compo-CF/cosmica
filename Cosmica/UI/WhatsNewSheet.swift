@@ -20,104 +20,104 @@ struct WhatsNewSheet: View {
     private let cards: [Card] = [
         // v3.4 — the third prestige layer, a free daily warp, bigger shard packs.
         Card(
-            eyebrow: "New in 3.4",
-            title: "The Multiverse",
-            subtitle: "A third layer past True Cosmos, and more to claim every day.",
+            eyebrow: String(localized: "New in 3.4"),
+            title: String(localized: "The Multiverse"),
+            subtitle: String(localized: "A third layer past True Cosmos, and more to claim every day."),
             icon: "circle.circle.fill",
             tintGradient: [.purple, .orange],
             bullets: [
-                Bullet(icon: "circle.circle.fill",   text: "Multiverse Collapse — after 10 cosmoi, trade Reality Fragments for Void Sparks: permanent Stardust and fragment bonuses."),
-                Bullet(icon: "leaf.circle.fill",     text: "Three Void Wonders: keep shards through True Cosmos, double Big Bang shards, double Reality Fragments."),
-                Bullet(icon: "clock.arrow.2.circlepath", text: "A free 30-minute Time Warp once a day in the Shop, for watching an ad."),
-                Bullet(icon: "diamond.fill",         text: "Shard packs are bigger (3 and 30 Big Bangs' worth) and show what they'll unlock.")
+                Bullet(icon: "circle.circle.fill",   text: String(localized: "Multiverse Collapse — after 10 cosmoi, trade Reality Fragments for Void Sparks: permanent Stardust and fragment bonuses.")),
+                Bullet(icon: "leaf.circle.fill",     text: String(localized: "Three Void Wonders: keep shards through True Cosmos, double Big Bang shards, double Reality Fragments.")),
+                Bullet(icon: "clock.arrow.2.circlepath", text: String(localized: "A free 30-minute Time Warp once a day in the Shop, for watching an ad.")),
+                Bullet(icon: "diamond.fill",         text: String(localized: "Shard packs are bigger (3 and 30 Big Bangs' worth) and show what they'll unlock."))
             ],
-            footnote: "The Multiverse opens from the True Cosmos screen."
+            footnote: String(localized: "The Multiverse opens from the True Cosmos screen.")
         ),
         // v3.3 — depth for long-running universes (from an Oct 2026 App Store review).
         Card(
-            eyebrow: "New in 3.3",
-            title: "Deeper Cosmos",
-            subtitle: "More to build, and real choices to make.",
+            eyebrow: String(localized: "New in 3.3"),
+            title: String(localized: "Deeper Cosmos"),
+            subtitle: String(localized: "More to build, and real choices to make."),
             icon: "hammer.circle.fill",
             tintGradient: [.orange, .pink],
             bullets: [
-                Bullet(icon: "flame.circle.fill",    text: "Specializations are real choices now: Overcharged, Resonant, Night Shift or Thrifty. Each wins in a different situation."),
-                Bullet(icon: "star.fill",            text: "Stellar ranks — Cosmic Tree production nodes keep going past their max, multiplying their effect."),
-                Bullet(icon: "building.columns.fill", text: "Wonders level up, and three new ones: Time Lens, Event Horizon and the Stellar Forge."),
-                Bullet(icon: "flame.fill",           text: "Kindling — early Big Bangs pay ×3 shards until you've earned enough for the whole Cosmic Tree.")
+                Bullet(icon: "flame.circle.fill",    text: String(localized: "Specializations are real choices now: Overcharged, Resonant, Night Shift or Thrifty. Each wins in a different situation.")),
+                Bullet(icon: "star.fill",            text: String(localized: "Stellar ranks — Cosmic Tree production nodes keep going past their max, multiplying their effect.")),
+                Bullet(icon: "building.columns.fill", text: String(localized: "Wonders level up, and three new ones: Time Lens, Event Horizon and the Stellar Forge.")),
+                Bullet(icon: "flame.fill",           text: String(localized: "Kindling — early Big Bangs pay ×3 shards until you've earned enough for the whole Cosmic Tree."))
             ],
-            footnote: "Unspent shards still boost earnings, so every rank and Wonder level is an invest-or-hoard choice."
+            footnote: String(localized: "Unspent shards still boost earnings, so every rank and Wonder level is an invest-or-hoard choice.")
         ),
         // v3.2 — the long game. Shown first to upgrading players; the 3.0
         // cards after it still work as a primer for new installs.
         Card(
-            eyebrow: "New in 3.2",
-            title: "The Long Game",
-            subtitle: "New goals for every stage, and a reason to come back each week.",
+            eyebrow: String(localized: "New in 3.2"),
+            title: String(localized: "The Long Game"),
+            subtitle: String(localized: "New goals for every stage, and a reason to come back each week."),
             icon: "star.circle.fill",
             tintGradient: [.yellow, .orange],
             bullets: [
-                Bullet(icon: "calendar",             text: "Weekly Challenge — a new goal every Monday on the Big Bang tab. Each one earns a Challenge Star: +10% earnings, forever."),
-                Bullet(icon: "rosette",              text: "18 new achievements, including Mythic goals for the longest-running universes."),
-                Bullet(icon: "circle.fill",          text: "Earn new tap orbs — Aurora, Nebula, Pulsar and Void. Pick yours in Settings."),
-                Bullet(icon: "music.note",           text: "Sound and music — soft effects and an ambient soundtrack. Switch either off in Settings.")
+                Bullet(icon: "calendar",             text: String(localized: "Weekly Challenge — a new goal every Monday on the Big Bang tab. Each one earns a Challenge Star: +10% earnings, forever.")),
+                Bullet(icon: "rosette",              text: String(localized: "18 new achievements, including Mythic goals for the longest-running universes.")),
+                Bullet(icon: "circle.fill",          text: String(localized: "Earn new tap orbs — Aurora, Nebula, Pulsar and Void. Pick yours in Settings.")),
+                Bullet(icon: "music.note",           text: String(localized: "Sound and music — soft effects and an ambient soundtrack. Switch either off in Settings."))
             ],
-            footnote: "Unclaimed challenge rewards are added automatically when the week ends."
+            footnote: String(localized: "Unclaimed challenge rewards are added automatically when the week ends.")
         ),
         Card(
-            eyebrow: "New in 3.0",
-            title: "Automation",
-            subtitle: "Your universe now runs on its own.",
+            eyebrow: String(localized: "New in 3.0"),
+            title: String(localized: "Automation"),
+            subtitle: String(localized: "Your universe now runs on its own."),
             icon: "gearshape.2.fill",
             tintGradient: [.orange, .yellow],
             bullets: [
-                Bullet(icon: "circle.grid.3x3.fill", text: "Auto-buy generators — toggle the gear on any of your first four generators right away. The Autonomy branch on the Cosmic Tree extends it to the rest."),
-                Bullet(icon: "burst.fill",           text: "Auto-Big-Bang — pick a shard threshold in the Big Bang tab, and prestige runs itself."),
-                Bullet(icon: "circle.hexagongrid.fill", text: "Auto-spend Cosmic Shards — banked shards flow into your cheapest tree node after every Big Bang."),
-                Bullet(icon: "bell.badge.fill",      text: "Optional local notifications when your reactor is ready.")
+                Bullet(icon: "circle.grid.3x3.fill", text: String(localized: "Auto-buy generators — toggle the gear on any of your first four generators right away. The Autonomy branch on the Cosmic Tree extends it to the rest.")),
+                Bullet(icon: "burst.fill",           text: String(localized: "Auto-Big-Bang — pick a shard threshold in the Big Bang tab, and prestige runs itself.")),
+                Bullet(icon: "circle.hexagongrid.fill", text: String(localized: "Auto-spend Cosmic Shards — banked shards flow into your cheapest tree node after every Big Bang.")),
+                Bullet(icon: "bell.badge.fill",      text: String(localized: "Optional local notifications when your reactor is ready."))
             ],
-            footnote: "Try 4 hours free by watching an ad in the Shop, or unlock Automation Core forever."
+            footnote: String(localized: "Try 4 hours free by watching an ad in the Shop, or unlock Automation Core forever.")
         ),
         Card(
-            eyebrow: "Long-press to commit",
-            title: "Generator Specialization",
-            subtitle: "Each generator can lock in one permanent buff.",
+            eyebrow: String(localized: "Long-press to commit"),
+            title: String(localized: "Generator Specialization"),
+            subtitle: String(localized: "Each generator can lock in one permanent buff."),
             icon: "flame.circle.fill",
             tintGradient: [.pink, .purple],
             bullets: [
-                Bullet(icon: "hand.tap.fill",        text: "Tap the info icon on any owned generator to open its detail sheet."),
-                Bullet(icon: "arrow.triangle.branch", text: "Pick a specialization — the choice is permanent for this Big Bang cycle."),
-                Bullet(icon: "arrow.clockwise",       text: "Specializations reset at every Big Bang, so experiment freely.")
+                Bullet(icon: "hand.tap.fill",        text: String(localized: "Tap the info icon on any owned generator to open its detail sheet.")),
+                Bullet(icon: "arrow.triangle.branch", text: String(localized: "Pick a specialization — the choice is permanent for this Big Bang cycle.")),
+                Bullet(icon: "arrow.clockwise",       text: String(localized: "Specializations reset at every Big Bang, so experiment freely."))
             ],
-            footnote: "Specialization unlocks after you've bought a handful of that generator."
+            footnote: String(localized: "Specialization unlocks after you've bought a handful of that generator.")
         ),
         Card(
-            eyebrow: "◈ Cosmic Shards → permanent upgrades",
-            title: "The Cosmic Tree",
-            subtitle: "Every Big Bang leaves you with Cosmic Shards. Spend them here.",
+            eyebrow: String(localized: "◈ Cosmic Shards → permanent upgrades"),
+            title: String(localized: "The Cosmic Tree"),
+            subtitle: String(localized: "Every Big Bang leaves you with Cosmic Shards. Spend them here."),
             icon: "circle.hexagongrid.fill",
             tintGradient: [.cyan, .blue],
             bullets: [
-                Bullet(icon: "sparkles",              text: "Levels persist across every Big Bang — permanent power."),
-                Bullet(icon: "scope",                 text: "Cluster nodes buff whole tiers of generators at once."),
-                Bullet(icon: "gearshape.2.fill",      text: "The Autonomy branch extends auto-buy to your higher generator clusters.")
+                Bullet(icon: "sparkles",              text: String(localized: "Levels persist across every Big Bang — permanent power.")),
+                Bullet(icon: "scope",                 text: String(localized: "Cluster nodes buff whole tiers of generators at once.")),
+                Bullet(icon: "gearshape.2.fill",      text: String(localized: "The Autonomy branch extends auto-buy to your higher generator clusters."))
             ],
-            footnote: "Unspent Cosmic Shards ALSO grant +2% earnings each — a real invest-or-hoard choice."
+            footnote: String(localized: "Unspent Cosmic Shards ALSO grant +2% earnings each — a real invest-or-hoard choice.")
         ),
         Card(
-            eyebrow: "5 permanent unlocks",
-            title: "Cosmic Wonders",
-            subtitle: "Wonders survive Big Bang AND True Cosmos.",
+            eyebrow: String(localized: "5 permanent unlocks"),
+            title: String(localized: "Cosmic Wonders"),
+            subtitle: String(localized: "Wonders survive Big Bang AND True Cosmos."),
             icon: "building.columns.fill",
             tintGradient: [.yellow, .orange],
             bullets: [
-                Bullet(icon: "clock.fill",            text: "Chronosphere — +12h offline earning cap"),
-                Bullet(icon: "sparkles",              text: "Nexus Lattice — ×3 stardust during Cosmic Events"),
-                Bullet(icon: "burst.fill",            text: "Voidkeeper — +50% Big Bang shard yield"),
-                Bullet(icon: "hand.tap.fill",         text: "Multiverse Engine — ×2 manual tap value"),
-                Bullet(icon: "infinity.circle.fill",  text: "Absolute Aperture — +25% Reality Fragments per True Cosmos")
+                Bullet(icon: "clock.fill",            text: String(localized: "Chronosphere — +12h offline earning cap")),
+                Bullet(icon: "sparkles",              text: String(localized: "Nexus Lattice — ×3 stardust during Cosmic Events")),
+                Bullet(icon: "burst.fill",            text: String(localized: "Voidkeeper — +50% Big Bang shard yield")),
+                Bullet(icon: "hand.tap.fill",         text: String(localized: "Multiverse Engine — ×2 manual tap value")),
+                Bullet(icon: "infinity.circle.fill",  text: String(localized: "Absolute Aperture — +25% Reality Fragments per True Cosmos"))
             ],
-            footnote: "The Wonders tab appears once you've completed at least one True Cosmos."
+            footnote: String(localized: "The Wonders tab appears once you've completed at least one True Cosmos.")
         )
     ]
 
@@ -231,7 +231,7 @@ struct WhatsNewSheet: View {
             }
         } label: {
             HStack {
-                Text(pageIndex < cards.count - 1 ? "Next" : "Get Started")
+                Text(pageIndex < cards.count - 1 ? String(localized: "Next") : String(localized: "Get Started"))
                     .font(.headline)
                 if pageIndex < cards.count - 1 {
                     Image(systemName: "chevron.right")

@@ -75,7 +75,7 @@ struct TipReminderView: View {
                             }
                         } label: {
                             VStack(spacing: 3) {
-                                Text(["Small", "Medium", "Generous"][min(idx, 2)])
+                                Text([String(localized: "Small"), String(localized: "Medium"), String(localized: "Generous")][min(idx, 2)])
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.secondary)
                                 Text(product.displayPrice)

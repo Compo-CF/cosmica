@@ -27,7 +27,7 @@ struct WeeklyChallengeCard: View {
                 Spacer()
                 TimelineView(.periodic(from: .now, by: 60)) { ctx in
                     let left = max(0, WeeklyChallenge.weekEnd(c.week).timeIntervalSince(ctx.date))
-                    Text(claimed ? "Next in \(Formatter.duration(left))" : "Ends in \(Formatter.duration(left))")
+                    Text(claimed ? String(localized: "Next in \(Formatter.duration(left))") : String(localized: "Ends in \(Formatter.duration(left))"))
                         .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                 }
             }
@@ -50,7 +50,7 @@ struct WeeklyChallengeCard: View {
             }
 
             if claimed {
-                Label(claimedShards.map { "Claimed: ★ +1 and +\(Formatter.short($0)) ◈" } ?? "Claimed. A new challenge starts Monday.",
+                Label(claimedShards.map { String(localized: "Claimed: ★ +1 and +\(Formatter.short($0)) ◈") } ?? String(localized: "Claimed. A new challenge starts Monday."),
                       systemImage: "checkmark.seal.fill")
                     .font(.caption.bold()).foregroundStyle(.green)
             } else if done {
@@ -86,8 +86,8 @@ struct WeeklyChallengeCard: View {
 
     private func progressLabel(_ c: WeeklyChallenge, _ state: GameState) -> String {
         if c.kind == .beatBestRun {
-            return "This run: \(Formatter.short(c.doneAmount(state))) of \(Formatter.short(c.goalAmount)) ✦"
+            return String(localized: "This run: \(Formatter.short(c.doneAmount(state))) of \(Formatter.short(c.goalAmount)) ✦")
         }
-        return "\(Formatter.count(min(c.doneAmount(state), c.goalAmount))) of \(Formatter.count(c.goalAmount))"
+        return String(localized: "\(Formatter.count(min(c.doneAmount(state), c.goalAmount))) of \(Formatter.count(c.goalAmount))")
     }
 }

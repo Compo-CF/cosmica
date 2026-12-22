@@ -36,12 +36,12 @@ struct CosmicWonder: Identifiable, Codable, Hashable {
     func effect(atLevel level: Int) -> String {
         let l = max(1, level)
         switch id {
-        case "chronosphere":      return "+\(12 * l) hours to offline earnings cap"
-        case "nexus_lattice":     return "×\(1 + 2 * l) Stardust while any Cosmic Event is active"
-        case "voidkeeper":        return "+\(50 * l)% Cosmic Shards from every Big Bang"
-        case "multiverse_engine": return "Manual taps are worth ×\(Formatter.count(Big.power(2, Double(l))))"
-        case "absolute_aperture": return "+\(25 * l)% Reality Fragments per True Cosmos"
-        case "stellar_forge":     return "All generators ×\(Formatter.count(Big.power(2, Double(l))))"
+        case "chronosphere":      return String(localized: "+\(12 * l) hours to offline earnings cap")
+        case "nexus_lattice":     return String(localized: "×\(1 + 2 * l) Stardust while any Cosmic Event is active")
+        case "voidkeeper":        return String(localized: "+\(50 * l)% Cosmic Shards from every Big Bang")
+        case "multiverse_engine": return String(localized: "Manual taps are worth ×\(Formatter.count(Big.power(2, Double(l))))")
+        case "absolute_aperture": return String(localized: "+\(25 * l)% Reality Fragments per True Cosmos")
+        case "stellar_forge":     return String(localized: "All generators ×\(Formatter.count(Big.power(2, Double(l))))")
         default:                  return effect
         }
     }
@@ -52,9 +52,9 @@ enum WondersCatalog {
     static let all: [CosmicWonder] = [
         CosmicWonder(
             id: "chronosphere",
-            title: "Chronosphere",
-            flavor: "A frozen bubble of stalled time drifting in orbit.",
-            effect: "+12 hours to offline earnings cap",
+            title: String(localized: "Chronosphere"),
+            flavor: String(localized: "A frozen bubble of stalled time drifting in orbit."),
+            effect: String(localized: "+12 hours to offline earnings cap"),
             symbol: "hourglass.circle.fill",
             colorHex: "4CE6FF",
             cosmosRequired: 1,
@@ -62,9 +62,9 @@ enum WondersCatalog {
         ),
         CosmicWonder(
             id: "nexus_lattice",
-            title: "Nexus Lattice",
-            flavor: "A crystalline scaffolding that reroutes cosmic tides toward you.",
-            effect: "×3 Stardust while any Cosmic Event is active",
+            title: String(localized: "Nexus Lattice"),
+            flavor: String(localized: "A crystalline scaffolding that reroutes cosmic tides toward you."),
+            effect: String(localized: "×3 Stardust while any Cosmic Event is active"),
             symbol: "hexagon.righthalf.filled",
             colorHex: "B45AF5",
             cosmosRequired: 2,
@@ -72,9 +72,9 @@ enum WondersCatalog {
         ),
         CosmicWonder(
             id: "voidkeeper",
-            title: "The Voidkeeper",
-            flavor: "A silent warden that catches shards before the reset consumes them.",
-            effect: "+50% Cosmic Shards from every Big Bang",
+            title: String(localized: "The Voidkeeper"),
+            flavor: String(localized: "A silent warden that catches shards before the reset consumes them."),
+            effect: String(localized: "+50% Cosmic Shards from every Big Bang"),
             symbol: "seal.fill",
             colorHex: "FFA633",
             cosmosRequired: 4,
@@ -82,9 +82,9 @@ enum WondersCatalog {
         ),
         CosmicWonder(
             id: "multiverse_engine",
-            title: "Multiverse Engine",
-            flavor: "Every tap ripples across a thousand adjacent realities.",
-            effect: "Manual taps are worth ×2",
+            title: String(localized: "Multiverse Engine"),
+            flavor: String(localized: "Every tap ripples across a thousand adjacent realities."),
+            effect: String(localized: "Manual taps are worth ×2"),
             symbol: "cpu.fill",
             colorHex: "FFDA4C",
             cosmosRequired: 7,
@@ -92,9 +92,9 @@ enum WondersCatalog {
         ),
         CosmicWonder(
             id: "absolute_aperture",
-            title: "Absolute Aperture",
-            flavor: "An opening onto the outside of the ladder — light pouring in.",
-            effect: "+25% Reality Fragments per True Cosmos",
+            title: String(localized: "Absolute Aperture"),
+            flavor: String(localized: "An opening onto the outside of the ladder — light pouring in."),
+            effect: String(localized: "+25% Reality Fragments per True Cosmos"),
             symbol: "circle.hexagongrid.circle.fill",
             colorHex: "FF8CE6",
             cosmosRequired: 10,
@@ -104,9 +104,9 @@ enum WondersCatalog {
         // shard balance had nothing left to buy.
         CosmicWonder(
             id: "time_lens",
-            title: "Time Lens",
-            flavor: "Hold it up to the dark and the hours you were gone come back whole.",
-            effect: "Offline earnings at your full online rate, not half",
+            title: String(localized: "Time Lens"),
+            flavor: String(localized: "Hold it up to the dark and the hours you were gone come back whole."),
+            effect: String(localized: "Offline earnings at your full online rate, not half"),
             symbol: "camera.aperture",
             colorHex: "7CF5C8",
             cosmosRequired: 12,
@@ -115,9 +115,9 @@ enum WondersCatalog {
         ),
         CosmicWonder(
             id: "event_horizon",
-            title: "Event Horizon",
-            flavor: "Pinned to the edge of a black hole, where something is always happening.",
-            effect: "A Cosmic Event is always running: no wait between them",
+            title: String(localized: "Event Horizon"),
+            flavor: String(localized: "Pinned to the edge of a black hole, where something is always happening."),
+            effect: String(localized: "A Cosmic Event is always running: no wait between them"),
             symbol: "circle.circle.fill",
             colorHex: "FF6B6B",
             cosmosRequired: 15,
@@ -126,9 +126,9 @@ enum WondersCatalog {
         ),
         CosmicWonder(
             id: "stellar_forge",
-            title: "Stellar Forge",
-            flavor: "A furnace the size of a galaxy, beating out new stars on an anvil of light.",
-            effect: "All generators ×2",
+            title: String(localized: "Stellar Forge"),
+            flavor: String(localized: "A furnace the size of a galaxy, beating out new stars on an anvil of light."),
+            effect: String(localized: "All generators ×2"),
             symbol: "hammer.circle.fill",
             colorHex: "FFC24C",
             cosmosRequired: 20,

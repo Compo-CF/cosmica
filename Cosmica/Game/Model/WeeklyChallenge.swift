@@ -129,23 +129,23 @@ struct WeeklyChallenge: Equatable {
 
     var title: String {
         switch kind {
-        case .bigBangs:     return goalAmount == 1 ? "Your first Big Bang" : "Big Bang \(Formatter.count(goalAmount)) times"
-        case .beatBestRun:  return "Beat your best run"
-        case .taps:         return "Tap the orb \(Formatter.count(goalAmount)) times"
-        case .generators:   return "Buy \(Formatter.count(goalAmount)) generators"
-        case .dailyRewards: return "Claim \(Formatter.count(goalAmount)) daily rewards"
-        case .trueCosmos:   return "Collapse a cosmos"
+        case .bigBangs:     return goalAmount == 1 ? String(localized: "Your first Big Bang") : String(localized: "Big Bang \(Formatter.count(goalAmount)) times")
+        case .beatBestRun:  return String(localized: "Beat your best run")
+        case .taps:         return String(localized: "Tap the orb \(Formatter.count(goalAmount)) times")
+        case .generators:   return String(localized: "Buy \(Formatter.count(goalAmount)) generators")
+        case .dailyRewards: return String(localized: "Claim \(Formatter.count(goalAmount)) daily rewards")
+        case .trueCosmos:   return String(localized: "Collapse a cosmos")
         }
     }
 
     var detail: String {
         switch kind {
-        case .bigBangs:     return "Any Big Bang counts, manual or automatic."
-        case .beatBestRun:  return "Reach \(Formatter.short(target)) ✦ in a single run."
-        case .taps:         return "Every tap on the Observatory orb counts."
-        case .generators:   return "Auto-buy counts too."
-        case .dailyRewards: return "Come back on different days this week."
-        case .trueCosmos:   return "Complete a True Cosmos before the week ends."
+        case .bigBangs:     return String(localized: "Any Big Bang counts, manual or automatic.")
+        case .beatBestRun:  return String(localized: "Reach \(Formatter.short(target)) ✦ in a single run.")
+        case .taps:         return String(localized: "Every tap on the Observatory orb counts.")
+        case .generators:   return String(localized: "Auto-buy counts too.")
+        case .dailyRewards: return String(localized: "Come back on different days this week.")
+        case .trueCosmos:   return String(localized: "Complete a True Cosmos before the week ends.")
         }
     }
 

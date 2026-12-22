@@ -12,7 +12,7 @@ struct DailyReward: Equatable {
         var parts: [String] = []
         if stardust > 0 { parts.append("+\(Formatter.short(stardust)) ✦") }
         if cosmicShards > 0 { parts.append("+\(cosmicShards) ◈") }
-        if boostHours > 0 { parts.append("2× boost \(Int(boostHours))h") }
+        if boostHours > 0 { parts.append(String(localized: "2× boost \(Int(boostHours))h")) }
         return parts.joined(separator: "  ·  ")
     }
 

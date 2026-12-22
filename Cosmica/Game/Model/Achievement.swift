@@ -33,11 +33,11 @@ enum AchievementTier: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .bronze:   return "Bronze"
-        case .silver:   return "Silver"
-        case .gold:     return "Gold"
-        case .platinum: return "Platinum"
-        case .mythic:   return "Mythic"
+        case .bronze:   return String(localized: "Bronze")
+        case .silver:   return String(localized: "Silver")
+        case .gold:     return String(localized: "Gold")
+        case .platinum: return String(localized: "Platinum")
+        case .mythic:   return String(localized: "Mythic")
         }
     }
 }
@@ -145,96 +145,96 @@ enum AchievementGoal: Codable, Hashable {
 enum AchievementCatalog {
     static let all: [Achievement] = [
         // ─── Tap milestones ──────────────────────────────────────────
-        Achievement(id: "tap_100",  title: "First Sparks", detail: "Tap 100 times",     symbol: "hand.tap.fill", tier: .bronze, goal: .taps(100)),
-        Achievement(id: "tap_1k",   title: "Steady Hand",  detail: "Tap 1,000 times",   symbol: "hand.tap.fill", tier: .silver, goal: .taps(1_000)),
-        Achievement(id: "tap_10k",  title: "Percussive",   detail: "Tap 10,000 times",  symbol: "hand.tap.fill", tier: .gold,   goal: .taps(10_000)),
+        Achievement(id: "tap_100",  title: String(localized: "First Sparks"), detail: String(localized: "Tap 100 times"),     symbol: "hand.tap.fill", tier: .bronze, goal: .taps(100)),
+        Achievement(id: "tap_1k",   title: String(localized: "Steady Hand"),  detail: String(localized: "Tap 1,000 times"),   symbol: "hand.tap.fill", tier: .silver, goal: .taps(1_000)),
+        Achievement(id: "tap_10k",  title: String(localized: "Percussive"),   detail: String(localized: "Tap 10,000 times"),  symbol: "hand.tap.fill", tier: .gold,   goal: .taps(10_000)),
 
         // ─── Lifetime Stardust milestones ────────────────────────────
-        Achievement(id: "sd_1k",    title: "Small Nebula",  detail: "Reach 1K lifetime ✦",   symbol: "sparkles", tier: .bronze,   goal: .lifetimeStardust(1_000)),
-        Achievement(id: "sd_1m",    title: "Star Cluster",  detail: "Reach 1M lifetime ✦",   symbol: "sparkles", tier: .silver,   goal: .lifetimeStardust(1_000_000)),
-        Achievement(id: "sd_1b",    title: "Galactic",      detail: "Reach 1B lifetime ✦",   symbol: "sparkles", tier: .gold,     goal: .lifetimeStardust(1_000_000_000)),
-        Achievement(id: "sd_1qa",   title: "Supercluster",  detail: "Reach 1Qa lifetime ✦",  symbol: "sparkles", tier: .platinum, goal: .lifetimeStardust(1e15)),
+        Achievement(id: "sd_1k",    title: String(localized: "Small Nebula"),  detail: String(localized: "Reach 1K lifetime ✦"),   symbol: "sparkles", tier: .bronze,   goal: .lifetimeStardust(1_000)),
+        Achievement(id: "sd_1m",    title: String(localized: "Star Cluster"),  detail: String(localized: "Reach 1M lifetime ✦"),   symbol: "sparkles", tier: .silver,   goal: .lifetimeStardust(1_000_000)),
+        Achievement(id: "sd_1b",    title: String(localized: "Galactic"),      detail: String(localized: "Reach 1B lifetime ✦"),   symbol: "sparkles", tier: .gold,     goal: .lifetimeStardust(1_000_000_000)),
+        Achievement(id: "sd_1qa",   title: String(localized: "Supercluster"),  detail: String(localized: "Reach 1Qa lifetime ✦"),  symbol: "sparkles", tier: .platinum, goal: .lifetimeStardust(1e15)),
 
         // ─── Cosmic Shards ───────────────────────────────────────────
-        Achievement(id: "cs_10",    title: "First Shards",    detail: "Hold 10 Cosmic Shards",  symbol: "diamond.fill", tier: .bronze,   goal: .cosmicShards(10)),
-        Achievement(id: "cs_500",   title: "Shard Collector", detail: "Hold 500 Cosmic Shards", symbol: "diamond.fill", tier: .gold,     goal: .cosmicShards(500)),
-        Achievement(id: "lcs_1k",   title: "Diamond Hoarder", detail: "Earn 1,000 lifetime ◈",  symbol: "diamond.fill", tier: .platinum, goal: .lifetimeCosmicShards(1_000)),
+        Achievement(id: "cs_10",    title: String(localized: "First Shards"),    detail: String(localized: "Hold 10 Cosmic Shards"),  symbol: "diamond.fill", tier: .bronze,   goal: .cosmicShards(10)),
+        Achievement(id: "cs_500",   title: String(localized: "Shard Collector"), detail: String(localized: "Hold 500 Cosmic Shards"), symbol: "diamond.fill", tier: .gold,     goal: .cosmicShards(500)),
+        Achievement(id: "lcs_1k",   title: String(localized: "Diamond Hoarder"), detail: String(localized: "Earn 1,000 lifetime ◈"),  symbol: "diamond.fill", tier: .platinum, goal: .lifetimeCosmicShards(1_000)),
 
         // ─── Prestige (Big Bang) ─────────────────────────────────────
-        Achievement(id: "prestige_1",  title: "Big Bang!",        detail: "Prestige for the first time", symbol: "burst.fill", tier: .silver,   goal: .prestigeCount(1)),
-        Achievement(id: "prestige_10", title: "Reborn Ten Times", detail: "Prestige 10 times",           symbol: "burst.fill", tier: .gold,     goal: .prestigeCount(10)),
-        Achievement(id: "prestige_50", title: "Cyclic",           detail: "Prestige 50 times",           symbol: "burst.fill", tier: .platinum, goal: .prestigeCount(50)),
+        Achievement(id: "prestige_1",  title: String(localized: "Big Bang!"),        detail: String(localized: "Prestige for the first time"), symbol: "burst.fill", tier: .silver,   goal: .prestigeCount(1)),
+        Achievement(id: "prestige_10", title: String(localized: "Reborn Ten Times"), detail: String(localized: "Prestige 10 times"),           symbol: "burst.fill", tier: .gold,     goal: .prestigeCount(10)),
+        Achievement(id: "prestige_50", title: String(localized: "Cyclic"),           detail: String(localized: "Prestige 50 times"),           symbol: "burst.fill", tier: .platinum, goal: .prestigeCount(50)),
 
         // ─── Meta-prestige (True Cosmos) ─────────────────────────────
-        Achievement(id: "cosmos_1",   title: "Realm-Walker",     detail: "Collapse one cosmos",  symbol: "infinity.circle.fill", tier: .platinum, goal: .cosmosCount(1)),
-        Achievement(id: "cosmos_5",   title: "Multiverse",       detail: "Collapse 5 cosmoi",    symbol: "infinity.circle.fill", tier: .platinum, goal: .cosmosCount(5)),
-        Achievement(id: "cosmos_20",  title: "Absolute Weaver",  detail: "Collapse 20 cosmoi",   symbol: "infinity.circle.fill", tier: .platinum, goal: .cosmosCount(20)),
+        Achievement(id: "cosmos_1",   title: String(localized: "Realm-Walker"),     detail: String(localized: "Collapse one cosmos"),  symbol: "infinity.circle.fill", tier: .platinum, goal: .cosmosCount(1)),
+        Achievement(id: "cosmos_5",   title: String(localized: "Multiverse"),       detail: String(localized: "Collapse 5 cosmoi"),    symbol: "infinity.circle.fill", tier: .platinum, goal: .cosmosCount(5)),
+        Achievement(id: "cosmos_20",  title: String(localized: "Absolute Weaver"),  detail: String(localized: "Collapse 20 cosmoi"),   symbol: "infinity.circle.fill", tier: .platinum, goal: .cosmosCount(20)),
 
         // ─── Reality Fragments ───────────────────────────────────────
-        Achievement(id: "rf_10",  title: "Ten Fragments",     detail: "Hold 10 Reality Fragments",  symbol: "sparkle", tier: .gold,     goal: .realityFragments(10)),
-        Achievement(id: "rf_100", title: "A Hundred Slivers", detail: "Hold 100 Reality Fragments", symbol: "sparkle", tier: .platinum, goal: .realityFragments(100)),
+        Achievement(id: "rf_10",  title: String(localized: "Ten Fragments"),     detail: String(localized: "Hold 10 Reality Fragments"),  symbol: "sparkle", tier: .gold,     goal: .realityFragments(10)),
+        Achievement(id: "rf_100", title: String(localized: "A Hundred Slivers"), detail: String(localized: "Hold 100 Reality Fragments"), symbol: "sparkle", tier: .platinum, goal: .realityFragments(100)),
 
         // ─── Generator breadth ───────────────────────────────────────
-        Achievement(id: "gen1_10",      title: "Newborn Cluster", detail: "Own 10 of the first generator",    symbol: "scope", tier: .bronze,   goal: .ownGenerator(index: 0, count: 10)),
-        Achievement(id: "all_gen_1",    title: "Every Tool",      detail: "Own at least 1 of every generator", symbol: "scope", tier: .silver,  goal: .ownAllGenerators(count: 1)),
-        Achievement(id: "all_gen_25",   title: "Full Fleet",      detail: "Own 25 of every generator",         symbol: "scope", tier: .gold,     goal: .ownAllGenerators(count: 25)),
-        Achievement(id: "all_gen_100",  title: "Overkill",        detail: "Own 100 of every generator",        symbol: "scope", tier: .platinum, goal: .ownAllGenerators(count: 100)),
+        Achievement(id: "gen1_10",      title: String(localized: "Newborn Cluster"), detail: String(localized: "Own 10 of the first generator"),    symbol: "scope", tier: .bronze,   goal: .ownGenerator(index: 0, count: 10)),
+        Achievement(id: "all_gen_1",    title: String(localized: "Every Tool"),      detail: String(localized: "Own at least 1 of every generator"), symbol: "scope", tier: .silver,  goal: .ownAllGenerators(count: 1)),
+        Achievement(id: "all_gen_25",   title: String(localized: "Full Fleet"),      detail: String(localized: "Own 25 of every generator"),         symbol: "scope", tier: .gold,     goal: .ownAllGenerators(count: 25)),
+        Achievement(id: "all_gen_100",  title: String(localized: "Overkill"),        detail: String(localized: "Own 100 of every generator"),        symbol: "scope", tier: .platinum, goal: .ownAllGenerators(count: 100)),
 
         // ─── Cosmic Tree ─────────────────────────────────────────────
-        Achievement(id: "tree_10", title: "Rooted", detail: "Buy 10 tree skill levels total", symbol: "leaf.fill", tier: .bronze, goal: .treeLevelsTotal(10)),
-        Achievement(id: "tree_50", title: "Canopy", detail: "Buy 50 tree skill levels total", symbol: "leaf.fill", tier: .gold,   goal: .treeLevelsTotal(50)),
+        Achievement(id: "tree_10", title: String(localized: "Rooted"), detail: String(localized: "Buy 10 tree skill levels total"), symbol: "leaf.fill", tier: .bronze, goal: .treeLevelsTotal(10)),
+        Achievement(id: "tree_50", title: String(localized: "Canopy"), detail: String(localized: "Buy 50 tree skill levels total"), symbol: "leaf.fill", tier: .gold,   goal: .treeLevelsTotal(50)),
 
         // ─── Specializations ─────────────────────────────────────────
-        Achievement(id: "spec_1", title: "Specialist",        detail: "Choose one generator specialization",   symbol: "gearshape.2.fill", tier: .silver,   goal: .specializationsChosen(1)),
-        Achievement(id: "spec_5", title: "Master Specialist", detail: "Choose 5 generator specializations",    symbol: "gearshape.2.fill", tier: .platinum, goal: .specializationsChosen(5)),
+        Achievement(id: "spec_1", title: String(localized: "Specialist"),        detail: String(localized: "Choose one generator specialization"),   symbol: "gearshape.2.fill", tier: .silver,   goal: .specializationsChosen(1)),
+        Achievement(id: "spec_5", title: String(localized: "Master Specialist"), detail: String(localized: "Choose 5 generator specializations"),    symbol: "gearshape.2.fill", tier: .platinum, goal: .specializationsChosen(5)),
 
         // ═══ v3.2 — the long game ═══════════════════════════════════
         // The original fragment goals stopped at 100 while late saves earn
         // hundreds of thousands per collapse. These carry on from there.
 
         // ─── Weekly challenges ───────────────────────────────────────
-        Achievement(id: "ch_1",  title: "Challenger",           detail: "Complete a weekly challenge",  symbol: "star.circle.fill", tier: .silver, goal: .challengeStars(1)),
-        Achievement(id: "ch_10", title: "Ten Weeks Strong",     detail: "Earn 10 Challenge Stars",      symbol: "star.circle.fill", tier: .gold,   goal: .challengeStars(10)),
-        Achievement(id: "ch_52", title: "A Year of Challenges", detail: "Earn 52 Challenge Stars",      symbol: "star.circle.fill", tier: .mythic, goal: .challengeStars(52)),
+        Achievement(id: "ch_1",  title: String(localized: "Challenger"),           detail: String(localized: "Complete a weekly challenge"),  symbol: "star.circle.fill", tier: .silver, goal: .challengeStars(1)),
+        Achievement(id: "ch_10", title: String(localized: "Ten Weeks Strong"),     detail: String(localized: "Earn 10 Challenge Stars"),      symbol: "star.circle.fill", tier: .gold,   goal: .challengeStars(10)),
+        Achievement(id: "ch_52", title: String(localized: "A Year of Challenges"), detail: String(localized: "Earn 52 Challenge Stars"),      symbol: "star.circle.fill", tier: .mythic, goal: .challengeStars(52)),
 
         // ─── Taps and Big Bangs, across every cosmos ─────────────────
-        Achievement(id: "tap_100k",  title: "Tireless",         detail: "Tap 100,000 times",                     symbol: "hand.tap.fill", tier: .platinum, goal: .taps(100_000)),
-        Achievement(id: "bb_250",    title: "Perpetual Motion", detail: "Big Bang 250 times, across every cosmos", symbol: "burst.fill",  tier: .platinum, goal: .totalBigBangs(250)),
-        Achievement(id: "bb_1000",   title: "A Thousand Dawns", detail: "Big Bang 1,000 times, across every cosmos", symbol: "burst.fill", tier: .mythic, goal: .totalBigBangs(1_000)),
+        Achievement(id: "tap_100k",  title: String(localized: "Tireless"),         detail: String(localized: "Tap 100,000 times"),                     symbol: "hand.tap.fill", tier: .platinum, goal: .taps(100_000)),
+        Achievement(id: "bb_250",    title: String(localized: "Perpetual Motion"), detail: String(localized: "Big Bang 250 times, across every cosmos"), symbol: "burst.fill",  tier: .platinum, goal: .totalBigBangs(250)),
+        Achievement(id: "bb_1000",   title: String(localized: "A Thousand Dawns"), detail: String(localized: "Big Bang 1,000 times, across every cosmos"), symbol: "burst.fill", tier: .mythic, goal: .totalBigBangs(1_000)),
 
         // ─── Single-run Stardust past Absolute ───────────────────────
-        Achievement(id: "sd_1qad",   title: "Past the Ladder",    detail: "Reach 1Qad ✦ in a single run",            symbol: "sparkles", tier: .mythic, goal: .lifetimeStardust(1e45)),
-        Achievement(id: "sd_1nvd",   title: "Edge of the Names",  detail: "Reach 1Nvd ✦ in a single run",            symbol: "sparkles", tier: .mythic, goal: .lifetimeStardust(1e60)),
-        Achievement(id: "sd_googol", title: "A Googol",           detail: "Reach a googol (10¹⁰⁰) ✦ in a single run", symbol: "sparkles", tier: .mythic, goal: .lifetimeStardust(1e100)),
+        Achievement(id: "sd_1qad",   title: String(localized: "Past the Ladder"),    detail: String(localized: "Reach 1Qad ✦ in a single run"),            symbol: "sparkles", tier: .mythic, goal: .lifetimeStardust(1e45)),
+        Achievement(id: "sd_1nvd",   title: String(localized: "Edge of the Names"),  detail: String(localized: "Reach 1Nvd ✦ in a single run"),            symbol: "sparkles", tier: .mythic, goal: .lifetimeStardust(1e60)),
+        Achievement(id: "sd_googol", title: String(localized: "A Googol"),           detail: String(localized: "Reach a googol (10¹⁰⁰) ✦ in a single run"), symbol: "sparkles", tier: .mythic, goal: .lifetimeStardust(1e100)),
 
         // ─── Cosmic Shards earned ────────────────────────────────────
-        Achievement(id: "lcs_1t",    title: "Shard Tycoon",      detail: "Earn 1T lifetime ◈",  symbol: "diamond.fill", tier: .platinum, goal: .lifetimeCosmicShards(1e12)),
-        Achievement(id: "lcs_1sp",   title: "Shard Singularity", detail: "Earn 1Sp lifetime ◈", symbol: "diamond.fill", tier: .mythic,   goal: .lifetimeCosmicShards(1e24)),
+        Achievement(id: "lcs_1t",    title: String(localized: "Shard Tycoon"),      detail: String(localized: "Earn 1T lifetime ◈"),  symbol: "diamond.fill", tier: .platinum, goal: .lifetimeCosmicShards(1e12)),
+        Achievement(id: "lcs_1sp",   title: String(localized: "Shard Singularity"), detail: String(localized: "Earn 1Sp lifetime ◈"), symbol: "diamond.fill", tier: .mythic,   goal: .lifetimeCosmicShards(1e24)),
 
         // ─── True Cosmos ─────────────────────────────────────────────
-        Achievement(id: "cosmos_50",  title: "Cartographer of Cosmoi", detail: "Collapse 50 cosmoi",  symbol: "infinity.circle.fill", tier: .mythic, goal: .cosmosCount(50)),
-        Achievement(id: "cosmos_100", title: "Eternal Return",         detail: "Collapse 100 cosmoi", symbol: "infinity.circle.fill", tier: .mythic, goal: .cosmosCount(100)),
+        Achievement(id: "cosmos_50",  title: String(localized: "Cartographer of Cosmoi"), detail: String(localized: "Collapse 50 cosmoi"),  symbol: "infinity.circle.fill", tier: .mythic, goal: .cosmosCount(50)),
+        Achievement(id: "cosmos_100", title: String(localized: "Eternal Return"),         detail: String(localized: "Collapse 100 cosmoi"), symbol: "infinity.circle.fill", tier: .mythic, goal: .cosmosCount(100)),
 
         // ─── Reality Fragments ───────────────────────────────────────
-        Achievement(id: "rf_1k",   title: "Fragment Storm",    detail: "Hold 1,000 Reality Fragments", symbol: "sparkle", tier: .platinum, goal: .realityFragments(1_000)),
-        Achievement(id: "rf_100k", title: "Shattered Reality", detail: "Hold 100K Reality Fragments",  symbol: "sparkle", tier: .mythic,   goal: .realityFragments(1e5)),
-        Achievement(id: "rf_10m",  title: "Reality Engine",    detail: "Hold 10M Reality Fragments",   symbol: "sparkle", tier: .mythic,   goal: .realityFragments(1e7)),
-        Achievement(id: "rf_1b",   title: "Beyond Counting",   detail: "Hold 1B Reality Fragments",    symbol: "sparkle", tier: .mythic,   goal: .realityFragments(1e9)),
+        Achievement(id: "rf_1k",   title: String(localized: "Fragment Storm"),    detail: String(localized: "Hold 1,000 Reality Fragments"), symbol: "sparkle", tier: .platinum, goal: .realityFragments(1_000)),
+        Achievement(id: "rf_100k", title: String(localized: "Shattered Reality"), detail: String(localized: "Hold 100K Reality Fragments"),  symbol: "sparkle", tier: .mythic,   goal: .realityFragments(1e5)),
+        Achievement(id: "rf_10m",  title: String(localized: "Reality Engine"),    detail: String(localized: "Hold 10M Reality Fragments"),   symbol: "sparkle", tier: .mythic,   goal: .realityFragments(1e7)),
+        Achievement(id: "rf_1b",   title: String(localized: "Beyond Counting"),   detail: String(localized: "Hold 1B Reality Fragments"),    symbol: "sparkle", tier: .mythic,   goal: .realityFragments(1e9)),
 
         // ─── Wonders ─────────────────────────────────────────────────
-        Achievement(id: "wonders_all", title: "Wonder of Wonders", detail: "Build every Cosmic Wonder", symbol: "building.columns.fill", tier: .mythic, goal: .wondersBuilt(WondersCatalog.all.count)),
+        Achievement(id: "wonders_all", title: String(localized: "Wonder of Wonders"), detail: String(localized: "Build every Cosmic Wonder"), symbol: "building.columns.fill", tier: .mythic, goal: .wondersBuilt(WondersCatalog.all.count)),
 
         // ─── v4.0 Beyond the ceiling (single run, in orders of magnitude) ─
-        Achievement(id: "sd_door",    title: "Beyond the Ceiling",   detail: "Pass 1.8e308 ✦ in a single run", symbol: "circle.hexagonpath.fill", tier: .mythic, goal: .runMagnitude(Dilation.threshold.log10Value)),
-        Achievement(id: "sd_1e500",   title: "Five Hundred Zeros",   detail: "Reach 1e500 ✦ in a single run",  symbol: "sparkles", tier: .mythic, goal: .runMagnitude(500)),
-        Achievement(id: "sd_1e1000",  title: "The Thousandfold",     detail: "Reach 1e1000 ✦ in a single run", symbol: "sparkles", tier: .mythic, goal: .runMagnitude(1_000)),
-        Achievement(id: "sd_1e10000", title: "Ten Thousand Zeros",   detail: "Reach 1e10,000 ✦ in a single run", symbol: "sparkles", tier: .mythic, goal: .runMagnitude(10_000)),
+        Achievement(id: "sd_door",    title: String(localized: "Beyond the Ceiling"),   detail: String(localized: "Pass 1.8e308 ✦ in a single run"), symbol: "circle.hexagonpath.fill", tier: .mythic, goal: .runMagnitude(Dilation.threshold.log10Value)),
+        Achievement(id: "sd_1e500",   title: String(localized: "Five Hundred Zeros"),   detail: String(localized: "Reach 1e500 ✦ in a single run"),  symbol: "sparkles", tier: .mythic, goal: .runMagnitude(500)),
+        Achievement(id: "sd_1e1000",  title: String(localized: "The Thousandfold"),     detail: String(localized: "Reach 1e1000 ✦ in a single run"), symbol: "sparkles", tier: .mythic, goal: .runMagnitude(1_000)),
+        Achievement(id: "sd_1e10000", title: String(localized: "Ten Thousand Zeros"),   detail: String(localized: "Reach 1e10,000 ✦ in a single run"), symbol: "sparkles", tier: .mythic, goal: .runMagnitude(10_000)),
 
         // ─── v4.0 Omniverse ──────────────────────────────────────────
-        Achievement(id: "omni_1",     title: "Echo of Everything",   detail: "Collapse the Omniverse",          symbol: "circle.hexagonpath.fill", tier: .mythic, goal: .omniverseCount(1)),
-        Achievement(id: "omni_10",    title: "A Choir of Echoes",    detail: "Collapse the Omniverse 10 times", symbol: "circle.hexagonpath.fill", tier: .mythic, goal: .omniverseCount(10)),
-        Achievement(id: "echo_1k",    title: "Resonance",            detail: "Earn 1,000 lifetime Echoes",      symbol: "waveform", tier: .mythic, goal: .lifetimeEchoes(1_000)),
-        Achievement(id: "veil_max",   title: "Through the Veil",     detail: "Thin the Veil all the way",       symbol: "aqi.medium", tier: .mythic, goal: .omniverseNodeLevel(id: OmniverseTree.veilId, level: 12)),
+        Achievement(id: "omni_1",     title: String(localized: "Echo of Everything"),   detail: String(localized: "Collapse the Omniverse"),          symbol: "circle.hexagonpath.fill", tier: .mythic, goal: .omniverseCount(1)),
+        Achievement(id: "omni_10",    title: String(localized: "A Choir of Echoes"),    detail: String(localized: "Collapse the Omniverse 10 times"), symbol: "circle.hexagonpath.fill", tier: .mythic, goal: .omniverseCount(10)),
+        Achievement(id: "echo_1k",    title: String(localized: "Resonance"),            detail: String(localized: "Earn 1,000 lifetime Echoes"),      symbol: "waveform", tier: .mythic, goal: .lifetimeEchoes(1_000)),
+        Achievement(id: "veil_max",   title: String(localized: "Through the Veil"),     detail: String(localized: "Thin the Veil all the way"),       symbol: "aqi.medium", tier: .mythic, goal: .omniverseNodeLevel(id: OmniverseTree.veilId, level: 12)),
     ]
 
     static func achievement(id: String) -> Achievement? {

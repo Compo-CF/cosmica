@@ -23,8 +23,8 @@ struct UpgradesView: View {
                         CurrencyBar()
                             .background(.clear)
 
-                        section(title: "Available", items: available, locked: false)
-                        section(title: "Purchased", items: purchased, locked: true)
+                        section(title: String(localized: "Available"), items: available, locked: false)
+                        section(title: String(localized: "Purchased"), items: purchased, locked: true)
 
                         if available.isEmpty && purchased.isEmpty {
                             Text("Buy more generators to unlock upgrades.")
@@ -62,9 +62,9 @@ struct UpgradesView: View {
                 .foregroundStyle(.purple)
                 .frame(width: 32)
             VStack(alignment: .leading, spacing: 2) {
-                Text(up.name).font(.subheadline.bold()).foregroundStyle(.white)
-                Text(up.isGlobal ? "Global ×\(String(format: "%.1f", up.multiplier))"
-                                 : "×\(String(format: "%.1f", up.multiplier))")
+                Text(up.displayName).font(.subheadline.bold()).foregroundStyle(.white)
+                Text(up.isGlobal ? String(localized: "Global ×\(String(format: "%.1f", locale: Formatter.locale, up.multiplier))")
+                                 : "×\(String(format: "%.1f", locale: Formatter.locale, up.multiplier))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

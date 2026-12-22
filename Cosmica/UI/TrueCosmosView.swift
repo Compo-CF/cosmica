@@ -236,22 +236,22 @@ struct TrueCosmosView: View {
                 Image(systemName: "arrow.counterclockwise.circle.fill").foregroundStyle(.red.opacity(0.75))
                 Text("What resets").font(.subheadline.bold()).foregroundStyle(.white)
             }
-            resetRow(icon: "diamond.fill", text: "All Cosmic Shards")
-            resetRow(icon: "sparkles",     text: "All Stardust and lifetime record")
-            resetRow(icon: "wand.and.stars", text: "All Cosmic Tree levels")
-            resetRow(icon: "scope",        text: "All generators and upgrades")
+            resetRow(icon: "diamond.fill", text: String(localized: "All Cosmic Shards"))
+            resetRow(icon: "sparkles",     text: String(localized: "All Stardust and lifetime record"))
+            resetRow(icon: "wand.and.stars", text: String(localized: "All Cosmic Tree levels"))
+            resetRow(icon: "scope",        text: String(localized: "All generators and upgrades"))
             HStack {
                 Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
                 Text("What survives").font(.subheadline.bold()).foregroundStyle(.white)
             }
             .padding(.top, 6)
-            resetRow(icon: "infinity.circle.fill", text: "Reality Fragments (+5% each, permanent)")
+            resetRow(icon: "infinity.circle.fill", text: String(localized: "Reality Fragments (+5% each, permanent)"))
             if engine.state.voidShardCarryFraction > 0 {
                 resetRow(icon: "leaf.circle.fill",
-                         text: "\(Int(engine.state.voidShardCarryFraction * 100))% of your Cosmic Shards (Null Seed)")
+                         text: String(localized: "\(Int(engine.state.voidShardCarryFraction * 100))% of your Cosmic Shards (Null Seed)"))
             }
-            resetRow(icon: "sparkle",              text: "Absolute Observer title")
-            resetRow(icon: "cart.fill",            text: "IAP purchases (Remove Ads, etc.)")
+            resetRow(icon: "sparkle",              text: String(localized: "Absolute Observer title"))
+            resetRow(icon: "cart.fill",            text: String(localized: "IAP purchases (Remove Ads, etc.)"))
         }
         .dsCard(.cosmos)
     }
@@ -264,8 +264,8 @@ struct TrueCosmosView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Multiverse Collapse").font(.headline).foregroundStyle(.white)
                     Text(engine.multiverseUnlocked
-                         ? "Trade Reality Fragments for permanent Void Sparks"
-                         : "Opens at \(MultiverseCalculator.cosmosRequired) cosmoi (\(engine.state.cosmosCount) so far)")
+                         ? String(localized: "Trade Reality Fragments for permanent Void Sparks")
+                         : String(localized: "Opens at \(MultiverseCalculator.cosmosRequired) cosmoi (\(engine.state.cosmosCount) so far)"))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()

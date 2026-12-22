@@ -29,11 +29,11 @@ struct SeasonalTrailBanner: View {
         let ready = running && ev.steps.contains { engine.trailClaimable($0) }
         let right: String
         if !open {
-            right = "Opens in \(Formatter.duration(ev.start.timeIntervalSince(now)))"
+            right = String(localized: "Opens in \(Formatter.duration(ev.start.timeIntervalSince(now)))")
         } else if s.trailOrbsEarned.contains(ev.id) {
-            right = "Complete \u{2713}"
+            right = String(localized: "Complete \u{2713}")
         } else {
-            right = "\(running ? SeasonalTrails.claimedCount(ev, s) : 0)/\(ev.steps.count) · \(Formatter.duration(ev.end.timeIntervalSince(now))) left"
+            right = String(localized: "\(running ? SeasonalTrails.claimedCount(ev, s) : 0)/\(ev.steps.count) · \(Formatter.duration(ev.end.timeIntervalSince(now))) left")
         }
         return HStack(spacing: 10) {
             Image(systemName: ev.symbol).foregroundStyle(tint)
@@ -115,8 +115,8 @@ struct SeasonalTrailSheet: View {
                     .font(.title3.bold()).foregroundStyle(.white)
             }
             Text(event.isOpen(now)
-                 ? "Ends in \(Formatter.duration(event.end.timeIntervalSince(now)))"
-                 : "Opens in \(Formatter.duration(event.start.timeIntervalSince(now))) and \(event.runsTo)")
+                 ? String(localized: "Ends in \(Formatter.duration(event.end.timeIntervalSince(now)))")
+                 : String(localized: "Opens in \(Formatter.duration(event.start.timeIntervalSince(now))) and \(event.runsTo)"))
                 .font(.caption).foregroundStyle(tint).monospacedDigit()
             Text(event.pitch).font(.subheadline).foregroundStyle(.white.opacity(0.85))
         }
@@ -169,8 +169,8 @@ struct SeasonalTrailSheet: View {
 
     private func progressLabel(_ step: TrailStep, _ s: GameState) -> String {
         let done = SeasonalTrails.doneAmount(step, s), goal = SeasonalTrails.goalAmount(step, s)
-        if step == .bestRun { return "This run: \(Formatter.short(done)) of \(Formatter.short(goal)) ✦" }
-        return "\(Formatter.count(min(done, goal))) of \(Formatter.count(goal))"
+        if step == .bestRun { return String(localized: "This run: \(Formatter.short(done)) of \(Formatter.short(goal)) ✦") }
+        return String(localized: "\(Formatter.count(min(done, goal))) of \(Formatter.count(goal))")
     }
 
     private func orbCard(_ s: GameState) -> some View {
@@ -183,10 +183,10 @@ struct SeasonalTrailSheet: View {
                 .frame(width: 44, height: 44)
                 .shadow(color: tint.opacity(0.7), radius: 10)
             VStack(alignment: .leading, spacing: 3) {
-                Text(earned ? "\(event.orbName) orb earned" : "\(event.orbName) orb").font(.headline).foregroundStyle(.white)
+                Text(earned ? String(localized: "\(event.orbName) orb earned") : String(localized: "\(event.orbName) orb")).font(.headline).foregroundStyle(.white)
                 Text(earned
-                     ? "Pick it in Settings › Tap Orb. Yours to keep."
-                     : "Finish all five goals: ★ Challenge Star (+10% earnings, forever) and the \(event.orbName) orb.")
+                     ? String(localized: "Pick it in Settings › Tap Orb. Yours to keep.")
+                     : String(localized: "Finish all five goals: ★ Challenge Star (+10% earnings, forever) and the \(event.orbName) orb."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

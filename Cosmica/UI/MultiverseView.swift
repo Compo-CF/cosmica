@@ -107,10 +107,10 @@ struct MultiverseView: View {
     private var permanentPowerCard: some View {
         card {
             Text("Permanent Power").font(.headline).foregroundStyle(.white)
-            row("Stardust", Formatter.multiplier(engine.state.voidSparkMultiplier))
-            row("Reality Fragments", Formatter.multiplier(engine.state.voidFragmentMultiplier))
-            row("Void Sparks held", Formatter.count(engine.state.voidSparks))
-            row("Multiverses collapsed", "\(engine.state.multiverseCount)")
+            row(String(localized: "Stardust"), Formatter.multiplier(engine.state.voidSparkMultiplier))
+            row(String(localized: "Reality Fragments"), Formatter.multiplier(engine.state.voidFragmentMultiplier))
+            row(String(localized: "Void Sparks held"), Formatter.count(engine.state.voidSparks))
+            row(String(localized: "Multiverses collapsed"), "\(engine.state.multiverseCount)")
         }
     }
 
@@ -118,14 +118,14 @@ struct MultiverseView: View {
         card {
             Label("What resets", systemImage: "arrow.counterclockwise.circle.fill")
                 .font(.subheadline.bold()).foregroundStyle(.white)
-            bullet("All Reality Fragments")
-            bullet("Everything a True Cosmos resets: shards, tree, generators, upgrades")
+            bullet(String(localized: "All Reality Fragments"))
+            bullet(String(localized: "Everything a True Cosmos resets: shards, tree, generators, upgrades"))
             Label("What survives", systemImage: "checkmark.seal.fill")
                 .font(.subheadline.bold()).foregroundStyle(.white)
                 .padding(.top, 6)
-            bullet("Void Sparks and Void Wonders")
-            bullet("Cosmic Wonders and your cosmos count")
-            bullet("Achievements, challenge stars, Absolute Observer, purchases")
+            bullet(String(localized: "Void Sparks and Void Wonders"))
+            bullet(String(localized: "Cosmic Wonders and your cosmos count"))
+            bullet(String(localized: "Achievements, challenge stars, Absolute Observer, purchases"))
         }
     }
 
@@ -249,13 +249,13 @@ private struct VoidWonderRow: View {
                 }
                 HStack(spacing: 8) {
                     if !gateOk {
-                        pill("\(engine.state.multiverseCount) / \(wonder.multiverseRequired) multiverses", ok: false)
+                        pill(String(localized: "\(engine.state.multiverseCount) / \(wonder.multiverseRequired) multiverses"), ok: false)
                     }
-                    pill("\(Formatter.count(cost)) sparks", ok: sparksOk)
+                    pill(String(localized: "\(Formatter.count(cost)) sparks"), ok: sparksOk)
                     Spacer()
                 }
                 Button(action: onBuild) {
-                    Text(canBuy ? (built ? "Upgrade to Lv \(level + 1)" : "Build") : "Locked")
+                    Text(canBuy ? (built ? String(localized: "Upgrade to Lv \(level + 1)") : String(localized: "Build")) : String(localized: "Locked"))
                         .font(.subheadline.bold())
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(canBuy ? color : Color.gray.opacity(0.25), in: RoundedRectangle(cornerRadius: 10))

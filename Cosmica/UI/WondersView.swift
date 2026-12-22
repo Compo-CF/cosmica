@@ -136,14 +136,14 @@ private struct WonderRow: View {
                 HStack(spacing: 8) {
                     if !built {
                         reqPill(icon: "infinity.circle.fill",
-                                text: "\(engine.state.cosmosCount) / \(wonder.cosmosRequired) Cosmoi",
+                                text: String(localized: "\(engine.state.cosmosCount) / \(wonder.cosmosRequired) Cosmoi"),
                                 ok: cosmosOk)
                     }
                     reqPill(icon: "diamond.fill", text: "\(Formatter.short(cost)) ◈", ok: shardsOk)
                     Spacer()
                 }
                 Button(action: onBuild) {
-                    Text(canBuy ? (built ? "Upgrade to Lv \(level + 1)" : "Build") : "Locked")
+                    Text(canBuy ? (built ? String(localized: "Upgrade to Lv \(level + 1)") : String(localized: "Build")) : String(localized: "Locked"))
                         .font(.subheadline.bold())
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(canBuy ? color : Color.gray.opacity(0.25),
