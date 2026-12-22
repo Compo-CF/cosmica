@@ -104,6 +104,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
             Text(page.body)
                 .font(.body)
+                .minimumScaleFactor(0.8)   // small iPhones: shrink before cutting the last line
                 .foregroundStyle(.white.opacity(0.85))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
