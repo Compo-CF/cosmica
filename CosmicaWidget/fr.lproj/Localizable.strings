@@ -1,0 +1,21 @@
+/* Keys are the English text. Terms match the App Store page. */
+"%lld Big Bangs" = "%lld Big Bangs";
+"%lld True Cosmos" = "%lld Vrais Cosmos";
+"%lldd %lldh" = "%1$lldj %2$lldh";
+"%lldh %lldm" = "%1$lldh %2$lldm";
+"%lldm %llds" = "%1$lldm %2$llds";
+"+%@ ✦ waiting" = "+%@ ✦ en attente";
+"+%@ ✦ · full" = "+%@ ✦ · plein";
+"1 Big Bang" = "1 Big Bang";
+"Buy a generator to start earning while you're away." = "Achète un générateur pour gagner même en ton absence.";
+"Daily reward ready" = "Récompense du jour prête";
+"Full in %@" = "Plein dans %@";
+"Full · open to collect" = "Plein · ouvre pour récolter";
+"Open Cosmica" = "Ouvrir Cosmica";
+"Open Cosmica to start tracking your stardust." = "Ouvre Cosmica pour suivre ta poussière d'étoiles.";
+"Open to start tracking" = "Ouvre pour commencer le suivi";
+"Stardust Waiting" = "Poussière d'étoiles en attente";
+"waiting for you" = "t'attendent";
+"◈ %@ shards" = "◈ %@ éclats";
+"Watch your stardust pile up while you're away, and see when offline earnings fill up." = "Regarde ta poussière d'étoiles s'accumuler en ton absence et vois quand tes gains hors ligne seront pleins.";
+"Your waiting stardust and offline fill, right on the Lock Screen." = "Ta poussière d'étoiles en attente et ta jauge hors ligne, sur l'écran verrouillé.";

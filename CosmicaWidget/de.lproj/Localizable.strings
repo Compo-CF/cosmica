@@ -1,0 +1,21 @@
+/* Keys are the English text. Terms match the App Store page. */
+"%lld Big Bangs" = "%lld Urknalle";
+"%lld True Cosmos" = "%lld Wahre Kosmen";
+"%lldd %lldh" = "%1$lldT %2$lldh";
+"%lldh %lldm" = "%1$lldh %2$lldm";
+"%lldm %llds" = "%1$lldm %2$llds";
+"+%@ ✦ waiting" = "+%@ ✦ warten";
+"+%@ ✦ · full" = "+%@ ✦ · voll";
+"1 Big Bang" = "1 Urknall";
+"Buy a generator to start earning while you're away." = "Kaufe einen Generator, um auch offline zu verdienen.";
+"Daily reward ready" = "Tägliche Belohnung bereit";
+"Full in %@" = "Voll in %@";
+"Full · open to collect" = "Voll · zum Abholen öffnen";
+"Open Cosmica" = "Cosmica öffnen";
+"Open Cosmica to start tracking your stardust." = "Öffne Cosmica, um deinen Sternenstaub zu verfolgen.";
+"Open to start tracking" = "Zum Starten öffnen";
+"Stardust Waiting" = "Wartender Sternenstaub";
+"waiting for you" = "warten auf dich";
+"◈ %@ shards" = "◈ %@ Splitter";
+"Watch your stardust pile up while you're away, and see when offline earnings fill up." = "Sieh zu, wie sich dein Sternenstaub ansammelt, während du weg bist, und wann deine Offline-Einnahmen voll sind.";
+"Your waiting stardust and offline fill, right on the Lock Screen." = "Dein wartender Sternenstaub und der Offline-Füllstand, direkt auf dem Sperrbildschirm.";

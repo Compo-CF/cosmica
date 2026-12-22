@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['l10n-*']
-    paths: ['Cosmica/**/*.swift', 'CosmicaWidget/**/*.swift', '.github/workflows/l10n-export.yml', 'project.yml']
+    paths: ['Cosmica/**/*.swift', 'CosmicaWidget/**/*.swift', '.github/workflows/l10n-export.yml', 'project.yml', '**/*.lproj/**', 'scripts/l10n_check.py']
 permissions:
   contents: write
 jobs:
@@ -19,9 +19,11 @@ jobs:
           mkdir -p out
           xcodebuild -exportLocalizations -project Cosmica.xcodeproj -localizationPath out -exportLanguage en -sdk iphonesimulator \
             -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO > export.log 2>&1 || { grep -E "error:" export.log | sort -u | head -60; tail -20 export.log; exit 1; }
+          python3 scripts/l10n_check.py "$(find out -name en.xliff)" || MISSING=1
           BR="ci-l10n-${GITHUB_REF_NAME//\//-}"
           mkdir /tmp/pub && find out -name '*.xliff' -exec cp {} /tmp/pub/ \;
           cd /tmp/pub && git init -q -b "$BR"
           git config user.name cosmica-ci; git config user.email cosmica-ci@users.noreply.github.com
           git add -A && git commit -qm "strings @ $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"
+          [ -z "${MISSING:-}" ]
