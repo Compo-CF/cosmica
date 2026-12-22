@@ -331,7 +331,7 @@
 "Generators 1–8 ×10, per tier." = "Générateurs 1 à 8 ×10, par palier.";
 "Generators 9–16 produce nothing." = "Les générateurs 9 à 16 ne produisent rien.";
 "Generous" = "Généreux";
-"Generous tip" = "Pourboire généreux";
+"Generous tip" = "Généreux";
 "Get Started" = "C'est parti";
 "Global ×%@" = "Global ×%@";
 "Gold" = "Or";
@@ -385,7 +385,7 @@
 "Maximum tier reached." = "Palier maximum atteint.";
 "Maybe later" = "Plus tard";
 "Medium" = "Moyen";
-"Medium tip" = "Pourboire moyen";
+"Medium tip" = "Moyen";
 "Meteor Shower" = "Pluie de météores";
 "More from After Hours Dev Studio" = "Plus de jeux After Hours Dev Studio";
 "More to build, and real choices to make." = "Plus à construire, et de vrais choix à faire.";
@@ -550,7 +550,7 @@
 "Skip" = "Passer";
 "Small" = "Petit";
 "Small Nebula" = "Petite nébuleuse";
-"Small tip" = "Petit pourboire";
+"Small tip" = "Petit";
 "Solar Probe" = "Sonde solaire";
 "Sound" = "Son";
 "Sound effects" = "Effets sonores";
@@ -819,7 +819,7 @@
 "You're at %@, tier %lld of %lld. Then hold %@ ◈ unspent to collapse the universe for Reality Fragments." = "Tu es au palier %1$@ (%2$lld sur %3$lld). Garde ensuite %4$@ ◈ non dépensés pour effondrer l'univers contre des Fragments de réalité.";
 "Your Void Sparks, Void Wonders, Reality Fragments, Cosmic Shards, tree and run reset. Cosmic Wonders, Omniverse nodes and your purchases stay." = "Tes Étincelles du Vide, Merveilles du Vide, Fragments de réalité, Éclats cosmiques, ton Arbre et ta partie sont réinitialisés. Merveilles cosmiques, nœuds de l'Omnivers et achats restent.";
 "Your current run's Stardust and generators reset, as with a Big Bang (no shards are paid). Shards, the tree and every layer above are kept." = "La poussière d'étoiles et les générateurs de cette partie sont réinitialisés, comme lors d'un Big Bang (sans éclats en échange). Les éclats, l'Arbre et toutes les couches supérieures restent.";
-"Your first Big Bang unlocks at 10B lifetime Stardust — reset your generators in exchange for Cosmic Shards ◈, each granting permanent +2% earnings forever. The longer you wait, the more shards you get." = "Ton premier Big Bang se débloque à 10B de poussière d'étoiles au total. Échange tes générateurs contre des Éclats cosmiques ◈ : chacun donne +2 % de gains pour toujours. Plus tu attends, plus tu en reçois.";
+"Your first Big Bang unlocks at 10B lifetime Stardust — reset your generators in exchange for Cosmic Shards ◈, each granting permanent +2% earnings forever. The longer you wait, the more shards you get." = "Ton premier Big Bang s'ouvre à 10B de poussière d'étoiles. Échange tes générateurs contre des Éclats cosmiques ◈ : +2 % de gains chacun, pour toujours. Attendre rapporte plus.";
 "Your last time away was %@; your cap counted %@. Claim the rest." = "Ta dernière absence a duré %1$@ ; ta limite en a compté %2$@. Récupère le reste.";
 "Your tip genuinely helps keep Cosmica free and shipping updates. It means a lot." = "Ton pourboire aide vraiment à garder Cosmica gratuit et à jour. Ça compte beaucoup pour moi.";
 "Your waiting stardust and offline fill, right on the Lock Screen." = "Ta poussière d'étoiles en attente et ta jauge hors ligne, sur l'écran verrouillé.";

@@ -122,7 +122,9 @@ struct GeneratorRow: View {
     private var nameText: some View {
         Text(generator.displayName)
             .font(.headline)
-            .lineLimit(2).minimumScaleFactor(0.6)   // v4.0.1 — no mid-word breaks at large sizes
+            // One-word names shrink instead of breaking mid-word ("Observatori-um" in German).
+            .lineLimit(generator.displayName.contains(where: { " -\u{AD}".contains($0) }) ? 2 : 1)
+            .minimumScaleFactor(0.6)   // v4.0.1 — no mid-word breaks at large sizes
             .foregroundStyle(.white)
     }
 
