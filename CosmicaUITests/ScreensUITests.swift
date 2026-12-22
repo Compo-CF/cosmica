@@ -80,6 +80,43 @@ final class ScreensUITests: XCTestCase {
         }
     }
 
+    /// German and French: every screen in each language, tabs by position since their labels
+    /// are translated. Run on its own by scripts/ci-screens-l10n.sh.
+    func test_localized_de() { walk("de", ["Kosmischer Baum", "Erfolge", "Kosmische Wunder", "Wahrer Kosmos", "Multiversum", "Omniversum"]) }
+    func test_localized_fr() { walk("fr", ["Arbre cosmique", "Succès", "Merveilles cosmiques", "Vrai Cosmos", "Multivers", "Omnivers"]) }
+
+    private func walk(_ lang: String, _ links: [String]) {
+        let args = ["-AppleLanguages", "(\(lang))", "-AppleLocale", lang == "de" ? "de_DE" : "fr_FR"]
+        app.terminate()
+        // First launch without the demo save: the onboarding pages (nothing behind them starts until they finish).
+        app.launchArguments = args + ["-hasSeenOnboarding", "NO"]
+        app.launch(); sleep(4)
+        for i in 1...4 { snap("\(lang)-00-onboarding\(i)"); app.swipeLeft(); sleep(1) }
+        app.terminate()
+        app.launchArguments = ["-cosmicaDemo", "-cosmicaDemoAds"] + args
+        app.launch(); sleep(4)
+        snap("\(lang)-01-observatory")
+        for (i, name, pages) in [(1, "upgrades", 1), (3, "shop", 6), (4, "settings", 5), (2, "bigbang", 4)] {
+            tab(at: i)
+            for p in 1...pages { snap("\(lang)-\(10 * i)-\(name)\(p)"); if p < pages { app.swipeUp(velocity: .slow) } }
+        }
+        for (i, name) in links.enumerated() {
+            tab(at: 2)
+            guard open(name) else { XCTFail("\(lang): no link named \(name)"); continue }
+            sleep(1)
+            for p in 1...3 { snap("\(lang)-\(50 + i)-layer\(p)"); if p < 3 { app.swipeUp(velocity: .slow) } }
+            if app.navigationBars.buttons.count > 0 { app.navigationBars.buttons.element(boundBy: 0).tap() }
+        }
+        tab(at: 2)
+        if open(links[5]), open(lang == "de" ? "Risse" : "Failles") { sleep(1); snap("\(lang)-60-rifts") }
+    }
+
+    private func tab(at index: Int) {
+        let button = app.tabBars.buttons.element(boundBy: index)
+        if button.waitForExistence(timeout: 3) { button.tap() }
+        sleep(1)
+    }
+
     // MARK: Helpers
 
     private func tab(_ label: String) {

@@ -1,0 +1,28 @@
+name: l10n screens
+# German and French screenshot walk on a small and a regular iPhone. Shots are build artifacts.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['l10n-*']
+    paths: ['Cosmica/Resources/*.lproj/**', 'CosmicaUITests/**', 'Cosmica/UI/**', 'scripts/ci-screens-l10n.sh']
+concurrency:
+  group: l10n-screens-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  walk:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [se, pro]
+        lang: [de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci-screens-l10n.sh ${{ matrix.device }} ${{ matrix.lang }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.lang }}-${{ matrix.device }}
+          path: shots
+          retention-days: 7

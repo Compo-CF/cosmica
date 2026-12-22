@@ -8,6 +8,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
+    SWIFT_EMIT_LOC_STRINGS: YES   # lets Xcode list every translatable string (l10n-export.yml)
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     # v3.0.3 â€” version lives HERE, once, for both the app and the widget
     # extension (App Store rejects an extension whose version differs from

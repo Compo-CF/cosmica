@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['l10n-*']
-    paths: ['Cosmica/**/*.swift', 'CosmicaWidget/**/*.swift', '.github/workflows/l10n-export.yml']
+    paths: ['Cosmica/**/*.swift', 'CosmicaWidget/**/*.swift', '.github/workflows/l10n-export.yml', 'project.yml']
 permissions:
   contents: write
 jobs:
