@@ -114,6 +114,8 @@
 "Astrophysicist" = "Astrophysiker";
 "Aurora" = "Aurora";
 "Auto-Big-Bang" = "Auto-Urknall";
+"Auto-buy upgrades" = "Upgrades automatisch kaufen";
+"Buys an upgrade once it costs no more than half your Stardust." = "Kauft ein Upgrade, sobald es höchstens die Hälfte deines Sternenstaubs kostet.";
 "Auto-buy Cosmic Tree" = "Kosmischen Baum automatisch kaufen";
 "Auto-buy and auto Big Bang, forever." = "Auto-Kauf und Auto-Urknall, für immer.";
 "Auto-buy and auto-Big-Bang" = "Auto-Kauf und Auto-Urknall";
@@ -126,7 +128,7 @@
 "Automation + no ads, forever. Best value." = "Automatisierung + keine Werbung, für immer. Bester Preis.";
 "Automation Core" = "Automatisierungskern";
 "Automation Core · %@" = "Automatisierungskern · %@";
-"Automation Core: auto-buy and auto-Big-Bang" = "Automatisierungskern: Auto-Kauf und Auto-Urknall";
+"Automation Core: auto-buys generators and upgrades, plus auto-Big-Bang" = "Automatisierungskern: kauft Generatoren und Upgrades, dazu Auto-Urknall";
 "Automation only · %@" = "Nur Automatisierung · %@";
 "Autonomous Absolute" = "Autonomes Absolut";
 "Autonomous Nexus" = "Autonomer Nexus";
@@ -727,10 +729,10 @@
 "All Stardust earnings ×2, forever. Stacks with boosts and survives every Big Bang and True Cosmos." = "Alle Sternenstaub-Einnahmen ×2, für immer. Stapelt sich mit Boosts und übersteht jeden Urknall und Wahren Kosmos.";
 "An opening onto the outside of the ladder — light pouring in." = "Eine Öffnung nach draußen, jenseits der Leiter. Licht strömt herein.";
 "Auto-Big-Bang — pick a shard threshold in the Big Bang tab, and prestige runs itself." = "Auto-Urknall: Wähle im Urknall-Tab ein Splitter-Ziel, und das Prestige läuft von selbst.";
-"Auto-buy generators and auto-Big-Bang. Works on your first generators right away. Try 4 hours free." = "Kauft Generatoren und löst den Urknall automatisch aus. Klappt sofort mit deinen ersten Generatoren. 4 Stunden gratis testen.";
+"Buys generators and upgrades for you, plus auto-Big-Bang. Covers your first four generators; two Cosmic Tree nodes add the rest. Try 4 hours free." = "Kauft Generatoren und Upgrades für dich und löst den Urknall automatisch aus. Gilt für deine ersten vier Generatoren; zwei Knoten im Kosmischen Baum schalten den Rest frei. 4 Stunden gratis testen.";
 "Auto-buy generators — toggle the gear on any of your first four generators right away. The Autonomy branch on the Cosmic Tree extends it to the rest." = "Generatoren automatisch kaufen: Aktiviere das Zahnrad an einem deiner ersten vier Generatoren. Der Autonomie-Zweig im Kosmischen Baum erweitert es auf die übrigen.";
 "Auto-spend Cosmic Shards — banked shards flow into your cheapest tree node after every Big Bang." = "Splitter automatisch ausgeben: Gesparte Splitter fließen nach jedem Urknall in den günstigsten Knoten.";
-"Automation unlocked. Tap the gear on a generator to auto-buy it; auto-Big-Bang is on the Big Bang tab." = "Automatisierung freigeschaltet. Tippe auf das Zahnrad eines Generators, um ihn automatisch zu kaufen. Den Auto-Urknall findest du im Urknall-Tab.";
+"Automation unlocked. Tap the gear on a generator to auto-buy it. The first four work now; Autonomous Nexus and Autonomous Absolute in the Cosmic Tree add the rest. Auto-Big-Bang is on the Big Bang tab." = "Automatisierung freigeschaltet. Tippe auf das Zahnrad eines Generators, um ihn automatisch zu kaufen. Die ersten vier gehen sofort; „Autonomer Nexus“ und „Autonomes Absolut“ im Kosmischen Baum schalten den Rest frei. Den Auto-Urknall findest du im Urknall-Tab.";
 "Best run this Omniverse: %@ ✦. Every 100 orders of magnitude past 1.8e308 is ×10 Echoes." = "Beste Runde in diesem Omniversum: %@ ✦. Alle 100 Zehnerpotenzen über 1,8e308 bringen ×10 Echos.";
 "Build %lld more to unlock a permanent archetype for this run." = "Baue noch %lld, um eine Spezialisierung für diese Runde freizuschalten.";
 "Cosmic Shards, the Cosmic Tree, generators and the current run" = "Kosmische Splitter, der Kosmische Baum, Generatoren und die aktuelle Runde";

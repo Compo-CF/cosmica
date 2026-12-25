@@ -151,7 +151,7 @@ struct ShopView: View {
                 : [IAPManager.stardustDoublerProductId, IAPManager.supporterProductId]
             let bullets: [(icon: String, text: String)] = (ultimate ? [
                 ("rectangle.slash", String(localized: "No banner or interstitial ads")),
-                ("gearshape.2.fill", String(localized: "Automation Core: auto-buy and auto-Big-Bang")),
+                ("gearshape.2.fill", String(localized: "Automation Core: auto-buys generators and upgrades, plus auto-Big-Bang")),
             ] : []) + [
                 ("infinity.circle.fill", String(localized: "Stardust Doubler: every Stardust ×2, forever")),
                 ("star.circle.fill", String(localized: "Supporter Pack: golden orb and Supporter badge")),
@@ -710,10 +710,10 @@ struct ShopView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Automation Core").font(.headline).foregroundStyle(.white)
                         Text(owned
-                             ? String(localized: "Automation unlocked. Tap the gear on a generator to auto-buy it; auto-Big-Bang is on the Big Bang tab.")
+                             ? String(localized: "Automation unlocked. Tap the gear on a generator to auto-buy it. The first four work now; Autonomous Nexus and Autonomous Absolute in the Cosmic Tree add the rest. Auto-Big-Bang is on the Big Bang tab.")
                              : (trialing
                                 ? String(localized: "Trial · \(Formatter.duration(automation.trialRemaining)) left. Tap the gear on a generator to auto-buy it.")
-                                : String(localized: "Auto-buy generators and auto-Big-Bang. Works on your first generators right away. Try 4 hours free.")))
+                                : String(localized: "Buys generators and upgrades for you, plus auto-Big-Bang. Covers your first four generators; two Cosmic Tree nodes add the rest. Try 4 hours free.")))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()

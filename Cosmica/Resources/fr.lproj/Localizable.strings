@@ -114,6 +114,8 @@
 "Astrophysicist" = "Astrophysicien";
 "Aurora" = "Aurore";
 "Auto-Big-Bang" = "Big Bang auto";
+"Auto-buy upgrades" = "Achat auto des améliorations";
+"Buys an upgrade once it costs no more than half your Stardust." = "Achète une amélioration dès qu'elle coûte au plus la moitié de ta poussière d'étoiles.";
 "Auto-buy Cosmic Tree" = "Achat auto de l'Arbre cosmique";
 "Auto-buy and auto Big Bang, forever." = "Achat auto et Big Bang auto, pour toujours.";
 "Auto-buy and auto-Big-Bang" = "Achat auto et Big Bang auto";
@@ -126,7 +128,7 @@
 "Automation + no ads, forever. Best value." = "Automatisation + sans pub, pour toujours. Meilleure offre.";
 "Automation Core" = "Noyau d'automatisation";
 "Automation Core · %@" = "Noyau d'automatisation · %@";
-"Automation Core: auto-buy and auto-Big-Bang" = "Noyau d'automatisation : achat auto et Big Bang auto";
+"Automation Core: auto-buys generators and upgrades, plus auto-Big-Bang" = "Noyau d'automatisation : achète générateurs et améliorations, avec Big Bang auto";
 "Automation only · %@" = "Automatisation seule · %@";
 "Autonomous Absolute" = "Absolu autonome";
 "Autonomous Nexus" = "Nexus autonome";
@@ -727,10 +729,10 @@
 "All Stardust earnings ×2, forever. Stacks with boosts and survives every Big Bang and True Cosmos." = "Tous tes gains de poussière d'étoiles ×2, pour toujours. Se cumule avec les boosts et survit à chaque Big Bang et Vrai Cosmos.";
 "An opening onto the outside of the ladder — light pouring in." = "Une ouverture sur l'extérieur de l'échelle, d'où la lumière se déverse.";
 "Auto-Big-Bang — pick a shard threshold in the Big Bang tab, and prestige runs itself." = "Big Bang auto : choisis un objectif d'éclats dans l'onglet Big Bang et le prestige se fait tout seul.";
-"Auto-buy generators and auto-Big-Bang. Works on your first generators right away. Try 4 hours free." = "Achat auto des générateurs et Big Bang auto. Fonctionne tout de suite sur tes premiers générateurs. Essaie 4 heures gratuitement.";
+"Buys generators and upgrades for you, plus auto-Big-Bang. Covers your first four generators; two Cosmic Tree nodes add the rest. Try 4 hours free." = "Achète générateurs et améliorations à ta place, avec Big Bang auto. Couvre tes quatre premiers générateurs ; deux nœuds de l'Arbre cosmique ajoutent les autres. Essaie 4 heures gratuitement.";
 "Auto-buy generators — toggle the gear on any of your first four generators right away. The Autonomy branch on the Cosmic Tree extends it to the rest." = "Achat auto des générateurs : active l'engrenage sur l'un de tes quatre premiers générateurs. La branche Autonomie de l'Arbre cosmique l'étend aux autres.";
 "Auto-spend Cosmic Shards — banked shards flow into your cheapest tree node after every Big Bang." = "Dépense auto des éclats : tes éclats en réserve vont dans le nœud le moins cher après chaque Big Bang.";
-"Automation unlocked. Tap the gear on a generator to auto-buy it; auto-Big-Bang is on the Big Bang tab." = "Automatisation débloquée. Touche l'engrenage d'un générateur pour l'acheter automatiquement ; le Big Bang auto est dans l'onglet Big Bang.";
+"Automation unlocked. Tap the gear on a generator to auto-buy it. The first four work now; Autonomous Nexus and Autonomous Absolute in the Cosmic Tree add the rest. Auto-Big-Bang is on the Big Bang tab." = "Automatisation débloquée. Touche l'engrenage d'un générateur pour l'acheter automatiquement. Les quatre premiers marchent tout de suite ; « Nexus autonome » et « Absolu autonome » dans l'Arbre cosmique ajoutent les autres. Le Big Bang auto est dans l'onglet Big Bang.";
 "Best run this Omniverse: %@ ✦. Every 100 orders of magnitude past 1.8e308 is ×10 Echoes." = "Meilleure partie de cet Omnivers : %@ ✦. Tous les 100 ordres de grandeur au-delà de 1,8e308, les Échos font ×10.";
 "Build %lld more to unlock a permanent archetype for this run." = "Construis-en encore %lld pour débloquer une spécialisation pour cette partie.";
 "Cosmic Shards, the Cosmic Tree, generators and the current run" = "Les Éclats cosmiques, l'Arbre cosmique, les générateurs et la partie en cours";

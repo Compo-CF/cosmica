@@ -74,7 +74,7 @@ final class GameEngine {
         checkChallenge()
 
         // v3.0 Phase 2 — cheap no-op when automation is off. When on, spends up to
-        // half the current budget on the cheapest eligible generator on this tick.
+        // half the current Stardust on upgrades and the cheapest eligible generators.
         automation?.autoBuyStep()
         // v3.0 Phase 3 — auto-Big-Bang when threshold crossed. Rate-limited to
         // at most one fire per 30 seconds via `state.lastAutoBangAt`.
@@ -155,7 +155,7 @@ final class GameEngine {
     // MARK: - Purchases
 
     @discardableResult
-    func buy(generatorId: String, amount: Int = 1) -> Bool {
+    func buy(generatorId: String, amount: Int = 1, persist: Bool = true) -> Bool {
         guard amount > 0,
               let idx = state.generators.firstIndex(where: { $0.id == generatorId })
         else { return false }
@@ -165,7 +165,7 @@ final class GameEngine {
         state.stardust -= total
         state.generators[idx].count += amount
         state.totalGeneratorsBought += Double(amount)
-        save()
+        if persist { save() }   // auto-buy saves once per step
         return true
     }
 
@@ -181,7 +181,7 @@ final class GameEngine {
     }
 
     @discardableResult
-    func buyUpgrade(id: String) -> Bool {
+    func buyUpgrade(id: String, persist: Bool = true) -> Bool {
         guard let idx = state.upgrades.firstIndex(where: { $0.id == id }) else { return false }
         let up = state.upgrades[idx]
         guard !up.purchased,
@@ -190,7 +190,7 @@ final class GameEngine {
         else { return false }
         state.stardust -= up.cost
         state.upgrades[idx].purchased = true
-        save()
+        if persist { save() }
         return true
     }
 
@@ -720,6 +720,12 @@ final class GameEngine {
     /// actual step runs at the end of `bigBang()`.
     func setAutoBuyCosmicTree(_ enabled: Bool) {
         state.autoBuyCosmicTreeEnabled = enabled
+        save()
+    }
+
+    /// v4.1.3 — whether automation also buys upgrades (Settings > Automation).
+    func setAutoBuyUpgrades(_ enabled: Bool) {
+        state.autoBuyUpgradesEnabled = enabled
         save()
     }
 

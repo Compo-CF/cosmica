@@ -453,6 +453,13 @@ struct SettingsView: View {
     private var automationSection: some View {
         if automation.isActive {
             Section {
+                Toggle("Auto-buy upgrades", isOn: Binding(
+                    get: { engine.state.autoBuyUpgradesEnabled },
+                    set: { engine.setAutoBuyUpgrades($0) }
+                ))
+                Text("Buys an upgrade once it costs no more than half your Stardust.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Toggle("Auto-buy Cosmic Tree", isOn: Binding(
                     get: { engine.state.autoBuyCosmicTreeEnabled },
                     set: { engine.setAutoBuyCosmicTree($0) }

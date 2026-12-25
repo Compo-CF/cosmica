@@ -120,6 +120,10 @@ struct GameState: Codable {
     /// hoard for a targeted purchase without wrestling the automator.
     var autoBuyCosmicTreeEnabled: Bool = false
 
+    /// v4.1.3 — automation also buys upgrades. On by default, including for saves
+    /// from before 4.1.3; only matters while automation is active.
+    var autoBuyUpgradesEnabled: Bool = true
+
     // ───────── Lifetime counters (v3.2) ─────────
     // Never reset by Big Bang or True Cosmos (prestigeCount and lifetimeStardust
     // both do). The weekly challenge measures against these as deltas, so saves
@@ -255,6 +259,7 @@ struct GameState: Codable {
         autoBigBangHoldForAbsolute = try c.decodeIfPresent(Bool.self,   forKey: .autoBigBangHoldForAbsolute) ?? false
         lastBigBangShards   = try c.decodeIfPresent(Big.self,           forKey: .lastBigBangShards)   ?? .zero
         autoBuyCosmicTreeEnabled = try c.decodeIfPresent(Bool.self,     forKey: .autoBuyCosmicTreeEnabled) ?? false
+        autoBuyUpgradesEnabled = try c.decodeIfPresent(Bool.self,       forKey: .autoBuyUpgradesEnabled) ?? true
         // A pre-3.2 save has no lifetime count; this cosmos's prestiges are a
         // fair lower bound, so "Big Bang 250 times" isn't a full restart.
         totalBigBangs       = try c.decodeIfPresent(Int.self,           forKey: .totalBigBangs)       ?? prestigeCount

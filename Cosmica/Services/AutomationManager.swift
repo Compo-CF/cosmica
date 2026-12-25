@@ -52,10 +52,11 @@ final class AutomationManager {
     // MARK: - Phase 2: auto-buy step
 
     /// v3.0 Phase 2 — called from `GameEngine.tickFromTimer` on every tick (10 Hz).
-    /// Buys ONE cheapest-eligible generator per call, capped at 50% of current
-    /// stardust so the auto-buyer never drains the balance right before a Big Bang.
-    /// A no-op when: Automation Core inactive, no candidates, or none affordable
-    /// under the cap.
+    /// v4.1.3 — buys upgrades too, and generators in batches instead of one per tick.
+    /// Spends at most half of the current Stardust per call.
+    ///
+    /// Generators share the budget by price: every enabled one is bought up to the
+    /// same price per unit, the highest the budget covers, so none falls behind.
     ///
     /// Eligibility for a generator, all required:
     ///   1. Its previous generator is owned (existing unlock cascade — matches
@@ -65,29 +66,66 @@ final class AutomationManager {
     ///      per `CosmicTree.isGeneratorAutoBuyUnlocked(index:levels:)`
     func autoBuyStep() {
         guard isActive, let engine, !engine.state.inRift(RiftCatalog.loneHandId) else { return }   // v4.0 Lone Hand
-        let state = engine.state
-        let budgetCap = state.stardust * 0.5
-        guard budgetCap > 0 else { return }
+        var budget = engine.state.stardust * 0.5
+        guard budget > 0 else { return }
+        var bought = false
 
-        // Build the eligible set once, walk once.
-        var best: (id: String, cost: Big)?
-        for (i, gen) in state.generators.enumerated() {
-            // Unlock cascade: gen 0 always unlocked, others need previous owned.
-            let unlocked = (i == 0) || (state.generators[i - 1].count >= 1)
-            guard unlocked else { continue }
-            guard state.autoBuyEnabled[gen.id] == true else { continue }
-            guard CosmicTree.isGeneratorAutoBuyUnlocked(
-                index: gen.index, levels: state.cosmicSkillLevels
-            ) else { continue }
-            let cost = gen.nextCost
-            guard cost <= budgetCap else { continue }
-            if best == nil || cost < best!.cost {
-                best = (gen.id, cost)
+        if engine.state.autoBuyUpgradesEnabled {
+            let open = engine.state.upgrades
+                .filter { !$0.purchased && $0.isUnlocked(generators: engine.state.generators) }
+                .sorted { $0.cost < $1.cost }
+            for up in open {
+                guard Big(up.cost) <= budget, engine.buyUpgrade(id: up.id, persist: false) else { break }
+                budget = budget - Big(up.cost)
+                bought = true
             }
         }
-        if let hit = best {
-            _ = engine.buy(generatorId: hit.id, amount: 1)
+
+        for (id, amount) in Self.levelPurchase(autoBuyCandidates(engine.state), budget: budget)
+        where engine.buy(generatorId: id, amount: amount, persist: false) {
+            bought = true
         }
+        if bought { engine.save() }
+    }
+
+    /// How many of each generator to buy so that all end up at about the same unit
+    /// price without spending more than `budget`. Binary search on log10(price).
+    static func levelPurchase(_ gens: [Generator], budget: Big) -> [(id: String, amount: Int)] {
+        let open = gens.filter { $0.costGrowth > 1 && $0.nextCost <= budget }
+        guard let cheapest = open.map({ $0.nextCost.log10Value }).min() else { return [] }
+
+        func amounts(upTo price: Double) -> [(gen: Generator, amount: Int)] {
+            open.compactMap { gen in
+                let steps = (price - gen.nextCost.log10Value) / log10(gen.costGrowth)
+                guard steps >= 0 else { return nil }
+                return (gen, Int(min(steps, 1e9)) + 1)
+            }
+        }
+        func fits(_ price: Double) -> Bool {
+            amounts(upTo: price).reduce(Big.zero) { $0 + $1.gen.bulkCost(amount: $1.amount) } <= budget
+        }
+
+        var low = cheapest
+        guard fits(low) else {   // several share the lowest price: one of them, this time
+            return open.min { $0.nextCost < $1.nextCost }.map { [($0.id, 1)] } ?? []
+        }
+        var high = budget.log10Value
+        for _ in 0..<40 {
+            let mid = (low + high) / 2
+            if fits(mid) { low = mid } else { high = mid }
+        }
+        return amounts(upTo: low).map { ($0.gen.id, $0.amount) }
+    }
+
+    /// Generators auto-buy may touch right now.
+    private func autoBuyCandidates(_ state: GameState) -> [Generator] {
+        state.generators.enumerated()
+            .filter { i, gen in
+                (i == 0 || state.generators[i - 1].count >= 1)
+                    && state.autoBuyEnabled[gen.id] == true
+                    && CosmicTree.isGeneratorAutoBuyUnlocked(index: gen.index, levels: state.cosmicSkillLevels)
+            }
+            .map(\.element)
     }
 
     // MARK: - Phase 3: auto-Big-Bang step
