@@ -124,8 +124,8 @@
 "Auto-buy on" = "Auto-Kauf an";
 "Auto-buy on every generator — Multiverse + Chronal" = "Auto-Kauf für jeden Generator: Multiversum + Chronal";
 "Automation" = "Automatisierung";
-"Automation + no ads, forever." = "Automatisierung + keine Werbung, für immer.";
-"Automation + no ads, forever. Best value." = "Automatisierung + keine Werbung, für immer. Bester Preis.";
+"Automation + no forced ads, forever." = "Automatisierung + keine Zwangswerbung, für immer.";
+"Automation + no forced ads, forever. Best value." = "Automatisierung + keine Zwangswerbung, für immer. Bester Preis.";
 "Automation Core" = "Automatisierungskern";
 "Automation Core · %@" = "Automatisierungskern · %@";
 "Automation Core: auto-buys generators and upgrades, plus auto-Big-Bang" = "Automatisierungskern: kauft Generatoren und Upgrades, dazu Auto-Urknall";
@@ -137,7 +137,7 @@
 "BEYOND THE CEILING" = "ÜBER DIE GRENZE";
 "BLACK FRIDAY SALE" = "BLACK-FRIDAY-ANGEBOT";
 "Backyard Telescope" = "Gartenteleskop";
-"Banner and interstitial ads disabled. Thanks ✨" = "Banner und Vollbildwerbung sind aus. Danke ✨";
+"Banner and pop-up ads are off. Optional bonus videos stay. Thanks ✨" = "Banner und Vollbildwerbung sind aus. Freiwillige Bonusvideos bleiben. Danke ✨";
 "Beat your best run" = "Übertriff deine beste Runde";
 "Beat your best run by ×%@" = "Übertriff deine beste Runde um ×%@";
 "Best run this cosmos: %@ ✦" = "Beste Runde in diesem Kosmos: %@ ✦";
@@ -423,7 +423,7 @@
 "Night Shift" = "Nachtschicht";
 "Nightwatch" = "Nachtwache";
 "No automation of any kind. Taps are worth ×100." = "Keinerlei Automatisierung. Tippen zählt ×100.";
-"No banner or interstitial ads" = "Keine Banner oder Vollbildwerbung";
+"No banner or pop-up ads. Optional bonus videos stay." = "Keine Banner oder Vollbildwerbung. Freiwillige Bonusvideos bleiben.";
 "No offline earnings. Production ×3." = "Keine Offline-Einnahmen. Produktion ×3.";
 "Not now" = "Nicht jetzt";
 "Not owned" = "Nicht gekauft";
@@ -751,7 +751,7 @@
 "Every Big Bang leaves you with Cosmic Shards. Spend them here." = "Jeder Urknall bringt dir Kosmische Splitter. Gib sie hier aus.";
 "Every achievement adds a permanent bonus. Mythic ones add the most." = "Jeder Erfolg gibt einen dauerhaften Bonus. Mythische geben am meisten.";
 "Every star you named. Every wave of Stardust you gathered. All of it led here — to the observer looking back at everything." = "Jeder Stern, den du benannt hast. Jede Welle aus Sternenstaub, die du gesammelt hast. Alles führte hierher, zu dir, der auf alles zurückblickt.";
-"Everything Bundle keeps your universe growing while you're away: auto-buy and auto Big Bang, with no ads, for one price." = "Mit dem Alles-Paket wächst dein Universum weiter, während du weg bist: Auto-Kauf und Auto-Urknall, ohne Werbung, zu einem Preis.";
+"Everything Bundle keeps your universe growing while you're away: auto-buy and auto Big Bang, with no forced ads, for one price. Optional bonus videos stay." = "Mit dem Alles-Paket wächst dein Universum weiter, während du weg bist: Auto-Kauf und Auto-Urknall, ohne Zwangswerbung, zu einem Preis. Freiwillige Bonusvideos bleiben.";
 "Everything a True Cosmos resets: shards, tree, generators, upgrades" = "Alles, was ein Wahrer Kosmos zurücksetzt: Splitter, Baum, Generatoren, Upgrades";
 "Finish all five goals: ★ Challenge Star (+10%% earnings, forever) and the %@ orb." = "Schaffe alle fünf Ziele: ★ Herausforderungsstern (+10 %% Einnahmen, für immer) und die Kugel „%@“.";
 "Five goals to keep pace with a passing comet. Each pays a Big Bang's worth of Cosmic Shards. Finish all five for a Challenge Star and the Comet orb, which can only be earned during the event." = "Fünf Ziele, um mit einem vorbeiziehenden Kometen Schritt zu halten. Jedes bringt Kosmische Splitter im Wert eines Urknalls. Schaffe alle fünf für einen Herausforderungsstern und die Kometenkugel, die es nur während des Events gibt.";
@@ -776,7 +776,7 @@
 "Permanent — Wonders survive every reset, and keep leveling up." = "Dauerhaft: Wunder überstehen jeden Reset und lassen sich immer weiter aufwerten.";
 "Pick a specialization — the choice is permanent for this Big Bang cycle." = "Wähle eine Spezialisierung. Sie gilt bis zum nächsten Urknall.";
 "Pinned to the edge of a black hole, where something is always happening." = "An den Rand eines Schwarzen Lochs geheftet, wo immer etwas passiert.";
-"Remove Ads + Automation Core, forever. One tap, one purchase." = "Werbung entfernen + Automatisierungskern, für immer. Einmal tippen, einmal kaufen.";
+"Remove Ads + Automation Core, forever. One purchase. Optional bonus videos stay." = "Werbung entfernen + Automatisierungskern, für immer. Ein Kauf. Freiwillige Bonusvideos bleiben.";
 "Resets generators, stardust and your tier. Cosmic Shards, Cosmic Tree upgrades and achievements are kept." = "Setzt Generatoren, Sternenstaub und deine Stufe zurück. Kosmische Splitter, Upgrades im Kosmischen Baum und Erfolge bleiben.";
 "Restored on this device, but the iCloud upload failed: %@. It will retry the next time you leave the app." = "Auf diesem Gerät wiederhergestellt, aber der iCloud-Upload ist fehlgeschlagen: %@. Beim nächsten Verlassen der App wird es erneut versucht.";
 "Runs the instrument past its rated tolerance — bright, hot and expensive." = "Betreibt das Gerät jenseits seiner Grenzwerte: hell, heiß und teuer.";

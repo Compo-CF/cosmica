@@ -23,7 +23,7 @@ struct EngagedOfferSheet: View {
                 .font(.title2.bold())
                 .foregroundStyle(.white)
 
-            Text("Everything Bundle keeps your universe growing while you're away: auto-buy and auto Big Bang, with no ads, for one price.")
+            Text("Everything Bundle keeps your universe growing while you're away: auto-buy and auto Big Bang, with no forced ads, for one price. Optional bonus videos stay.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -35,7 +35,7 @@ struct EngagedOfferSheet: View {
                 } label: {
                     VStack(spacing: 2) {
                         Text("Everything Bundle · \(price)").font(.headline)
-                        Text("Automation + no ads, forever.").font(.caption).opacity(0.8)
+                        Text("Automation + no forced ads, forever.").font(.caption).opacity(0.8)
                     }
                     .frame(maxWidth: .infinity, minHeight: 56)
                     .foregroundStyle(.black)

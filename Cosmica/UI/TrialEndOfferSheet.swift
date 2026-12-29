@@ -42,7 +42,7 @@ struct TrialEndOfferSheet: View {
             VStack(spacing: 10) {
                 if leadIsBundle, let price = iap.displayPrice(for: IAPManager.everythingBundleProductId) {
                     offerButton(title: String(localized: "Everything Bundle · \(price)"),
-                                subtitle: String(localized: "Automation + no ads, forever. Best value."),
+                                subtitle: String(localized: "Automation + no forced ads, forever. Best value."),
                                 productId: IAPManager.everythingBundleProductId,
                                 prominent: true)
                 }

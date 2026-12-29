@@ -150,7 +150,7 @@ struct ShopView: View {
                    IAPManager.stardustDoublerProductId, IAPManager.supporterProductId]
                 : [IAPManager.stardustDoublerProductId, IAPManager.supporterProductId]
             let bullets: [(icon: String, text: String)] = (ultimate ? [
-                ("rectangle.slash", String(localized: "No banner or interstitial ads")),
+                ("rectangle.slash", String(localized: "No banner or pop-up ads. Optional bonus videos stay.")),
                 ("gearshape.2.fill", String(localized: "Automation Core: auto-buys generators and upgrades, plus auto-Big-Bang")),
             ] : []) + [
                 ("infinity.circle.fill", String(localized: "Stardust Doubler: every Stardust ×2, forever")),
@@ -259,7 +259,7 @@ struct ShopView: View {
     private func setPieceInfo(_ id: String) -> (name: String, blurb: String, icon: String, color: Color) {
         switch id {
         case IAPManager.removeAdsProductId:
-            return (String(localized: "Remove Ads"), String(localized: "No banner or interstitial ads"), "rectangle.slash", .yellow)
+            return (String(localized: "Remove Ads"), String(localized: "No banner or pop-up ads. Optional bonus videos stay."), "rectangle.slash", .yellow)
         case IAPManager.automationCoreProductId:
             return (String(localized: "Automation Core"), String(localized: "Auto-buy and auto-Big-Bang"), "gearshape.2.fill", .green)
         case IAPManager.stardustDoublerProductId:
@@ -338,7 +338,7 @@ struct ShopView: View {
                         Text("Everything Bundle")
                             .font(.headline)
                             .foregroundStyle(.white)
-                        Text("Remove Ads + Automation Core, forever. One tap, one purchase.")
+                        Text("Remove Ads + Automation Core, forever. One purchase. Optional bonus videos stay.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -378,7 +378,7 @@ struct ShopView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Remove Ads").font(.headline).foregroundStyle(.white)
                     Text(owned
-                         ? String(localized: "Banner and interstitial ads disabled. Thanks ✨")
+                         ? String(localized: "Banner and pop-up ads are off. Optional bonus videos stay. Thanks ✨")
                          : String(localized: "Disable banner & interstitial ads forever. Rewarded ads stay (they give bonuses)."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
