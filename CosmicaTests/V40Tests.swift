@@ -225,11 +225,11 @@ final class V40Tests: XCTestCase {
         e.manualTap()
         e.applyTimeWarp(hours: 1)          // runs the door / achievement / challenge checks
         XCTAssertTrue(e.state.lifetimeStardust > Dilation.threshold)
-        e.omniverseAutomationStep(now: Date())   // the demo owns no autopilot: nothing resets
+        e.omniverseAutomationStep(now: Date())   // owned but switched off: nothing resets
         XCTAssertEqual(e.state.cosmosCount, 64)
-        e.state.omniverseLevels[OmniverseTree.autoCosmosId] = 1
+        e.setAutopilot(OmniverseTree.autoCosmosId, enabled: true)
         e.omniverseAutomationStep(now: Date().addingTimeInterval(60))
-        XCTAssertEqual(e.state.cosmosCount, 65)                // with it, a True Cosmos runs
+        XCTAssertEqual(e.state.cosmosCount, 65)                // switched on, a True Cosmos runs
         for g in e.state.generators { _ = Formatter.short(g.nextCost); _ = g.maxAffordable(budget: e.state.stardust) }
         for s in [e.state.stardust, e.state.cosmicShards, e.state.realityFragments, e.state.stardustPerSecond] {
             _ = Formatter.short(s); _ = Formatter.count(s); _ = Formatter.multiplier(s)

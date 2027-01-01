@@ -41,19 +41,24 @@ struct CosmicSkill: Identifiable {
     func canLevel(from level: Int) -> Bool { level < maxLevel || hasRanks }
 
     /// v4.1.5 — how many levels above `level` fit in `budget` (at most `limit`), and
-    /// their total cost. Regular levels are added one by one (12 at most); Stellar
-    /// ranks are a geometric series, solved directly, so 1,000 ranks cost no more
-    /// work than one.
+    /// their total cost. Cheap levels are added one by one, because their prices are
+    /// rounded to whole shards (about 30 steps at most); dearer Stellar ranks are a
+    /// geometric series, solved directly, so 1,000 ranks cost no more work than one.
     func bulk(from level: Int, limit: Int, budget: Big) -> (count: Int, cost: Big) {
         var count = 0
         var total = Big.zero
-        while level + count < maxLevel, count < limit {
-            let next = total + cost(atLevel: level + count)
+        while count < limit {
+            let price = cost(atLevel: level + count)
+            if level + count >= maxLevel {
+                guard hasRanks else { return (count, total) }
+                if price >= 1e12 { break }               // big enough for the series below
+            }
+            let next = total + price
             guard next <= budget else { return (count, total) }
             total = next
             count += 1
         }
-        guard hasRanks, count < limit else { return (count, total) }
+        guard count < limit else { return (count, total) }
 
         let first = cost(atLevel: level + count)
         let left = budget - total
