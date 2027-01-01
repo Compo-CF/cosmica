@@ -98,5 +98,8 @@ enum OmniverseTree {
                       symbol: "sparkle.magnifyingglass", baseCost: 20, costGrowth: 4, maxLevel: 5),
     ]
 
+    /// Nodes that reset a layer by themselves, and so have an on/off switch (v4.1.5).
+    static let autopilotIds = [autoCosmosId, autoCollapseId]
+
     static func node(id: String) -> OmniverseNode? { all.first { $0.id == id } }
 }

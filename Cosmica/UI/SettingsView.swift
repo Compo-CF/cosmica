@@ -449,24 +449,39 @@ struct SettingsView: View {
     // v3.0 Phase 4 — Automation Core-gated preferences. Hidden entirely when
     // the player doesn't have automation active (no ghost UI for feature they
     // can't use).
+    // v4.1.5 — also shown for owned Omniverse autopilots, which need no purchase.
     @ViewBuilder
     private var automationSection: some View {
-        if automation.isActive {
+        let autopilots = OmniverseTree.all.filter {
+            OmniverseTree.autopilotIds.contains($0.id) && engine.state.omniverseLevel($0.id) > 0
+        }
+        if automation.isActive || !autopilots.isEmpty {
             Section {
-                Toggle("Auto-buy upgrades", isOn: Binding(
-                    get: { engine.state.autoBuyUpgradesEnabled },
-                    set: { engine.setAutoBuyUpgrades($0) }
-                ))
-                Text("Buys an upgrade once it costs no more than half your Stardust.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Toggle("Auto-buy Cosmic Tree", isOn: Binding(
-                    get: { engine.state.autoBuyCosmicTreeEnabled },
-                    set: { engine.setAutoBuyCosmicTree($0) }
-                ))
-                Text("After each Big Bang, spends banked ◈ Cosmic Shards on the cheapest available Cosmic Tree node. Skips the Autonomy branch. Stops before dipping below 100 shards so you can still hoard for a targeted purchase.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                ForEach(autopilots) { node in
+                    Toggle(node.title, isOn: Binding(
+                        get: { engine.state.autopilotOn(node.id) },
+                        set: { engine.setAutopilot(node.id, enabled: $0) }
+                    ))
+                    Text(node.detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if automation.isActive {
+                    Toggle("Auto-buy upgrades", isOn: Binding(
+                        get: { engine.state.autoBuyUpgradesEnabled },
+                        set: { engine.setAutoBuyUpgrades($0) }
+                    ))
+                    Text("Buys an upgrade once it costs no more than half your Stardust.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Toggle("Auto-buy Cosmic Tree", isOn: Binding(
+                        get: { engine.state.autoBuyCosmicTreeEnabled },
+                        set: { engine.setAutoBuyCosmicTree($0) }
+                    ))
+                    Text("After each Big Bang, spends banked ◈ Cosmic Shards on the cheapest available Cosmic Tree node. Skips the Autonomy branch. Stops before dipping below 100 shards so you can still hoard for a targeted purchase.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             } header: {
                 Text("Automation")
             }

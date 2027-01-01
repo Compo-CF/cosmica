@@ -124,6 +124,13 @@ struct GameState: Codable {
     /// from before 4.1.3; only matters while automation is active.
     var autoBuyUpgradesEnabled: Bool = true
 
+    /// v4.1.5 — owned Omniverse autopilots the player switched off (node ids). Empty
+    /// by default, so older saves keep running theirs. Kept through every reset.
+    var autopilotsOff: Set<String> = []
+
+    /// Owned and not switched off.
+    func autopilotOn(_ id: String) -> Bool { omniverseLevel(id) > 0 && !autopilotsOff.contains(id) }
+
     // ───────── Lifetime counters (v3.2) ─────────
     // Never reset by Big Bang or True Cosmos (prestigeCount and lifetimeStardust
     // both do). The weekly challenge measures against these as deltas, so saves
@@ -260,6 +267,7 @@ struct GameState: Codable {
         lastBigBangShards   = try c.decodeIfPresent(Big.self,           forKey: .lastBigBangShards)   ?? .zero
         autoBuyCosmicTreeEnabled = try c.decodeIfPresent(Bool.self,     forKey: .autoBuyCosmicTreeEnabled) ?? false
         autoBuyUpgradesEnabled = try c.decodeIfPresent(Bool.self,       forKey: .autoBuyUpgradesEnabled) ?? true
+        autopilotsOff       = try c.decodeIfPresent(Set<String>.self,   forKey: .autopilotsOff)       ?? []
         // A pre-3.2 save has no lifetime count; this cosmos's prestiges are a
         // fair lower bound, so "Big Bang 250 times" isn't a full restart.
         totalBigBangs       = try c.decodeIfPresent(Int.self,           forKey: .totalBigBangs)       ?? prestigeCount

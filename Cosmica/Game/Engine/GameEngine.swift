@@ -440,21 +440,27 @@ final class GameEngine {
         return true
     }
 
+    /// v4.1.5 — switch an owned autopilot on or off (Omniverse screen, Settings).
+    func setAutopilot(_ id: String, enabled: Bool) {
+        if enabled { state.autopilotsOff.remove(id) } else { state.autopilotsOff.insert(id) }
+        save()
+    }
+
     @ObservationIgnored private var lastOmniverseAutoAt: Date = .distantPast
 
     /// Cosmic Autopilot / Void Autopilot: at most one reset per 30 s, and only when
     /// it would at least double what the player holds (the rule the model plays by).
-    /// Internal for tests.
+    /// v4.1.5: each can be switched off. Internal for tests.
     func omniverseAutomationStep(now: Date) {
         guard now.timeIntervalSince(lastOmniverseAutoAt) >= 30 else { return }
         guard !state.inRift(RiftCatalog.loneHandId) else { return }   // Rift rule: no automation
-        if state.omniverseLevel(OmniverseTree.autoCollapseId) > 0, canCollapseMultiverse,
+        if state.autopilotOn(OmniverseTree.autoCollapseId), canCollapseMultiverse,
            availableSparks >= max(state.voidSparks, Big.one) {
             lastOmniverseAutoAt = now
             multiverseCollapse()
             return
         }
-        if state.omniverseLevel(OmniverseTree.autoCosmosId) > 0, canTrueCosmos,
+        if state.autopilotOn(OmniverseTree.autoCosmosId), canTrueCosmos,
            availableFragments >= max(state.realityFragments, Big(50)) {
             lastOmniverseAutoAt = now
             trueCosmos()
@@ -537,6 +543,30 @@ final class GameEngine {
         guard state.cosmicShards >= cost else { return false }
         state.cosmicShards -= cost
         state.cosmicSkillLevels[id] = lvl + 1
+        save()
+        return true
+    }
+
+    /// v4.1.5 — what one tap on a Cosmic Tree node buys in `mode`, and its price.
+    /// Bulk modes spend at most half the shards: unspent shards are an earnings bonus
+    /// (+2% each), and since every rank costs 4× the last, "everything I can afford"
+    /// could wipe that bonus out in one tap. Always at least one level if affordable.
+    func cosmicSkillPurchase(_ id: String, mode: TreeBuyMode) -> (count: Int, cost: Big) {
+        guard let skill = CosmicTree.skill(id) else { return (0, .zero) }
+        let lvl = cosmicSkillLevel(id)
+        if mode != .one {
+            let quote = skill.bulk(from: lvl, limit: mode.limit, budget: state.cosmicShards * 0.5)
+            if quote.count > 0 { return quote }
+        }
+        return skill.bulk(from: lvl, limit: 1, budget: state.cosmicShards)
+    }
+
+    @discardableResult
+    func buyCosmicSkill(_ id: String, mode: TreeBuyMode) -> Bool {
+        let (count, cost) = cosmicSkillPurchase(id, mode: mode)
+        guard count > 0, state.cosmicShards >= cost else { return false }
+        state.cosmicShards -= cost
+        state.cosmicSkillLevels[id] = cosmicSkillLevel(id) + count
         save()
         return true
     }

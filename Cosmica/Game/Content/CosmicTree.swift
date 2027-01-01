@@ -39,6 +39,33 @@ struct CosmicSkill: Identifiable {
 
     /// Whether another level (regular or Stellar rank) can be bought.
     func canLevel(from level: Int) -> Bool { level < maxLevel || hasRanks }
+
+    /// v4.1.5 — how many levels above `level` fit in `budget` (at most `limit`), and
+    /// their total cost. Regular levels are added one by one (12 at most); Stellar
+    /// ranks are a geometric series, solved directly, so 1,000 ranks cost no more
+    /// work than one.
+    func bulk(from level: Int, limit: Int, budget: Big) -> (count: Int, cost: Big) {
+        var count = 0
+        var total = Big.zero
+        while level + count < maxLevel, count < limit {
+            let next = total + cost(atLevel: level + count)
+            guard next <= budget else { return (count, total) }
+            total = next
+            count += 1
+        }
+        guard hasRanks, count < limit else { return (count, total) }
+
+        let first = cost(atLevel: level + count)
+        let left = budget - total
+        guard first <= left else { return (count, total) }
+        let r = Self.rankCostGrowth
+        func series(_ n: Int) -> Big { n == 1 ? first : first * (Big.power(r, Double(n)) - 1) / (r - 1) }
+        var n = max(1, Int((left / first * (r - 1) + 1).log10Value / log10(r)))
+        if series(n + 1) <= left { n += 1 }              // the log can land a hair low...
+        while n > 1, series(n) > left { n -= 1 }         // ...or a hair high
+        n = min(n, limit - count)
+        return (count + n, total + series(n))
+    }
 }
 
 /// The Cosmic tree — Cosmica's permanent meta-progression. Cosmic Shards double as

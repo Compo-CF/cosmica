@@ -191,6 +191,13 @@ private struct OmniverseNodeRow: View {
                 }
                 .disabled(!canBuy)
                 .accessibilityLabel("Buy \(node.title) for \(Formatter.count(cost)) Echoes")
+            } else if OmniverseTree.autopilotIds.contains(node.id) {
+                Toggle(node.title, isOn: Binding(
+                    get: { engine.state.autopilotOn(node.id) },
+                    set: { engine.setAutopilot(node.id, enabled: $0) }
+                ))
+                .labelsHidden()
+                .tint(OmniverseView.gold)
             } else {
                 Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
             }

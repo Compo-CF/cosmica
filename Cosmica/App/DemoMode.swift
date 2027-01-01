@@ -42,8 +42,10 @@ enum DemoMode {
         s.omniverseCount = 4
         s.omniverseDoorOpen = true
         s.omniverseBestRun = Big(mantissa: 9.1, exponent: 321)
-        // No autopilots: they would True Cosmos at launch and every screen would show 0 ✦.
-        s.omniverseLevels = [OmniverseTree.veilId: 3, OmniverseTree.sparkMemoryId: 1]
+        // Autopilots owned but off: on, they would True Cosmos at launch and every screen would show 0 ✦.
+        s.omniverseLevels = [OmniverseTree.veilId: 3, OmniverseTree.sparkMemoryId: 1,
+                             OmniverseTree.autoCosmosId: 1, OmniverseTree.autoCollapseId: 1]
+        s.autopilotsOff = Set(OmniverseTree.autopilotIds)
         s.cosmicSkillLevels = Dictionary(uniqueKeysWithValues: CosmicTree.skills.map { ($0.id, $0.maxLevel) })
         for w in WondersCatalog.all { s.wonderLevels[w.id] = w.maxLevel == 1 ? 1 : 6; s.builtWonderIds.insert(w.id) }
         for w in VoidWonderCatalog.all { s.wonderLevels[w.id] = 2 }

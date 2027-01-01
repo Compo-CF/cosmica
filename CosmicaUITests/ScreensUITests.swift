@@ -33,6 +33,12 @@ final class ScreensUITests: XCTestCase {
             snap(String(format: "%02d-%@-lower", 11 + i * 2, slug(name)))
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }
+        // v4.1.5 — bulk buying on the Cosmic Tree: before and after one Max tap.
+        tab("Big Bang")
+        if open("Cosmic Tree"), app.buttons["Max"].firstMatch.waitForExistence(timeout: 3) {
+            app.buttons["Max"].firstMatch.tap(); sleep(1); snap("24-tree-max")
+            app.buttons.matching(NSPredicate(format: "label CONTAINS '◈'")).firstMatch.tap(); sleep(1); snap("25-tree-max-bought")
+        }
         // v4.0 — Rifts sit under the Omniverse.
         tab("Big Bang")
         if open("Omniverse"), open("Rifts") {
